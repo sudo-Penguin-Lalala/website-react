@@ -87,7 +87,7 @@ export const socialLinks = [
     className: 'button-default',
     title: 'Send me an email'
   },
-  {;
+];
 
 export const profileData = {
   name: 'Thien Nguyen',
