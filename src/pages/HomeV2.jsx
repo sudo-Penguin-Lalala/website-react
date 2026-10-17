@@ -821,13 +821,13 @@ Contact: contact@nnt25.io.vn | Discord: nnt2589
                 {isSudo && (
                   <>
                     <span className="nc-ff-label nc-ff-label-root">Privileges:</span>
-                    <span className="nc-ff-val nc-ff-val-root">ALL=(ALL:ALL) NOPASSWD: ALL (Operator mode 🛡️)</span>
+                    <span className="nc-ff-val nc-ff-val-root">ALL=(ALL:ALL) NOPASSWD: ALL (NO PASSWORD NEEDED 🔓)</span>
 
                     <span className="nc-ff-label nc-ff-label-root">Kernel Defense:</span>
                     <span className="nc-ff-val nc-ff-val-root">SELinux disabled (living on the edge 💀)</span>
 
                     <span className="nc-ff-label nc-ff-label-root">Reactor Core Temp:</span>
-                    <span className="nc-ff-val nc-ff-val-root">9001°C (Over 9000! Operator alert ⚠️)</span>
+                    <span className="nc-ff-val nc-ff-val-root">9001 K (CRITICAL MELTDOWN 💥💥💥💥💥💥💥💥💥)</span>
                   </>
                 )}
               </div>
