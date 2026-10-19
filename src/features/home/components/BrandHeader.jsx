@@ -6,6 +6,8 @@ const BrandHeader = ({
   flag,
   isVi,
   languageToggleAria,
+  cycleTheme,
+  currentTheme,
 }) => {
   return (
     <header className="nc-hdr">
@@ -49,6 +51,27 @@ const BrandHeader = ({
       </div>
 
       <div className="nc-hdr-actions">
+        {currentTheme && (
+          <button
+            type="button"
+            className="nc-btn nc-theme-btn"
+            onClick={cycleTheme}
+            aria-label={
+              isVi
+                ? `Bảng màu: ${currentTheme.name}. Chạm để đổi.`
+                : `Palette: ${currentTheme.name}. Tap to switch.`
+            }
+            title={
+              isVi
+                ? `Chuyển sang ${currentTheme.id === "nord" ? "Forest (🌲)" : "Nord (🏔️)"}`
+                : `Switch to ${currentTheme.id === "nord" ? "Forest (🌲)" : "Nord (🏔️)"}`
+            }
+          >
+            <span aria-hidden="true">{currentTheme.icon}</span>
+            <span>{currentTheme.name}</span>
+          </button>
+        )}
+
         <button
           type="button"
           className="nc-btn nc-lang-btn"

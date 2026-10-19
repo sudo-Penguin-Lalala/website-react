@@ -1,28 +1,71 @@
 /* ============================================================
  * HomeV2: NetCheck-Flavored Terminal Portfolio
- * Sharp corners, amber accents, deep charcoal dark palette,
+ * Sharp corners, modern minimalist palettes (Nord & Everforest),
  * JetBrains Mono monospace throughout, ASCII decoration.
  * ============================================================ */
 
+:root,
 .nc-term {
-  --bg:            #0a0e14;
-  --bg-elev:       #11161e;
-  --bg-input:      #0d1218;
-  --bg-hover:      #182030;
-  --border:        #1c2532;
-  --border-strong: #2d3a4e;
-  --text:          #d8dee6;
-  --text-muted:    #98a1ad;
-  --text-dim:      #8891a0;
-  --accent:        #ffb454;
-  --accent-soft:   rgba(255, 180, 84, 0.14);
-  --success:       #6ad27f;
-  --danger:        #ff6b6b;
-  --warning:       #f0883e;
-  --info:          #58a6ff;
-  --radius:        3px;
-  --radius-lg:     4px;
+  --radius:             3px;
+  --radius-lg:          4px;
 
+  /* Independent Brand Identity Colors for Services (Consistent across all themes) */
+  --svc-netcheck:       #f59e0b;
+  --svc-netcheck-soft:  rgba(245, 158, 11, 0.16);
+  --svc-storage:        #38bdf8;
+  --svc-storage-soft:   rgba(56, 189, 248, 0.16);
+  --svc-metube:         #f43f5e;
+  --svc-metube-soft:    rgba(244, 63, 94, 0.16);
+  --svc-github:         #c084fc;
+  --svc-github-soft:    rgba(192, 132, 252, 0.16);
+  --svc-discord:        #818cf8;
+  --svc-discord-soft:   rgba(129, 140, 248, 0.18);
+  --svc-email:          #34d399;
+  --svc-email-soft:     rgba(52, 211, 153, 0.16);
+}
+
+/* 1. Default / Nordic Frost (🏔️) */
+.nc-term,
+.nc-term[data-theme="nord"] {
+  --bg:            #0e1217;
+  --bg-elev:       #141922;
+  --bg-input:      #1a212c;
+  --bg-hover:      #232c3a;
+  --border:        rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --card-glow:     rgba(136, 192, 208, 0.04);
+  --text:          #eceff4;
+  --text-muted:    #b0b8c6;
+  --text-dim:      #768294;
+  --accent:        #88c0d0;
+  --accent-soft:   rgba(136, 192, 208, 0.12);
+  --success:       #a3be8c;
+  --danger:        #bf616a;
+  --warning:       #ebcb8b;
+  --info:          #81a1c1;
+}
+
+/* 2. Everforest Warm Earth (🌲) */
+.nc-term[data-theme="everforest"] {
+  --bg:            #141819;
+  --bg-elev:       #1b2123;
+  --bg-input:      #222a2d;
+  --bg-hover:      #2d373b;
+  --border:        rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --card-glow:     rgba(167, 192, 128, 0.04);
+  --text:          #d3c6aa;
+  --text-muted:    #a7b3a4;
+  --text-dim:      #7a8478;
+  --accent:        #a7c080;
+  --accent-soft:   rgba(167, 192, 128, 0.14);
+  --success:       #a7c080;
+  --danger:        #e67e80;
+  --warning:       #dbbc7f;
+  --info:          #7fbbb3;
+}
+
+.nc-term {
   min-height: 100vh;
   min-height: 100dvh;
   background-color: var(--bg);
@@ -151,7 +194,7 @@
   font-size: 0.74rem;
   color: var(--accent);
   background: var(--accent-soft);
-  border: 1px solid rgba(255, 180, 84, 0.35);
+  border: 1px solid var(--accent);
   padding: 0.2rem 0.5rem;
   border-radius: var(--radius);
   animation: nc-pop 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -222,6 +265,25 @@
   gap: 0.45rem;
 }
 
+.nc-theme-btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  gap: 0.45rem;
+  background: var(--bg-input);
+  border: 1px solid var(--border-strong);
+  color: var(--accent);
+}
+
+.nc-theme-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: #fff;
+  box-shadow: 0 0 10px var(--accent-soft);
+}
+
 .nc-btn:hover {
   background: var(--bg-hover);
   border-color: var(--border-strong);
@@ -235,14 +297,14 @@
 
 .nc-btn-accent {
   background: var(--accent-soft);
-  border-color: rgba(255, 180, 84, 0.35);
+  border-color: var(--accent);
   color: var(--accent);
 }
 
 .nc-btn-accent:hover {
-  background: rgba(255, 180, 84, 0.22);
+  background: var(--accent-soft);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--text);
   box-shadow: 0 0 8px var(--accent-soft);
 }
 
@@ -320,11 +382,10 @@
 }
 
 /* Card System */
-/* Card System — NetCheck Signature Amber Outlines */
 .nc-card {
   background: var(--bg-elev);
-  border: 1px solid rgba(255, 180, 84, 0.28);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 180, 84, 0.08);
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25), 0 0 0 1px var(--card-glow);
   border-radius: var(--radius-lg);
   margin-bottom: 1.25rem;
   overflow: hidden;
@@ -332,8 +393,8 @@
 }
 
 .nc-card:hover {
-  border-color: rgba(255, 180, 84, 0.55);
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4), 0 0 0 1px var(--accent-soft);
+  border-color: var(--border-strong);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35), 0 0 0 1px var(--accent-soft);
 }
 
 .nc-card.is-root-card {
@@ -353,8 +414,8 @@
   flex-wrap: wrap;
   gap: 0.5rem;
   padding: 0.65rem 1rem;
-  background: rgba(13, 18, 24, 0.9);
-  border-bottom: 1px dashed rgba(255, 180, 84, 0.25);
+  background: var(--bg-input);
+  border-bottom: 1px dashed var(--border-strong);
   font-size: 0.84rem;
 }
 
@@ -471,15 +532,14 @@
   }
 }
 
-/* All tags have NetCheck amber outlines by default */
+/* Tags: clean neutral dark outlines by default, theme accent on hover/accent */
 .nc-tag {
   font-size: 0.74rem;
   padding: 0.2rem 0.55rem;
-  background: rgba(255, 180, 84, 0.06);
-  border: 1px solid rgba(255, 180, 84, 0.32);
-  box-shadow: 0 0 0 1px rgba(255, 180, 84, 0.06);
+  background: var(--bg-input);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius);
-  color: var(--accent);
+  color: var(--text-muted);
   font-family: inherit;
   display: inline-block;
   white-space: nowrap;
@@ -490,14 +550,13 @@
 .nc-tag:hover {
   background: var(--accent-soft);
   border-color: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent);
-  color: #fff;
+  color: var(--text);
 }
 
 .nc-tag-accent {
   border-color: var(--accent);
-  color: #fff;
-  background: rgba(255, 180, 84, 0.18);
+  color: var(--accent);
+  background: var(--accent-soft);
   font-weight: 600;
 }
 
@@ -519,9 +578,9 @@
 .nc-tag-interactive:hover {
   transform: translateY(-2px);
   border-color: var(--accent);
-  background: rgba(255, 180, 84, 0.25);
+  background: var(--accent-soft);
   box-shadow: 0 0 0 2px var(--accent-soft);
-  color: #fff;
+  color: var(--text);
 }
 
 .nc-tag-interactive:active {
@@ -530,7 +589,7 @@
 
 /* Fastfetch Interactive Fish */
 .nc-fish-btn {
-  background: rgba(255, 180, 84, 0.08);
+  background: var(--bg-input);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius);
   min-height: 44px;
@@ -633,7 +692,7 @@
     flex-direction: column;
     gap: 0.12rem;
     padding-bottom: 0.35rem;
-    border-bottom: 1px dashed rgba(255, 180, 84, 0.12);
+    border-bottom: 1px dashed var(--border);
   }
 
   .nc-ff-item:last-child {
@@ -690,8 +749,8 @@
 
 .nc-service-cell {
   background: var(--bg-input);
-  border: 1px solid rgba(255, 180, 84, 0.28);
-  box-shadow: 0 0 0 1px rgba(255, 180, 84, 0.06), 0 2px 6px rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
   border-radius: var(--radius);
   padding: 0.95rem;
   display: flex;
@@ -701,34 +760,139 @@
   transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.18s ease;
 }
 
-/* NetCheck signature yellow outline on hover for all cells */
-.nc-service-cell:hover {
-  background: var(--bg-hover);
-  border-color: var(--accent);
-  box-shadow: 0 0 0 2px var(--accent), 0 6px 20px rgba(255, 180, 84, 0.2);
-  transform: translateY(-2px);
-}
-
 .nc-service-cell:active {
   transform: translateY(1px) scale(0.99);
 }
 
-/* NetCheck featured card has permanent prominent signature outline */
-.nc-service-cell-netcheck {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent), 0 2px 12px rgba(255, 180, 84, 0.18);
+/* Service-specific identity glows */
+.nc-service-cell-netcheck:hover, .nc-service-cell-netcheck:active {
+  background: var(--bg-hover);
+  border-color: var(--svc-netcheck);
+  box-shadow: 0 0 0 1px var(--svc-netcheck), 0 6px 20px var(--svc-netcheck-soft);
+  transform: translateY(-2px);
+}
+.nc-service-cell-netcheck .nc-svc-action-label {
+  color: var(--svc-netcheck);
 }
 
-.nc-service-cell-netcheck:hover {
-  border-color: #fff;
-  box-shadow: 0 0 0 2px var(--accent), 0 6px 24px rgba(255, 180, 84, 0.3);
+.nc-service-cell-storage:hover, .nc-service-cell-storage:active {
+  background: var(--bg-hover);
+  border-color: var(--svc-storage);
+  box-shadow: 0 0 0 1px var(--svc-storage), 0 6px 20px var(--svc-storage-soft);
+  transform: translateY(-2px);
+}
+.nc-service-cell-storage .nc-svc-action-label {
+  color: var(--svc-storage);
 }
 
+.nc-service-cell-metube:hover, .nc-service-cell-metube:active {
+  background: var(--bg-hover);
+  border-color: var(--svc-metube);
+  box-shadow: 0 0 0 1px var(--svc-metube), 0 6px 20px var(--svc-metube-soft);
+  transform: translateY(-2px);
+}
+.nc-service-cell-metube .nc-svc-action-label {
+  color: var(--svc-metube);
+}
+
+.nc-service-cell-github:hover, .nc-service-cell-github:active {
+  background: var(--bg-hover);
+  border-color: var(--svc-github);
+  box-shadow: 0 0 0 1px var(--svc-github), 0 6px 20px var(--svc-github-soft);
+  transform: translateY(-2px);
+}
+.nc-service-cell-github .nc-svc-action-label {
+  color: var(--svc-github);
+}
+
+.nc-service-cell-discord:hover, .nc-service-cell-discord:active {
+  background: var(--bg-hover);
+  border-color: var(--svc-discord);
+  box-shadow: 0 0 0 1px var(--svc-discord), 0 6px 20px var(--svc-discord-soft);
+  transform: translateY(-2px);
+}
+
+.nc-service-cell-email:hover, .nc-service-cell-email:active {
+  background: var(--bg-hover);
+  border-color: var(--svc-email);
+  box-shadow: 0 0 0 1px var(--svc-email), 0 6px 20px var(--svc-email-soft);
+  transform: translateY(-2px);
+}
+
+/* Service badges with brand accents */
 .nc-badge-netcheck {
+  color: var(--svc-netcheck);
+  background: var(--svc-netcheck-soft);
+  border-color: var(--svc-netcheck);
+}
+.nc-badge-netcheck::before { background: var(--svc-netcheck); }
+
+.nc-badge-storage {
+  color: var(--svc-storage);
+  background: var(--svc-storage-soft);
+  border-color: var(--svc-storage);
+}
+.nc-badge-storage::before { background: var(--svc-storage); }
+
+.nc-badge-metube {
+  color: var(--svc-metube);
+  background: var(--svc-metube-soft);
+  border-color: var(--svc-metube);
+}
+.nc-badge-metube::before { background: var(--svc-metube); }
+
+.nc-badge-github {
+  color: var(--svc-github);
+  background: var(--svc-github-soft);
+  border-color: var(--svc-github);
+}
+.nc-badge-github::before { background: var(--svc-github); }
+
+.nc-badge-discord {
+  color: var(--svc-discord);
+  background: var(--svc-discord-soft);
+  border-color: var(--svc-discord);
+}
+.nc-badge-discord::before { background: var(--svc-discord); }
+
+.nc-badge-email {
+  color: var(--svc-email);
+  background: var(--svc-email-soft);
+  border-color: var(--svc-email);
+}
+.nc-badge-email::before { background: var(--svc-email); }
+
+.nc-badge-root {
+  color: var(--danger);
+  border-color: rgba(255, 107, 107, 0.45);
+  background: rgba(255, 107, 107, 0.14);
+}
+.nc-badge-root::before { background: var(--danger); }
+
+.nc-svc-highlight {
   color: var(--accent);
-  background: var(--accent-soft);
-  border-color: var(--accent);
-  font-weight: 700;
+}
+.nc-service-cell-discord .nc-svc-highlight { color: var(--svc-discord); }
+.nc-service-cell-email .nc-svc-highlight { color: var(--svc-email); }
+
+.nc-svc-btn-discord {
+  background: var(--svc-discord-soft);
+  border-color: var(--svc-discord);
+  color: var(--svc-discord);
+}
+.nc-svc-btn-discord:hover {
+  background: var(--svc-discord);
+  color: #fff;
+}
+
+.nc-svc-btn-email {
+  background: var(--svc-email-soft);
+  border-color: var(--svc-email);
+  color: var(--svc-email);
+}
+.nc-svc-btn-email:hover {
+  background: var(--svc-email);
+  color: #fff;
 }
 
 /* Global focus outline in signature NetCheck yellow */
@@ -968,7 +1132,7 @@
   font-size: 0.76rem;
   color: var(--accent);
   background: var(--accent-soft);
-  border: 1px solid rgba(255, 180, 84, 0.35);
+  border: 1px solid var(--accent);
   padding: 0.15rem 0.5rem;
   border-radius: var(--radius);
   margin-left: 0.5rem;
@@ -1199,7 +1363,7 @@
   font-size: 0.72rem;
   color: var(--accent);
   background: var(--accent-soft);
-  border: 1px solid rgba(255, 180, 84, 0.3);
+  border: 1px solid var(--accent);
   padding: 0.2rem 0.55rem;
   border-radius: var(--radius);
   font-weight: 600;
@@ -1324,7 +1488,7 @@
 
 @keyframes nc-revert-pulse {
   0% {
-    box-shadow: inset 0 0 50px rgba(255, 180, 84, 0.45);
+    box-shadow: inset 0 0 50px var(--accent-soft);
   }
   35% {
     box-shadow: inset 0 0 70px rgba(106, 210, 127, 0.35);
@@ -1348,7 +1512,7 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.6rem 0.85rem;
-  background: rgba(255, 180, 84, 0.08);
+  background: var(--accent-soft);
   border: 1px dashed var(--accent);
   border-radius: var(--radius);
   margin-top: 0.75rem;
