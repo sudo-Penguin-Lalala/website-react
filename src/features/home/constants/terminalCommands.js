@@ -1,3 +1,5 @@
+import { getSpinAchievement } from "../hooks/useLogoSpin";
+
 export function getHelpOutput() {
   return (
     `[root@reactor ~]# help\n` +
@@ -6,6 +8,7 @@ export function getHelpOutput() {
     `  • uname -a            Print kernel version & CPU architecture\n` +
     `  • whoami              Show current operator privileges & UID/GID\n` +
     `  • free -h             Check system memory & swap statistics\n` +
+    `  • power               Show logo spins & power stats\n` +
     `  • ls -la              List directory contents and file modes\n` +
     `  • cat flag.txt        Read homelab privilege escalation flag\n` +
     `  • cat classified.env  Inspect sanitized reactor environment vars\n\n` +
@@ -109,3 +112,29 @@ export function getRebootOutput(cleanCmd, isVi) {
       `The system is going down for reboot NOW!\n` +
       `... Rebooted cleanly. Uptime: 0 days, 0 hours, 1 second. Just kidding, still online.`;
 }
+
+export function getPowerOutput(isVi) {
+  let lifetime = 0;
+  let record = 0;
+  try {
+    lifetime = parseInt(localStorage.getItem("nnt:power_lifetime") || "0", 10) || 0;
+    record = parseInt(localStorage.getItem("nnt:power_record") || "0", 10) || 0;
+  } catch {
+    // Ignore
+  }
+
+  const estWh = Math.round(lifetime * 1.5);
+  const ach = getSpinAchievement(record || lifetime, isVi);
+
+  return (
+    `[root@reactor ~]# power\n` +
+    (isVi
+      ? `spins:   ${lifetime} (kỷ lục: ${record})\n` +
+        `energy:  ~${estWh} Wh\n` +
+        `status:  ${lifetime === 0 ? "chưa quay" : `[${ach.badge}] ${ach.title}`}`
+      : `spins:   ${lifetime} (best: ${record})\n` +
+        `energy:  ~${estWh} Wh\n` +
+        `status:  ${lifetime === 0 ? "idle" : `[${ach.badge}] ${ach.title}`}`)
+  );
+}
+
