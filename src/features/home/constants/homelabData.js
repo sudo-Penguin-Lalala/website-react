@@ -53,9 +53,9 @@ export const HOMELAB_SPECS = [
   { label: "Platform:", val: "Custom Edge Node · Linux ARM64" },
   { label: "OS / Kernel:", val: "Linux 6.x · Hardened Kernel" },
   { label: "Ingress:", val: "Cloudflare Zero Trust" },
-  { label: "Overlay & Mesh:", val: "Private WireGuard Mesh" },
-  { label: "Workloads:", val: "Docker Containers" },
-  { label: "Core Services:", val: "NetCheck · Nextcloud Storage · MeTube · Private Mail" },
+  { label: "Networking:", val: "Private WireGuard Mesh" },
+  { label: "Workloads:", val: "Isolated Docker Containers" },
+  { label: "Core Services:", val: "NetCheck · NNT's Storage · MeTube" },
 ];
 
 export const ROOT_EXTRA_SPECS = [
