@@ -12,12 +12,7 @@ import TerminalFooter from "./components/TerminalFooter";
 
 import "./styles/HomeV2.css";
 
-const HomeV2 = ({
-  navigate,
-  theme = "nord",
-  cycleTheme,
-  currentTheme,
-}) => {
+const HomeV2 = ({ navigate }) => {
   const { lang, t, toggle } = useI18n();
   const isVi = lang === "vi";
 
@@ -39,7 +34,7 @@ const HomeV2 = ({
     isSudoRef.current = isSudo;
   }, [isSudo]);
 
-  // Tactile Keyboard Shortcuts: 't' for theme, 'l' for lang, 'Esc' to exit root
+  // Tactile Keyboard Shortcuts: 'l' for lang, 'Esc' to exit root
   useEffect(() => {
     const handleKeyDown = (e) => {
       const activeTag = document.activeElement?.tagName?.toLowerCase();
@@ -58,9 +53,7 @@ const HomeV2 = ({
         return;
       }
 
-      if (e.key === "t" || e.key === "T") {
-        cycleTheme?.();
-      } else if (e.key === "l" || e.key === "L") {
+      if (e.key === "l" || e.key === "L") {
         toggle?.();
       } else if (e.key === "Escape") {
         if (isSudoRef.current) {
@@ -71,10 +64,10 @@ const HomeV2 = ({
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [cycleTheme, toggle, handleExitSudo]);
+  }, [toggle, handleExitSudo]);
 
   return (
-    <div className="nc-term" data-theme={theme}>
+    <div className="nc-term" data-theme="nord">
       <main id="main-content" className="nc-container">
         <BrandHeader
           isSudo={isSudo}
@@ -84,8 +77,6 @@ const HomeV2 = ({
           flag={t.flag}
           isVi={isVi}
           languageToggleAria={t.languageToggleAria}
-          cycleTheme={cycleTheme}
-          currentTheme={currentTheme}
           navigate={navigate}
         />
 
