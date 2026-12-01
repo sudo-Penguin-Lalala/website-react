@@ -1,6 +1,6 @@
 /* ============================================================
  * HomeV2: NetCheck-Flavored Terminal Portfolio
- * Sharp corners, modern minimalist palettes (Nord & Everforest),
+ * Sharp corners, modern minimalist Nord palette,
  * JetBrains Mono monospace throughout, ASCII decoration.
  * ============================================================ */
 
@@ -66,41 +66,6 @@
     radial-gradient(ellipse 60% 40% at 25% 70%, rgba(129, 161, 193, 0.06) 0%, transparent 60%);
 }
 
-/* 2. Everforest Warm Earth (🌲) */
-[data-theme="everforest"],
-.nc-term[data-theme="everforest"] {
-  --bg:                 #141819;
-  --bg-elev:            #1b2123;
-  --bg-input:           #222a2d;
-  --bg-hover:           #2d373b;
-  --border:             rgba(255, 255, 255, 0.08);
-  --border-strong:      rgba(255, 255, 255, 0.16);
-  --card-glow:          rgba(167, 192, 128, 0.04);
-  --text:               #d3c6aa;
-  --text-muted:         #a7b3a4;
-  --text-dim:           #7a8478;
-  --accent:             #a7c080;
-  --accent-soft:        rgba(167, 192, 128, 0.14);
-  --success:            #a7c080;
-  --danger:             #e67e80;
-  --warning:            #dbbc7f;
-  --info:               #7fbbb3;
-
-  /* Glassmorphism System - Smoky Flat Glass inspired by stem-web */
-  --glass-card:         rgba(16, 21, 22, 0.72);
-  --glass-card-hover:   rgba(20, 26, 27, 0.82);
-  --glass-border:       rgba(255, 255, 255, 0.08);
-  --glass-border-strong:rgba(255, 255, 255, 0.16);
-  --glass-console:      rgba(10, 14, 14, 0.85);
-
-  /* Ambient radial gradient canvas - static, single-rasterized bit-blit scroll */
-  --bg-mesh:
-    radial-gradient(ellipse 70% 45% at 15% 15%, rgba(167, 192, 128, 0.08) 0%, transparent 60%),
-    radial-gradient(ellipse 65% 55% at 85% 30%, rgba(127, 187, 179, 0.07) 0%, transparent 65%),
-    radial-gradient(ellipse 75% 45% at 50% 80%, rgba(219, 188, 127, 0.05) 0%, transparent 70%),
-    radial-gradient(ellipse 60% 40% at 25% 70%, rgba(131, 192, 146, 0.06) 0%, transparent 60%);
-}
-
 .nc-term {
   min-height: 100vh;
   min-height: 100dvh;
@@ -142,16 +107,6 @@
       radial-gradient(circle 260px at 85% 520px, rgba(94, 129, 172, 0.10) 0%, transparent 70%),
       radial-gradient(circle 280px at 15% 1800px, rgba(136, 192, 208, 0.10) 0%, transparent 70%),
       radial-gradient(circle 260px at 80% 2900px, rgba(94, 129, 172, 0.10) 0%, transparent 70%);
-  }
-
-  .nc-term[data-theme="everforest"] {
-    --bg-mesh:
-      radial-gradient(circle 280px at 15% 140px, rgba(167, 192, 128, 0.18) 0%, transparent 70%),
-      radial-gradient(circle 260px at 85% 520px, rgba(127, 187, 179, 0.16) 0%, transparent 70%),
-      radial-gradient(circle 300px at 10% 1150px, rgba(219, 188, 127, 0.14) 0%, transparent 75%),
-      radial-gradient(circle 300px at 90% 1650px, rgba(131, 192, 146, 0.16) 0%, transparent 75%),
-      radial-gradient(circle 280px at 15% 2300px, rgba(219, 188, 127, 0.14) 0%, transparent 70%),
-      radial-gradient(circle 260px at 80% 2900px, rgba(167, 192, 128, 0.15) 0%, transparent 70%);
   }
 }
 
@@ -394,8 +349,7 @@
   }
 }
 
-.nc-lang-btn,
-.nc-theme-btn {
+.nc-lang-btn {
   min-height: 44px;
   min-width: 44px;
   padding: 0.5rem 0.75rem;
@@ -404,16 +358,8 @@
   gap: 0.35rem;
 }
 
-.nc-theme-btn {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--border-strong);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-  color: var(--accent);
-}
-
 @media (pointer: fine) and (min-width: 641px) {
-  .nc-lang-btn,
-  .nc-theme-btn {
+  .nc-lang-btn {
     min-height: 34px;
     padding: 0.25rem 0.6rem;
   }
@@ -425,8 +371,7 @@
     flex-shrink: 0;
   }
 
-  .nc-lang-btn,
-  .nc-theme-btn {
+  .nc-lang-btn {
     min-height: 44px;
     min-width: 44px;
     padding: 0.5rem 0.65rem;
@@ -436,13 +381,6 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .nc-theme-btn:hover {
-    border-color: var(--accent);
-    background: var(--accent-soft);
-    color: var(--text);
-    box-shadow: 0 0 12px var(--accent-soft);
-  }
-
   .nc-btn:hover {
     background: rgba(255, 255, 255, 0.08);
     border-color: var(--border-strong);
