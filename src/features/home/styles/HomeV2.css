@@ -17,8 +17,8 @@
   /* Independent Brand Identity Colors for Services (Consistent across all themes) */
   --svc-netcheck:       #f59e0b;
   --svc-netcheck-soft:  rgba(245, 158, 11, 0.16);
-  --svc-facebook:       #1877f2;
-  --svc-facebook-soft:  rgba(24, 119, 242, 0.18);
+  --svc-steam:          #66c0f4;
+  --svc-steam-soft:     rgba(102, 192, 244, 0.18);
   --svc-metube:         #f43f5e;
   --svc-metube-soft:    rgba(244, 63, 94, 0.16);
   --svc-github:         #ffffff;
@@ -1157,18 +1157,18 @@
   color: var(--svc-netcheck);
 }
 
-/* 2. Facebook (Meta Blue) */
-.nc-service-cell-facebook {
-  --cell-glow: rgba(24, 119, 242, 0.28);
-  border-color: rgba(24, 119, 242, 0.38);
-  background: linear-gradient(165deg, rgba(24, 119, 242, 0.09) 0%, rgba(255, 255, 255, 0.02) 100%);
+/* 2. Steam (Valve Cyan-Blue) */
+.nc-service-cell-steam {
+  --cell-glow: rgba(102, 192, 244, 0.28);
+  border-color: rgba(102, 192, 244, 0.38);
+  background: linear-gradient(165deg, rgba(102, 192, 244, 0.09) 0%, rgba(255, 255, 255, 0.02) 100%);
 }
-.nc-service-cell-facebook:active {
-  background: linear-gradient(165deg, rgba(24, 119, 242, 0.18) 0%, rgba(255, 255, 255, 0.05) 100%);
-  border-color: var(--svc-facebook);
+.nc-service-cell-steam:active {
+  background: linear-gradient(165deg, rgba(102, 192, 244, 0.18) 0%, rgba(255, 255, 255, 0.05) 100%);
+  border-color: var(--svc-steam);
 }
-.nc-service-cell-facebook .nc-svc-action-label {
-  color: var(--svc-facebook);
+.nc-service-cell-steam .nc-svc-action-label {
+  color: var(--svc-steam);
 }
 
 /* 3. MeTube (Rose Red) */
@@ -1228,10 +1228,10 @@
     box-shadow: 0 0 0 1px var(--svc-netcheck), 0 8px 28px var(--svc-netcheck-soft);
     transform: translateY(-2px);
   }
-  .nc-service-cell-facebook:hover {
-    background: linear-gradient(165deg, rgba(24, 119, 242, 0.18) 0%, rgba(255, 255, 255, 0.05) 100%);
-    border-color: var(--svc-facebook);
-    box-shadow: 0 0 0 1px var(--svc-facebook), 0 8px 28px var(--svc-facebook-soft);
+  .nc-service-cell-steam:hover {
+    background: linear-gradient(165deg, rgba(102, 192, 244, 0.18) 0%, rgba(255, 255, 255, 0.05) 100%);
+    border-color: var(--svc-steam);
+    box-shadow: 0 0 0 1px var(--svc-steam), 0 8px 28px var(--svc-steam-soft);
     transform: translateY(-2px);
   }
   .nc-service-cell-metube:hover {
@@ -1268,12 +1268,12 @@
 }
 .nc-badge-netcheck::before { background: var(--svc-netcheck); }
 
-.nc-badge-facebook {
-  color: var(--svc-facebook);
-  background: var(--svc-facebook-soft);
-  border-color: var(--svc-facebook);
+.nc-badge-steam {
+  color: var(--svc-steam);
+  background: var(--svc-steam-soft);
+  border-color: var(--svc-steam);
 }
-.nc-badge-facebook::before { background: var(--svc-facebook); }
+.nc-badge-steam::before { background: var(--svc-steam); }
 
 .nc-badge-metube {
   color: var(--svc-metube);
