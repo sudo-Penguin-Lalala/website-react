@@ -1198,56 +1198,6 @@
   }
 }
 
-/* Service badges with brand accents */
-.nc-badge-netcheck {
-  color: var(--svc-netcheck);
-  background: var(--svc-netcheck-soft);
-  border-color: var(--svc-netcheck);
-}
-.nc-badge-netcheck::before { background: var(--svc-netcheck); }
-
-.nc-badge-steam {
-  color: var(--svc-steam);
-  background: var(--svc-steam-soft);
-  border-color: var(--svc-steam);
-}
-.nc-badge-steam::before { background: var(--svc-steam); }
-
-.nc-badge-metube {
-  color: var(--svc-metube);
-  background: var(--svc-metube-soft);
-  border-color: var(--svc-metube);
-}
-.nc-badge-metube::before { background: var(--svc-metube); }
-
-.nc-badge-github {
-  color: var(--svc-github);
-  background: var(--svc-github-soft);
-  border-color: var(--svc-github);
-}
-.nc-badge-github::before { background: var(--svc-github); }
-
-.nc-badge-discord {
-  color: var(--svc-discord);
-  background: var(--svc-discord-soft);
-  border-color: var(--svc-discord);
-}
-.nc-badge-discord::before { background: var(--svc-discord); }
-
-.nc-badge-email {
-  color: var(--svc-email);
-  background: var(--svc-email-soft);
-  border-color: var(--svc-email);
-}
-.nc-badge-email::before { background: var(--svc-email); }
-
-.nc-badge-root {
-  color: var(--danger);
-  border-color: rgba(255, 107, 107, 0.45);
-  background: rgba(255, 107, 107, 0.14);
-}
-.nc-badge-root::before { background: var(--danger); }
-
 .nc-svc-highlight {
   color: var(--accent);
 }
