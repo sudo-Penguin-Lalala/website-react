@@ -6,8 +6,6 @@ const BrandHeader = ({
   flag,
   isVi,
   languageToggleAria,
-  cycleTheme,
-  currentTheme,
   navigate,
 }) => {
   return (
@@ -69,27 +67,6 @@ const BrandHeader = ({
         >
           <span>blog</span>
         </a>
-
-        {currentTheme && (
-          <button
-            type="button"
-            className="nc-btn nc-theme-btn"
-            onClick={cycleTheme}
-            aria-label={
-              isVi
-                ? `Bảng màu: ${currentTheme.name}. Chạm hoặc nhấn T để đổi.`
-                : `Palette: ${currentTheme.name}. Tap or press T to switch.`
-            }
-            title={
-              isVi
-                ? `Chuyển sang ${currentTheme.id === "nord" ? "Forest (🌲)" : "Nord (🏔️)"} [Phím tắt: T]`
-                : `Switch to ${currentTheme.id === "nord" ? "Forest (🌲)" : "Nord (🏔️)"} [Hotkey: T]`
-            }
-          >
-            <span aria-hidden="true">{currentTheme.icon}</span>
-            <span>{currentTheme.name}</span>
-          </button>
-        )}
 
         <button
           type="button"

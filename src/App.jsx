@@ -3,7 +3,6 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { I18nProvider } from "./i18n/I18nProvider";
 import HomeV2 from "./pages/HomeV2";
 import { useRouter } from "./hooks/useRouter";
-import { useTheme } from "./features/home/hooks/useTheme";
 import "./App.css";
 
 const BlogList = lazy(() => import("./features/blog/components/BlogList"));
@@ -11,7 +10,6 @@ const BlogPost = lazy(() => import("./features/blog/components/BlogPost"));
 
 function AppContent() {
   const { page, slug, navigate } = useRouter();
-  const { theme, cycleTheme, currentTheme } = useTheme();
 
   return (
     <>
@@ -29,12 +27,7 @@ function AppContent() {
         </Suspense>
       )}
       {page !== "blog" && page !== "post" && (
-        <HomeV2
-          navigate={navigate}
-          theme={theme}
-          cycleTheme={cycleTheme}
-          currentTheme={currentTheme}
-        />
+        <HomeV2 navigate={navigate} />
       )}
     </>
   );
