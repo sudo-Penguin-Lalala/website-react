@@ -1,7 +1,7 @@
 {
   "name": "NNT - Thien Nguyen",
   "short_name": "NNT",
-  "description": "Homelab tinkerer, Linux enthusiast & self-hosted services portfolio.",
+  "description": "I like building and breaking my own servers. At least when something goes down at 2 AM, I know whose fault it is.",
   "icons": [
     {
       "src": "/icon-192.png",
