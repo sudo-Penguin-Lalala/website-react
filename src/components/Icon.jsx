@@ -5,7 +5,6 @@ import metube from "../assets/icons/metube.svg";
 import netcheck from "../assets/icons/netcheck.svg";
 import proton from "../assets/icons/proton.svg";
 import steam from "../assets/icons/steam.svg";
-import telecloud from "../assets/icons/telecloud.svg";
 import nnt from "../assets/icons/nnt.svg";
 
 const icons = {
@@ -16,7 +15,6 @@ const icons = {
   netcheck,
   proton,
   steam,
-  telecloud,
   nnt,
 };
 
