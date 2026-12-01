@@ -97,35 +97,35 @@ const ServicesGrid = ({ isSudo, isVi }) => {
             </div>
           </a>
 
-          {/* 2. Facebook */}
+          {/* 2. Steam */}
           <a
-            href="https://www.facebook.com/palera1nx/"
+            href="https://steamcommunity.com/id/nnt2589/"
             target="_blank"
             rel="noopener noreferrer"
-            className="nc-service-cell nc-service-cell-facebook"
+            className="nc-service-cell nc-service-cell-steam"
             onMouseMove={handleCellMouseMove}
             aria-label={
               isVi
-                ? "Facebook - Trang cá nhân của NNT"
-                : "Facebook - NNT's profile"
+                ? "Steam - Hồ sơ game của NNT"
+                : "Steam - NNT's gaming profile"
             }
           >
             <div className="nc-service-top">
               <div className="nc-service-icon">
-                <Icon name="facebook" width="22" height="22" />
+                <Icon name="steam" width="22" height="22" />
               </div>
             </div>
             <h3 className="nc-service-name">
-              <span>Facebook</span>
+              <span>Steam</span>
               <span className="nc-arrow">↗</span>
             </h3>
             <div className="nc-service-desc">
               {isVi
-                ? "Ít đăng bài nhưng vẫn lướt mỗi ngày. Nhắn Messenger cũng trả lời lẹ."
-                : "Rarely post anything, still online every day. Messenger works if you need me."}
+                ? "Thư viện toàn game mua lúc sale rồi để đó. Rảnh rỗi thì vào làm vài ván."
+                : "A library full of games bought on sale and barely touched. Add me if you want to play."}
             </div>
             <div className="nc-service-footer">
-              <span>facebook.com/palera1nx</span>
+              <span>steamcommunity.com/id/nnt2589</span>
               <span className="nc-svc-action-label">[open ↗]</span>
             </div>
           </a>
