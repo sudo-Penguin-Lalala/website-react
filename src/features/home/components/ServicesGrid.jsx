@@ -97,36 +97,36 @@ const ServicesGrid = ({ isSudo, isVi }) => {
             </div>
           </a>
 
-          {/* 2. NNT's Storage */}
+          {/* 2. Facebook */}
           <a
-            href="https://storage.nnt25.io.vn/accounts/register"
+            href="https://www.facebook.com/palera1nx/"
             target="_blank"
             rel="noopener noreferrer"
-            className="nc-service-cell nc-service-cell-storage"
+            className="nc-service-cell nc-service-cell-facebook"
             onMouseMove={handleCellMouseMove}
             aria-label={
               isVi
-                ? "NNT's Storage - Đăng ký lưu trữ đám mây cá nhân"
-                : "NNT's Storage - Personal cloud storage registration"
+                ? "Facebook - Trang cá nhân của NNT"
+                : "Facebook - NNT's profile"
             }
           >
             <div className="nc-service-top">
               <div className="nc-service-icon">
-                <Icon name="telecloud" width="22" height="22" />
+                <Icon name="facebook" width="22" height="22" />
               </div>
             </div>
             <h3 className="nc-service-name">
-              <span>NNT’s Storage</span>
+              <span>Facebook</span>
               <span className="nc-arrow">↗</span>
             </h3>
             <div className="nc-service-desc">
               {isVi
-                ? "Ổ đám mây cá nhân cho bạn bè lưu ảnh với file linh tinh. Đăng ký nhận dung lượng lưu trữ an toàn."
-                : "Personal cloud storage for backups and files. Instant private storage for friends."}
+                ? "Ít đăng bài nhưng vẫn lướt mỗi ngày. Nhắn Messenger cũng trả lời lẹ."
+                : "Rarely post anything, still online every day. Messenger works if you need me."}
             </div>
             <div className="nc-service-footer">
-              <span>storage.nnt25.io.vn</span>
-              <span className="nc-svc-action-label">[register ↵]</span>
+              <span>facebook.com/palera1nx</span>
+              <span className="nc-svc-action-label">[open ↗]</span>
             </div>
           </a>
 

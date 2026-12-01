@@ -94,8 +94,8 @@ const IdentityCard = ({
             </div>
             <p className="nc-profile-bio">
               {isVi
-                ? "Đam mê Linux và hệ thống tự host. Thích tự vận hành dịch vụ cá nhân, tôn trọng quyền riêng tư và dữ liệu độc lập. Tự dựng tự phá, tối ưu cho vui."
-                : "Linux and self-hosting enthusiast. Building private, privacy-respecting services and independent infrastructure. Breaking things on purpose and making them faster."}
+                ? "Thích tự dựng server rồi tự phá, ít ra sập lúc 2 giờ sáng thì biết chửi ai."
+                : "I like building and breaking my own servers. At least when something goes down at 2 AM, I know whose fault it is."}
             </p>
             {isSudo && (
               <div className="nc-tag-list">
