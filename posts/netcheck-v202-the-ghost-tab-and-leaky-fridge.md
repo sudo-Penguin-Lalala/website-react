@@ -11,7 +11,7 @@ Yeah. That was me with NetCheck v2.0.2.
 
 ---
 
-### The Mystery of the 404 Ghost Tab
+## The Mystery of the 404 Ghost Tab
 
 After releasing v2.0.0 and v2.0.1, I was strutting around like a proud peacock. The Go rewrite was glorious: 8.5MB Docker image, 7.6MB idle RAM, sub-millisecond responses. I was basically a wizard.
 
@@ -36,7 +36,7 @@ Two whole releases went by with an entire UI tab pointing into the cold, empty v
 
 ---
 
-### The DNS Resolver Was an Overly Friendly Golden Retriever
+## The DNS Resolver Was an Overly Friendly Golden Retriever
 
 Once I recovered from the humiliation of the 404 tab, I decided to aggressively test the rest of NetCheck to see what other stupid things I had done.
 
@@ -54,7 +54,7 @@ I had to put a bouncer in front of the golden retriever. Any custom DNS query tr
 
 ---
 
-### Leaving the Fridge Door Wide Open (Socket Leaks)
+## Leaving the Fridge Door Wide Open (Socket Leaks)
 
 Next up on my tour of questionable life choices: the IP lookup tool.
 
@@ -70,7 +70,7 @@ Do that a couple hundred times during a network hiccup, and your Linux kernel ru
 
 ---
 
-### Paranoia Level 999: Timing Attacks on Passwords
+## Paranoia Level 999: Timing Attacks on Passwords
 
 NetCheck lets you set an `AUTH_TOKEN` so random strangers on the Internet can't abuse your diagnostic server.
 
@@ -86,7 +86,7 @@ So in v2.0.2, NetCheck hashes both tokens into 32-byte SHA-256 digests first bef
 
 ---
 
-### Also: Rate Limiter on an All-Salad Diet
+## Also: Rate Limiter on an All-Salad Diet
 
 Previously, the rate limiter tracked every visitor IP in a Go map. If a botnet rotated through 500,000 fake IPs, the map just grew and grew like a Tamagotchi that never stops eating.
 
@@ -94,7 +94,7 @@ I slapped a hard ceiling of 10,000 IPs with automatic LRU eviction. Now when mem
 
 ---
 
-### The Moral of the Story
+## The Moral of the Story
 
 1. Always check if you actually registered your routes in `main.go`.
 2. Do not let your DNS resolver talk to strangers.

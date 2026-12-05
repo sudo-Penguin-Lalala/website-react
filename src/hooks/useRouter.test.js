@@ -41,4 +41,18 @@ describe("useRouter - Path Parsing & History Navigation", () => {
     expect(window.location.pathname).toBe("/");
     expect(window.location.hash).toBe("");
   });
+
+  it("skips state update, history push, and scroll when navigating to the same URL", () => {
+    window.history.replaceState(null, "", "/blog?tag=linux#top");
+    const pushSpy = vi.spyOn(window.history, "pushState");
+    const { result } = renderHook(() => useRouter());
+
+    act(() => {
+      result.current.navigate("/blog?tag=linux#top");
+    });
+
+    expect(pushSpy).not.toHaveBeenCalled();
+    expect(window.scrollTo).not.toHaveBeenCalled();
+    pushSpy.mockRestore();
+  });
 });

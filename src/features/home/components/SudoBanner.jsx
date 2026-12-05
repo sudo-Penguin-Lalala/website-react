@@ -1,6 +1,10 @@
 import { useState, useRef, useEffect, useCallback } from "preact/hooks";
 import { QUICK_COMMANDS } from "../constants/homelabData";
 
+const prefersReducedMotion = () =>
+  typeof window !== "undefined" &&
+  Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
+
 const SudoBanner = ({
   handleExitSudo,
   isExecuting,
@@ -48,19 +52,28 @@ const SudoBanner = ({
   // High refresh rate (60fps/120fps) exponential damping smoothing
   const startSmoothScroll = useCallback(() => {
     cancelAnimation();
+    const el = chipsRef.current;
+    if (!el) return;
+
+    if (prefersReducedMotion()) {
+      el.scrollLeft = targetScrollRef.current;
+      updateScrollIndicators();
+      return;
+    }
+
     const tick = () => {
-      const el = chipsRef.current;
-      if (!el) return;
-      const current = el.scrollLeft;
+      const node = chipsRef.current;
+      if (!node) return;
+      const current = node.scrollLeft;
       const target = targetScrollRef.current;
       const diff = target - current;
 
       if (Math.abs(diff) > 0.5) {
-        el.scrollLeft = current + diff * 0.22;
+        node.scrollLeft = current + diff * 0.22;
         updateScrollIndicators();
         rafIdRef.current = requestAnimationFrame(tick);
       } else {
-        el.scrollLeft = target;
+        node.scrollLeft = target;
         updateScrollIndicators();
         rafIdRef.current = null;
       }
@@ -167,12 +180,15 @@ const SudoBanner = ({
       if (hasDraggedRef.current) {
         // Kinetic momentum glide if user flicked during drag
         const el = chipsRef.current;
-        if (el && Math.abs(velocityRef.current) > 1.2) {
+        if (el && !prefersReducedMotion() && Math.abs(velocityRef.current) > 1.2) {
           let currentVel = -velocityRef.current;
           const friction = 0.93;
 
           const momentumTick = () => {
-            if (isDraggingRef.current) return;
+            if (isDraggingRef.current || prefersReducedMotion()) {
+              rafIdRef.current = null;
+              return;
+            }
             currentVel *= friction;
 
             if (Math.abs(currentVel) > 0.35) {
@@ -242,6 +258,13 @@ const SudoBanner = ({
         ? Math.max(0, targetScrollRef.current - distance)
         : Math.min(maxScroll, targetScrollRef.current + distance);
 
+    if (prefersReducedMotion()) {
+      cancelAnimation();
+      el.scrollLeft = targetScrollRef.current;
+      updateScrollIndicators();
+      return;
+    }
+
     startSmoothScroll();
   };
 
@@ -294,6 +317,9 @@ const SudoBanner = ({
             }
             className="nc-root-cmd-input"
             autoComplete="off"
+            autoCapitalize="none"
+            autoCorrect="off"
+            enterKeyHint="go"
             spellCheck="false"
             readOnly={isExecuting}
             aria-label={isVi ? "Nhập lệnh terminal" : "Terminal command input"}
@@ -391,7 +417,7 @@ const SudoBanner = ({
           aria-live="polite"
         >
           <div className="nc-root-output-head">
-            <span style={{ color: "var(--danger)", fontWeight: 700 }}>
+            <span className="nc-root-output-title">
               [TERMINAL OUTPUT]
             </span>
             <button

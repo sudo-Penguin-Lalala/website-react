@@ -72,9 +72,7 @@ function enhanceMetricText(html) {
 }
 
 // Configure DOMPurify hook once: enforce noopener noreferrer on external target="_blank"
-let hooksRegistered = false;
-if (typeof DOMPurify?.addHook === "function" && !hooksRegistered) {
-  hooksRegistered = true;
+if (typeof DOMPurify?.addHook === "function") {
   DOMPurify.addHook("afterSanitizeAttributes", (node) => {
     if (node.tagName === "A" && node.getAttribute("target") === "_blank") {
       node.setAttribute("rel", "noopener noreferrer");
@@ -95,7 +93,7 @@ renderer.code = function ({ text, lang }) {
     Object.hasOwn(Prism.languages, rawLang) &&
     typeof Prism.languages[rawLang] === "object"
       ? Prism.languages[rawLang]
-      : Prism.languages.text;
+      : null;
 
   let highlighted;
   try {

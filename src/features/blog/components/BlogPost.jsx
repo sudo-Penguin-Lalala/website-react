@@ -1,6 +1,7 @@
 import { useMemo, useState, useEffect, useRef } from "preact/hooks";
 import { getPostBySlug, formatPostDate } from "../utils/postLoader";
 import { renderMarkdown } from "../utils/markdownRenderer";
+import { setPageSeo, resetHomeSeo } from "../utils/blogSeo";
 import { useBlogTheme } from "../hooks/useBlogTheme";
 import avatar224 from "../../../assets/avatar-224.png";
 import avatar224Webp from "../../../assets/avatar-224.webp";
@@ -12,11 +13,30 @@ export default function BlogPost({
 }) {
   const { theme, toggleTheme, isDark } = useBlogTheme();
   const [copiedLink, setCopiedLink] = useState(false);
+  const [codeCopyStatus, setCodeCopyStatus] = useState("");
   const progressBarRef = useRef(null);
   const copyTimerRef = useRef(null);
+  const codeStatusTimerRef = useRef(null);
   const codeCopyTimersRef = useRef(new Map());
 
   const post = useMemo(() => getPostBySlug(slug), [slug]);
+
+  useEffect(() => {
+    if (post) {
+      setPageSeo({
+        title: `${post.title} — NNT Blog`,
+        description: post.summary || `${post.title} by Thien Nguyen (NNT).`,
+        canonical: `https://nnt25.io.vn/blog/${post.slug}`,
+      });
+    } else {
+      setPageSeo({
+        title: "404: Post Not Found — NNT Blog",
+        description: "The requested blog article could not be found.",
+        canonical: "https://nnt25.io.vn/blog",
+      });
+    }
+    return () => resetHomeSeo();
+  }, [post]);
 
   // Memoize rendered + DOMPurify-sanitized HTML strictly on post change
   const sanitizedHtml = useMemo(() => {
@@ -34,6 +54,7 @@ export default function BlogPost({
     const codeTimers = codeCopyTimersRef.current;
     return () => {
       if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      if (codeStatusTimerRef.current) clearTimeout(codeStatusTimerRef.current);
       codeTimers.forEach((id) => clearTimeout(id));
       codeTimers.clear();
     };
@@ -120,12 +141,17 @@ export default function BlogPost({
         if (existingTimer) clearTimeout(existingTimer);
 
         copyBtn.classList.add("is-copied");
+        copyBtn.setAttribute("aria-label", "Copied code");
         if (textEl) textEl.textContent = "copied!";
         if (glyphEl) glyphEl.textContent = "✓";
+        setCodeCopyStatus("Copied code");
+        if (codeStatusTimerRef.current) clearTimeout(codeStatusTimerRef.current);
+        codeStatusTimerRef.current = setTimeout(() => setCodeCopyStatus(""), 2000);
 
         const timerId = setTimeout(() => {
           codeCopyTimersRef.current.delete(copyBtn);
           copyBtn.classList.remove("is-copied");
+          copyBtn.setAttribute("aria-label", "Copy code snippet");
           if (textEl) textEl.textContent = "copy";
           if (glyphEl) glyphEl.textContent = "⎘";
         }, 2000);
@@ -140,15 +166,44 @@ export default function BlogPost({
     return (
       <div className="nc-blog-page" data-theme={theme}>
         <main id="main-content" className="nc-blog-container">
-          <nav className="nc-blog-nav">
-            <a href="/blog" onClick={handleBackToBlog} className="nc-blog-back-btn">
-              &lt; /blog
-            </a>
+          <nav className="nc-blog-nav" aria-label="Article navigation">
+            <div className="nc-blog-nav-left">
+              <a
+                href="/blog"
+                onClick={handleBackToBlog}
+                className="nc-blog-back-btn"
+                aria-label="Back to blog archive"
+              >
+                <span aria-hidden="true">&lt;</span>
+                <span>/blog</span>
+              </a>
+              <a
+                href="/"
+                onClick={handleBackHome}
+                className="nc-blog-back-btn"
+                aria-label="Back to terminal"
+              >
+                <span aria-hidden="true">&lt;</span>
+                <span>terminal</span>
+              </a>
+            </div>
+
+            <div className="nc-blog-nav-right">
+              <button
+                type="button"
+                className="nc-btn nc-blog-theme-btn"
+                onClick={toggleTheme}
+                aria-label={`Current theme: ${theme}. Tap to switch to ${isDark ? "light" : "dark"} mode.`}
+                title={`Switch to ${isDark ? "light" : "dark"} mode`}
+              >
+                <span>{isDark ? "[ dark ]" : "[ light ]"}</span>
+              </button>
+            </div>
           </nav>
-          <div style={{ textAlign: "center", padding: "4rem 1rem" }}>
+          <div className="nc-blog-empty" style={{ textAlign: "center", padding: "4rem 1rem" }}>
             <h1 className="nc-article-title">404: Post Not Found</h1>
             <p style={{ color: "var(--text-dim)" }}>
-              The article “{slug}” does not exist or has been moved.
+              The article “<span style={{ overflowWrap: "anywhere" }}>{slug}</span>” does not exist or has been moved.
             </p>
             <a
               href="/blog"
@@ -267,6 +322,9 @@ export default function BlogPost({
             )}
 
             {/* Rendered Markdown Body */}
+            <div className="sr-only" role="status" aria-live="polite">
+              {codeCopyStatus}
+            </div>
             <div
               className="nc-article-body"
               dangerouslySetInnerHTML={{
@@ -311,7 +369,7 @@ export default function BlogPost({
                 type="button"
                 onClick={handleCopyLink}
                 className="nc-blog-back-btn"
-                aria-label="Copy article link"
+                aria-label={copiedLink ? "Article link copied to clipboard" : "Copy article link"}
                 aria-live="polite"
               >
                 <span>

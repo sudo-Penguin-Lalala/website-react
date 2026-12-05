@@ -1,6 +1,5 @@
 import { useEffect, useRef } from "preact/hooks";
 import { useI18n } from "../../i18n/useI18n";
-import { profileData } from "../../config/links";
 import { useTerminalShell } from "./hooks/useTerminalShell";
 
 import BrandHeader from "./components/BrandHeader";
@@ -12,7 +11,7 @@ import TerminalFooter from "./components/TerminalFooter";
 
 import "./styles/HomeV2.css";
 
-const HomeV2 = ({ navigate }) => {
+const HomeV2 = ({ navigate, preloadBlog }) => {
   const { lang, t, toggle } = useI18n();
   const isVi = lang === "vi";
 
@@ -28,11 +27,8 @@ const HomeV2 = ({ navigate }) => {
     executeCommand,
   } = useTerminalShell(isVi, navigate);
 
-  // Keep a stable ref to isSudo to avoid rebuilding keydown listener when isSudo toggles
   const isSudoRef = useRef(isSudo);
-  useEffect(() => {
-    isSudoRef.current = isSudo;
-  }, [isSudo]);
+  isSudoRef.current = isSudo;
 
   // Tactile Keyboard Shortcuts: 'l' for lang, 'Esc' to exit root
   useEffect(() => {
@@ -78,6 +74,7 @@ const HomeV2 = ({ navigate }) => {
           isVi={isVi}
           languageToggleAria={t.languageToggleAria}
           navigate={navigate}
+          preloadBlog={preloadBlog}
         />
 
         {isSudo && (
@@ -96,7 +93,6 @@ const HomeV2 = ({ navigate }) => {
           isSudo={isSudo}
           isVi={isVi}
           profileName={t.profile.name}
-          altText={profileData.avatar?.alt}
         />
 
         <FastfetchCard isSudo={isSudo} isVi={isVi} />

@@ -2,7 +2,6 @@ import { describe, it, expect, vi, afterEach } from "vitest";
 import {
   parseFrontmatter,
   formatPostDate,
-  formatDateStr,
   calculateReadingTime,
 } from "./postLoader";
 
@@ -73,23 +72,39 @@ Body text`;
       expect(parseFrontmatter(null)).toEqual({ data: {}, content: "" });
       expect(parseFrontmatter(undefined)).toEqual({ data: {}, content: "" });
     });
+
+    it("ignores blank/comment lines, strips inline # comments, and handles frontmatter without body/trailing newline", () => {
+      const rawMarkdown = `---
+# Leading comment
+title: "Draft Post"
+
+draft: true # wip
+status: active # ready
+---`;
+
+      const { data, content } = parseFrontmatter(rawMarkdown);
+      expect(data.title).toBe("Draft Post");
+      expect(data.draft).toBe(true);
+      expect(data.status).toBe("active");
+      expect(content).toBe("");
+    });
   });
 
-  describe("formatPostDate & formatDateStr", () => {
+  describe("formatPostDate", () => {
     it("formats ISO date strings directly to YYYY-MM-DD", () => {
       expect(formatPostDate("2026-11-25")).toBe("2026-11-25");
-      expect(formatDateStr("2026-01-05T12:00:00Z")).toBe("2026-01-05");
+      expect(formatPostDate("2026-01-05T12:00:00Z")).toBe("2026-01-05");
     });
 
     it("formats parseable date strings to YYYY-MM-DD via Date fallback", () => {
-      const formatted = formatDateStr("Nov 25, 2026 UTC");
+      const formatted = formatPostDate("Nov 25, 2026 UTC");
       expect(formatted).toBe("2026-11-25");
     });
 
     it("returns safe fallback on invalid date string without throwing", () => {
       expect(formatPostDate("not-a-date")).toBe("not-a-date");
       expect(formatPostDate("")).toBe("");
-      expect(formatDateStr(null)).toBe("");
+      expect(formatPostDate(null)).toBe("");
     });
   });
 

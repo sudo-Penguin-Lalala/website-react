@@ -7,6 +7,7 @@ const BrandHeader = ({
   isVi,
   languageToggleAria,
   navigate,
+  preloadBlog,
 }) => {
   return (
     <header className="nc-hdr">
@@ -48,13 +49,19 @@ const BrandHeader = ({
             </span>
           </button>
         </h1>
-        {sudoHint && <span className="nc-sudo-hint">{sudoHint}</span>}
+        {sudoHint && (
+          <span className="nc-sudo-hint" role="status" aria-live="polite">
+            {sudoHint}
+          </span>
+        )}
       </div>
 
       <div className="nc-hdr-actions">
         <a
           href="/blog"
           className="nc-btn nc-blog-nav-btn"
+          onMouseEnter={preloadBlog}
+          onFocus={preloadBlog}
           onClick={(e) => {
             if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
             if (navigate) {
@@ -80,7 +87,7 @@ const BrandHeader = ({
           }
           title={isVi ? "Chuyển sang English [Phím tắt: L]" : "Switch to Tiếng Việt [Hotkey: L]"}
         >
-          <span>{flag}</span>
+          <span aria-hidden="true">{flag}</span>
           <span>{isVi ? "VI" : "EN"}</span>
         </button>
       </div>

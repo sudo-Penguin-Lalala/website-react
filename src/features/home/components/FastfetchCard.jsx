@@ -73,10 +73,15 @@ const FastfetchCard = ({ isSudo, isVi }) => {
                         : `Cycle fish, currently: ${FISH_SPECIES[fishIndex].name}`)
                   }
                 >
-                  {FISH_SPECIES[fishIndex].emoji}
+                  <span aria-hidden="true">{FISH_SPECIES[fishIndex].emoji}</span>
                 </button>
                 {fishNotice && (
-                  <span key={sushiEats} className="nc-sushi-notice">
+                  <span
+                    key={sushiEats}
+                    className="nc-sushi-notice"
+                    role="status"
+                    aria-live="polite"
+                  >
                     {fishNotice}
                   </span>
                 )}

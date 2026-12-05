@@ -19,7 +19,7 @@ So naturally, instead of doing normal human activities like going outside or sle
 
 ---
 
-### The "Zero-Disk" Cult: Deleting the Filesystem Entirely
+## The "Zero-Disk" Cult: Deleting the Filesystem Entirely
 
 In v2.0.0, NetCheck literally holds zero state on disk. You can run the container with `read_only: true` and Docker will just nod respectfully:
 
@@ -29,7 +29,7 @@ In v2.0.0, NetCheck literally holds zero state on disk. You can run the containe
 
 ---
 
-### The Cold Hard Numbers (For People Who Like Percentages)
+## The Cold Hard Numbers (For People Who Like Percentages)
 
 Before getting into the networking guts, here is what the rewrite did to the production footprint:
 
@@ -42,7 +42,7 @@ Before getting into the networking guts, here is what the rewrite did to the pro
 
 ---
 
-### The Big Reality Check (Did Ping Get Any Faster?)
+## The Big Reality Check (Did Ping Get Any Faster?)
 
 The container starts in 12 milliseconds flat. Idle memory sits at a jaw-dropping 7.6MB.
 

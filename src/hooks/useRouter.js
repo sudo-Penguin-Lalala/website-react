@@ -65,11 +65,20 @@ export function useRouter() {
     if (!targetPath) return;
 
     const currentFull = `${window.location.pathname}${window.location.search}${window.location.hash}`;
-    if (currentFull !== targetPath) {
-      window.history.pushState(null, "", targetPath);
+    if (currentFull === targetPath) {
+      return;
     }
 
-    setCurrentRoute(parsePath(targetPath, ""));
+    window.history.pushState(null, "", targetPath);
+
+    const nextRoute = parsePath(targetPath, "");
+    setCurrentRoute((prev) =>
+      prev.page === nextRoute.page &&
+      prev.slug === nextRoute.slug &&
+      prev.path === nextRoute.path
+        ? prev
+        : nextRoute
+    );
     if (typeof window.scrollTo === "function") {
       try {
         window.scrollTo({ top: 0, left: 0, behavior: "instant" });

@@ -29,6 +29,8 @@ const Icon = ({ name, width = 24, height = 24, ...props }) => {
       aria-hidden="true"
       width={width}
       height={height}
+      decoding="async"
+      draggable={false}
       {...props}
     />
   );

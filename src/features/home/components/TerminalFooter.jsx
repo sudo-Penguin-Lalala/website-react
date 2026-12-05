@@ -22,7 +22,6 @@ const TerminalFooter = ({ isVi }) => {
           type="button"
           className="nc-footer-logo-btn"
           onClick={handleSpinLogo}
-          style={{ transform: `rotate(${spinDeg}deg)` }}
           title={isVi ? "Bấm để quay logo chơi :D" : "Click to spin logo :D"}
           aria-label={
             isVi
@@ -30,7 +29,12 @@ const TerminalFooter = ({ isVi }) => {
               : `NNT logo, spun ${spinCount} times`
           }
         >
-          <Icon name="nnt" width="22" height="22" />
+          <span
+            className="nc-footer-logo-icon"
+            style={{ transform: `rotate(${spinDeg}deg)` }}
+          >
+            <Icon name="nnt" width="22" height="22" />
+          </span>
         </button>
         <span>© 2026 Thien Nguyen</span>
         {isSpinBadgeVisible && (
@@ -40,9 +44,11 @@ const TerminalFooter = ({ isVi }) => {
             onClick={() => copyReceipt(isVi)}
             title={isVi ? "Chạm để sao chép kết quả" : "Tap to copy"}
             aria-label={
-              isVi
-                ? `Đạt ${achievement.badge}: ${achievement.title}. Chạm để sao chép.`
-                : `Achieved ${achievement.badge}: ${achievement.title}. Tap to copy.`
+              copied
+                ? (isVi ? "Đã chép!" : "Copied!")
+                : (isVi
+                  ? `Đạt ${achievement.badge}: ${achievement.title}. Chạm để sao chép.`
+                  : `Achieved ${achievement.badge}: ${achievement.title}. Tap to copy.`)
             }
             aria-live="polite"
           >

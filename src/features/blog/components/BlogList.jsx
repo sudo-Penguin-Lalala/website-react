@@ -1,5 +1,6 @@
-import { useState, useMemo } from "preact/hooks";
+import { useState, useMemo, useEffect } from "preact/hooks";
 import { getAllPosts, getAllTags, formatPostDate } from "../utils/postLoader";
+import { setPageSeo, resetHomeSeo } from "../utils/blogSeo";
 import { useBlogTheme } from "../hooks/useBlogTheme";
 import "../styles/Blog.css";
 
@@ -10,6 +11,16 @@ export default function BlogList({ navigate }) {
 
   const posts = useMemo(() => getAllPosts(), []);
   const allTags = useMemo(() => getAllTags(), []);
+
+  useEffect(() => {
+    setPageSeo({
+      title: "Blog — NNT (Thien Nguyen)",
+      description:
+        "Technical notes, homelab experiments, and engineering postmortems by Thien Nguyen (NNT).",
+      canonical: "https://nnt25.io.vn/blog",
+    });
+    return () => resetHomeSeo();
+  }, []);
 
   const filteredPosts = useMemo(() => {
     return posts.filter((post) => {
@@ -92,13 +103,7 @@ export default function BlogList({ navigate }) {
                 <button
                   type="button"
                   onClick={() => setActiveTag(null)}
-                  style={{
-                    background: "none",
-                    border: "none",
-                    color: "inherit",
-                    cursor: "pointer",
-                    padding: "0 0.2rem",
-                  }}
+                  className="nc-blog-clear-btn"
                   aria-label="Clear active tag"
                 >
                   ×
@@ -113,7 +118,7 @@ export default function BlogList({ navigate }) {
           <div className="nc-blog-search-box">
             <span className="nc-blog-search-glyph" aria-hidden="true">&gt;</span>
             <input
-              type="text"
+              type="search"
               name="search"
               value={search}
               onInput={(e) => setSearch(e.target.value)}
@@ -121,19 +126,16 @@ export default function BlogList({ navigate }) {
               className="nc-blog-search-input"
               aria-label="Filter posts"
               autoComplete="off"
+              autoCapitalize="none"
+              autoCorrect="off"
+              enterKeyHint="search"
               spellCheck="false"
             />
             {search && (
               <button
                 type="button"
                 onClick={() => setSearch("")}
-                style={{
-                  background: "none",
-                  border: "none",
-                  color: "var(--text-dim)",
-                  cursor: "pointer",
-                  fontSize: "0.875rem",
-                }}
+                className="nc-blog-clear-btn"
                 aria-label="Clear search"
               >
                 esc
@@ -161,22 +163,15 @@ export default function BlogList({ navigate }) {
           )}
         </div>
 
+        <div className="sr-only" role="status" aria-live="polite">
+          {filteredPosts.length} {filteredPosts.length === 1 ? "post" : "posts"} shown
+        </div>
+
         {/* Posts List */}
         <div className="nc-blog-posts-list">
           {filteredPosts.length === 0 ? (
-            <div
-              style={{
-                padding: "2.5rem 1rem",
-                textAlign: "center",
-                color: "var(--text-dim)",
-                background: "var(--bg-elev)",
-                border: "1px dashed var(--border)",
-                borderRadius: "var(--radius)",
-              }}
-            >
-              <p style={{ margin: "0 0 0.5rem 0" }}>
-                No posts matching current filter.
-              </p>
+            <div className="nc-blog-empty">
+              <p>No posts matching current filter.</p>
               {(search || activeTag) && (
                 <button
                   type="button"
@@ -185,7 +180,6 @@ export default function BlogList({ navigate }) {
                     setActiveTag(null);
                   }}
                   className="nc-blog-chip is-active"
-                  style={{ marginTop: "0.5rem" }}
                 >
                   Clear filters
                 </button>

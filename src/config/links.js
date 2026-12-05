@@ -1,11 +1,3 @@
-export const profileData = {
-  name: 'Thien Nguyen',
-  avatar: {
-    alt: 'Thien Nguyen - profile photo'
-  },
-  footer: '© 2026 Thien Nguyen ✦ All Rights Reserved ✦'
-};
-
 /**
  * Obfuscated email retriever to prevent automated crawlers & regex bots
  * from scraping the raw email address from static source/bundles.
@@ -20,4 +12,3 @@ export const getContactEmail = () => {
   }
   return ["contact", "nnt25.io.vn"].join(String.fromCharCode(64));
 };
-

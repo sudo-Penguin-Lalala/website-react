@@ -86,6 +86,7 @@ const IdentityCard = ({
                 onClick={handleTagClick}
                 title={isVi ? "Bấm để đổi danh hiệu!" : "Click to cycle titles!"}
                 aria-label={isVi ? "Đổi danh hiệu cá nhân" : "Cycle title"}
+                aria-live="polite"
               >
                 <span key={tagIndex} className="nc-swap-text">
                   {currentTagText}
@@ -99,17 +100,7 @@ const IdentityCard = ({
             </p>
             {isSudo && (
               <div className="nc-tag-list">
-                <span
-                  className="nc-tag"
-                  style={{
-                    borderColor: "var(--danger)",
-                    color: "var(--danger)",
-                    background: "rgba(255,107,107,0.15)",
-                    fontWeight: 700,
-                  }}
-                >
-                  # SUDOER
-                </span>
+                <span className="nc-tag nc-tag-root"># SUDOER</span>
               </div>
             )}
           </div>

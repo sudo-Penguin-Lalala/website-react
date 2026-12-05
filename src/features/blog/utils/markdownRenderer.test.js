@@ -65,4 +65,11 @@ describe("markdownRenderer - marked@18 Token Renderer & XSS Hardening", () => {
     expect(html).toContain('id="user-content-main-content"');
     expect(html).toContain('rel="noopener noreferrer"');
   });
+
+  it("safely renders plain text code blocks when no Prism grammar matches", () => {
+    const html = renderMarkdown("```text\n<script>alert(1)</script>\n```");
+    expect(html).toContain('data-lang="text"');
+    expect(html).toContain("&lt;script&gt;alert(1)&lt;/script&gt;");
+    expect(html).not.toContain("<script>");
+  });
 });
