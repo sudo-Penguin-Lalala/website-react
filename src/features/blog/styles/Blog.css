@@ -139,20 +139,10 @@ h4 {
   padding: 0.75rem 1rem;
   margin-bottom: 2rem;
   background: var(--bg-elev);
-  backdrop-filter: blur(16px) saturate(180%);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
   transition: border-color 0.2s cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  .nc-blog-nav {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    background: var(--bg-elev);
-  }
 }
 
 .nc-blog-nav-left {
@@ -346,6 +336,23 @@ h4 {
 
 .nc-blog-search-input::placeholder {
   color: var(--text-dim);
+}
+
+.nc-blog-tag-clear {
+  position: relative;
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  padding: 0 0.2rem;
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+.nc-blog-tag-clear::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
 }
 
 .nc-blog-clear-btn {

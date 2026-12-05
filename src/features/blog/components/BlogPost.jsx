@@ -191,7 +191,7 @@ export default function BlogPost({
             <div className="nc-blog-nav-right">
               <button
                 type="button"
-                className="nc-btn nc-blog-theme-btn"
+                className="nc-blog-theme-btn"
                 onClick={toggleTheme}
                 aria-label={`Current theme: ${theme}. Tap to switch to ${isDark ? "light" : "dark"} mode.`}
                 title={`Switch to ${isDark ? "light" : "dark"} mode`}
@@ -255,7 +255,7 @@ export default function BlogPost({
           <div className="nc-blog-nav-right">
             <button
               type="button"
-              className="nc-btn nc-blog-theme-btn"
+              className="nc-blog-theme-btn"
               onClick={toggleTheme}
               aria-label={`Current theme: ${theme}. Tap to switch to ${isDark ? "light" : "dark"} mode.`}
               title={`Switch to ${isDark ? "light" : "dark"} mode`}

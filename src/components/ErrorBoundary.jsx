@@ -71,7 +71,7 @@ class ErrorBoundary extends Component {
             <p className="error-boundary__msg">
               An unexpected error occurred while loading this page.
             </p>
-            <div style={{ display: "flex", gap: "0.75rem", justifyContent: "center", flexWrap: "wrap" }}>
+            <div className="error-boundary__actions">
               <button
                 type="button"
                 className="error-boundary__btn"
@@ -81,7 +81,7 @@ class ErrorBoundary extends Component {
               </button>
               <button
                 type="button"
-                className="error-boundary__btn"
+                className="error-boundary__btn-secondary"
                 onClick={this.handleBackHome}
               >
                 Back to Home

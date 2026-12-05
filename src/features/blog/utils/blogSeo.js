@@ -1,7 +1,7 @@
 const HOME_SEO = {
   title: "NNT - Thien Nguyen",
   description:
-    "Thien Nguyen (NNT) - Homelab tinkerer & Linux enthusiast. Building self-hosted services, open-source tools, and personal cloud infrastructure.",
+    "Thien Nguyen (NNT). I like building and breaking my own servers. At least when something goes down at 2 AM, I know whose fault it is.",
   canonical: "https://nnt25.io.vn/",
 };
 

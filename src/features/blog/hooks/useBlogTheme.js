@@ -27,9 +27,8 @@ export function useBlogTheme() {
     if (typeof document !== "undefined") {
       document.documentElement.style.colorScheme = theme;
       const themeColor = THEME_COLORS[theme] || THEME_COLORS.dark;
-      document
-        .querySelectorAll('meta[name="theme-color"]')
-        .forEach((meta) => meta.setAttribute("content", themeColor));
+      const meta = document.querySelector('meta[name="theme-color"]:not([media])');
+      if (meta) meta.setAttribute("content", themeColor);
     }
     try {
       localStorage.setItem(STORAGE_KEY, theme);
