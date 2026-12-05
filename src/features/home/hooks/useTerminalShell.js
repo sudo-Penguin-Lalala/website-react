@@ -2,8 +2,10 @@ import { useState, useEffect, useRef, useCallback } from "preact/hooks";
 import * as cmdUtils from "../constants/terminalCommands";
 import { getContactEmail } from "../../../config/links";
 
+let bannerPrinted = false;
+
 export function useTerminalShell(isVi, navigate) {
-  const [, setBrandClicks] = useState(0);
+  const brandClicksRef = useRef(0);
   const [isSudo, setIsSudo] = useState(false);
   const [sudoHint, setSudoHint] = useState("");
   const [rootOutput, setRootOutput] = useState("");
@@ -32,8 +34,11 @@ export function useTerminalShell(isVi, navigate) {
     return () => clearAllTimers();
   }, [clearAllTimers]);
 
-  // DevTools Console ASCII Art Banner on mount
+  // DevTools Console ASCII Art Banner on mount (once per session)
   useEffect(() => {
+    if (bannerPrinted) return;
+    bannerPrinted = true;
+
     const banner = `
 %c  _   _ _   _ _____ 
  | \\ | | \\ | |_   _|
@@ -65,28 +70,27 @@ Contact: ${getContactEmail()} | Discord: nnt2589
       return;
     }
 
-    setBrandClicks((prev) => {
-      const nextClicks = prev + 1;
-      if (nextClicks >= 5) {
-        setIsSudo(true);
-        setSudoHint("");
-        return 5;
-      }
-      const remaining = 5 - nextClicks;
-      setSudoHint(
-        isVi
-          ? `[còn ${remaining} lần click nữa…]`
-          : `[${remaining} more click${remaining > 1 ? "s" : ""}…]`
-      );
-      return nextClicks;
-    });
+    const nextClicks = brandClicksRef.current + 1;
+    if (nextClicks >= 5) {
+      brandClicksRef.current = 5;
+      setIsSudo(true);
+      setSudoHint("");
+      return;
+    }
+    brandClicksRef.current = nextClicks;
+    const remaining = 5 - nextClicks;
+    setSudoHint(
+      isVi
+        ? `[còn ${remaining} lần click nữa…]`
+        : `[${remaining} more click${remaining > 1 ? "s" : ""}…]`
+    );
   }, [isSudo, isVi, registerTimeout]);
 
   const handleExitSudo = useCallback(() => {
     clearAllTimers();
     isExecutingRef.current = false;
+    brandClicksRef.current = 0;
     setIsSudo(false);
-    setBrandClicks(0);
     setRootOutput("");
     setSudoHint("");
     setIsExecuting(false);

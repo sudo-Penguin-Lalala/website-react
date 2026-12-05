@@ -54,10 +54,7 @@ const ServicesGrid = ({ isSudo, isVi }) => {
             <span className="nc-win-dot nc-win-min" />
             <span className="nc-win-dot nc-win-max" />
           </div>
-          <h2
-            className="nc-card-title"
-            style={{ overflowWrap: "break-word", minWidth: 0 }}
-          >
+          <h2 className="nc-card-title">
             <span className="nc-prompt-glyph">&gt;</span> projects_and_connect {isSudo ? "--root-access" : ""}
           </h2>
         </div>
@@ -84,7 +81,7 @@ const ServicesGrid = ({ isSudo, isVi }) => {
             </div>
             <h3 className="nc-service-name">
               <span>NetCheck</span>
-              <span className="nc-arrow">↗</span>
+              <span className="nc-arrow" aria-hidden="true">↗</span>
             </h3>
             <div className="nc-service-desc">
               {isVi
@@ -117,7 +114,7 @@ const ServicesGrid = ({ isSudo, isVi }) => {
             </div>
             <h3 className="nc-service-name">
               <span>Steam</span>
-              <span className="nc-arrow">↗</span>
+              <span className="nc-arrow" aria-hidden="true">↗</span>
             </h3>
             <div className="nc-service-desc">
               {isVi
@@ -150,7 +147,7 @@ const ServicesGrid = ({ isSudo, isVi }) => {
             </div>
             <h3 className="nc-service-name">
               <span>MeTube</span>
-              <span className="nc-arrow">↗</span>
+              <span className="nc-arrow" aria-hidden="true">↗</span>
             </h3>
             <div className="nc-service-desc">
               {isVi
@@ -183,7 +180,7 @@ const ServicesGrid = ({ isSudo, isVi }) => {
             </div>
             <h3 className="nc-service-name">
               <span>GitHub</span>
-              <span className="nc-arrow">↗</span>
+              <span className="nc-arrow" aria-hidden="true">↗</span>
             </h3>
             <div className="nc-service-desc">
               {isVi
@@ -200,7 +197,6 @@ const ServicesGrid = ({ isSudo, isVi }) => {
           <div
             className="nc-service-cell nc-service-cell-discord"
             onMouseMove={handleCellMouseMove}
-            style={{ cursor: "default" }}
           >
             <div className="nc-service-top">
               <div className="nc-service-icon">
@@ -226,9 +222,9 @@ const ServicesGrid = ({ isSudo, isVi }) => {
                 }`}
                 onClick={handleCopyDiscord}
                 aria-label={
-                  isVi
-                    ? "Sao chép username Discord nnt2589"
-                    : "Copy Discord username nnt2589"
+                  copiedDiscord
+                    ? (isVi ? "Đã sao chép username Discord" : "Copied Discord username")
+                    : (isVi ? "Sao chép username Discord nnt2589" : "Copy Discord username nnt2589")
                 }
                 aria-live="polite"
               >
@@ -254,7 +250,6 @@ const ServicesGrid = ({ isSudo, isVi }) => {
           <div
             className="nc-service-cell nc-service-cell-email"
             onMouseMove={handleCellMouseMove}
-            style={{ cursor: "default" }}
           >
             <div className="nc-service-top">
               <div className="nc-service-icon">
@@ -280,9 +275,9 @@ const ServicesGrid = ({ isSudo, isVi }) => {
                 }`}
                 onClick={handleCopyEmail}
                 aria-label={
-                  isVi
-                    ? `Sao chép địa chỉ email ${contactEmail}`
-                    : `Copy email address ${contactEmail}`
+                  copiedEmail
+                    ? (isVi ? "Đã sao chép địa chỉ email" : "Copied email address")
+                    : (isVi ? `Sao chép địa chỉ email ${contactEmail}` : `Copy email address ${contactEmail}`)
                 }
                 aria-live="polite"
               >

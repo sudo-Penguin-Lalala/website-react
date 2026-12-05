@@ -19,7 +19,7 @@ Classic. The rewrite was barely 120 minutes old and already having a full-blown 
 
 ---
 
-### The Mystery of the Paranoid App
+## The Mystery of the Paranoid App
 
 NetCheck has strict anti-spoofing logic: it only trusts client IP headers (`CF-Connecting-IP`, `X-Forwarded-For`) if the incoming TCP socket matches an address range declared in `TRUSTED_PROXIES`.
 
@@ -36,7 +36,7 @@ Fixing it took a few lines: cleanly unmap IPv6 `::1`, support wildcard `*`, and 
 
 ---
 
-### Getting Rate-Limited by My Own App (Peak Developer Moment)
+## Getting Rate-Limited by My Own App (Peak Developer Moment)
 
 While rapidly clicking between tabs to test the IP fix (DNS -> Ping -> SSL -> WHOIS at 300 APM), the screen suddenly went pitch black and slapped me with:
 
@@ -55,7 +55,7 @@ So I un-hardcoded the whole thing:
 
 ---
 
-### Slashing CI Build Times: From Hamster Wheel to Rocket (7m -> 94s)
+## Slashing CI Build Times: From Hamster Wheel to Rocket (7m -> 94s)
 
 While pushing the hotfix, watching GitHub Actions spend **7 minutes** cross-compiling multi-arch Docker images via QEMU software emulation was testing my remaining sanity. A single CPU core was sweating bullets trying to translate ARM64 instructions on an x86 runner like a calculator trying to run Crysis.
 
@@ -67,7 +67,7 @@ Total CI time plummeted from **~7 minutes down to 1 minute 34 seconds** (4.5x fa
 
 ---
 
-### The Final Compose (Chef's Kiss)
+## The Final Compose (Chef's Kiss)
 
 ```yaml
 services:

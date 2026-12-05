@@ -3,12 +3,19 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-button, a, input, select, textarea {
+button, a, input, select, textarea, [role="button"] {
   touch-action: manipulation;
+}
+
+button, [role="button"] {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 
 html, body {
   overflow-x: clip;
+  overscroll-behavior-x: none;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -87,7 +94,7 @@ p {
 }
 
 /* Guardrails: Monospace, ASCII, Code & Terminal never re-wrap */
-pre, code, kbd, samp {
+pre, pre code, kbd, samp {
   text-wrap: nowrap;
 }
 
@@ -103,11 +110,23 @@ pre, code, kbd, samp {
 }
 
 .nc-loading-screen {
-  min-height: 60vh;
+  min-height: 60dvh;
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: inherit;
   font-size: 0.95rem;
   color: var(--text-dim, #8891a0);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
 }

@@ -11,6 +11,30 @@ class ErrorBoundary extends Component {
     return { hasError: true, error };
   }
 
+  componentDidMount() {
+    if (typeof window !== "undefined") {
+      window.addEventListener("popstate", this.handlePopState);
+    }
+  }
+
+  componentDidUpdate(prevProps) {
+    if (this.state.hasError && prevProps.resetKey !== this.props.resetKey) {
+      this.setState({ hasError: false, error: null });
+    }
+  }
+
+  componentWillUnmount() {
+    if (typeof window !== "undefined") {
+      window.removeEventListener("popstate", this.handlePopState);
+    }
+  }
+
+  handlePopState = () => {
+    if (this.state.hasError) {
+      this.setState({ hasError: false, error: null });
+    }
+  };
+
   componentDidCatch(error, errorInfo) {
     console.error("Uncaught error caught by ErrorBoundary:", error, errorInfo);
   }
@@ -26,6 +50,17 @@ class ErrorBoundary extends Component {
     }
   };
 
+  handleBackHome = () => {
+    try {
+      if (typeof window !== "undefined") {
+        window.location.assign("/");
+      }
+    } catch (err) {
+      console.warn("Navigate home failed, resetting error boundary state:", err);
+      this.setState({ hasError: false, error: null });
+    }
+  };
+
   render() {
     if (this.state.hasError) {
       return (
@@ -36,13 +71,22 @@ class ErrorBoundary extends Component {
             <p className="error-boundary__msg">
               An unexpected error occurred while loading this page.
             </p>
-            <button
-              type="button"
-              className="error-boundary__btn"
-              onClick={this.handleReload}
-            >
-              Reload Page
-            </button>
+            <div style={{ display: "flex", gap: "0.75rem", justifyContent: "center", flexWrap: "wrap" }}>
+              <button
+                type="button"
+                className="error-boundary__btn"
+                onClick={this.handleReload}
+              >
+                Reload Page
+              </button>
+              <button
+                type="button"
+                className="error-boundary__btn"
+                onClick={this.handleBackHome}
+              >
+                Back to Home
+              </button>
+            </div>
           </div>
         </div>
       );

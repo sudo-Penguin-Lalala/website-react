@@ -26,21 +26,26 @@ export function parseFrontmatter(raw) {
     return { data: {}, content: "" };
   }
 
-  const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
+  const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n([\s\S]*))?$/);
   if (!match) {
     return { data: {}, content: raw.trim() };
   }
 
   const yamlBlock = match[1];
-  const content = match[2].trim();
+  const content = (match[2] || "").trim();
   const data = {};
 
   const lines = yamlBlock.split(/\r?\n/);
   for (const line of lines) {
+    const trimmedLine = line.trim();
+    if (!trimmedLine || trimmedLine.startsWith("#")) continue;
+
     const colonIndex = line.indexOf(":");
     if (colonIndex === -1) continue;
 
     const key = line.slice(0, colonIndex).trim();
+    if (!key) continue;
+
     let val = line.slice(colonIndex + 1).trim();
 
     // Parse quoted strings
@@ -61,10 +66,14 @@ export function parseFrontmatter(raw) {
           .map((item) => item.trim().replace(/^["']|["']$/g, ""))
           .filter(Boolean);
       }
-    } else if (val === "true") {
-      val = true;
-    } else if (val === "false") {
-      val = false;
+    } else {
+      // Strip inline # comment on unquoted scalars (e.g. `draft: true # wip`)
+      val = val.replace(/\s+#.*$/, "").trim();
+      if (val === "true") {
+        val = true;
+      } else if (val === "false") {
+        val = false;
+      }
     }
 
     data[key] = val;
@@ -105,8 +114,6 @@ export function formatPostDate(dateStr) {
   }
 }
 
-export const formatDateStr = formatPostDate;
-
 let cachedPosts = null;
 let cachedTags = null;
 
@@ -124,10 +131,16 @@ export function getAllPosts() {
     const filename = path.split("/").pop() || "";
     const slug = filename.replace(/\.md$/, "");
 
-    if (!slug || seenSlugs.has(slug)) continue;
+    if (!slug) continue;
+    if (seenSlugs.has(slug)) {
+      console.warn(`[postLoader] Duplicate post slug "${slug}" at ${path}; skipping.`);
+      continue;
+    }
     seenSlugs.add(slug);
 
     const { data, content } = parseFrontmatter(rawContent);
+    if (data.draft === true) continue;
+
     const readingTime = calculateReadingTime(content);
 
     posts.push({

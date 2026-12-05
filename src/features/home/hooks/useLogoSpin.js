@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "preact/hooks";
+import { useState, useRef, useEffect, useCallback } from "preact/hooks";
 
 const LIFETIME_KEY = "nnt:power_lifetime";
 const RECORD_KEY = "nnt:power_record";
@@ -100,6 +100,7 @@ export function useLogoSpin() {
   const [isSpinBadgeLeaving, setIsSpinBadgeLeaving] = useState(false);
   const [copied, setCopied] = useState(false);
 
+  const spinCountRef = useRef(0);
   const spinIdleTimerRef = useRef(null);
   const spinResetTimerRef = useRef(null);
   const copyTimerRef = useRef(null);
@@ -112,10 +113,10 @@ export function useLogoSpin() {
     };
   }, []);
 
-  const handleSpinLogo = () => {
-    const nextDeg = spinDeg + 720;
-    const nextCount = spinCount + 1;
-    setSpinDeg(nextDeg);
+  const handleSpinLogo = useCallback(() => {
+    const nextCount = spinCountRef.current + 1;
+    spinCountRef.current = nextCount;
+    setSpinDeg((prev) => prev + 720);
     setSpinCount(nextCount);
     setIsSpinBadgeVisible(true);
     setIsSpinBadgeLeaving(false);
@@ -151,16 +152,18 @@ export function useLogoSpin() {
       spinResetTimerRef.current = setTimeout(() => {
         setIsSpinBadgeVisible(false);
         setIsSpinBadgeLeaving(false);
+        spinCountRef.current = 0;
         setSpinCount(0);
       }, 450);
     }, 5000);
-  };
+  }, []);
 
-  const copyReceipt = (isVi) => {
-    const ach = getSpinAchievement(spinCount, isVi);
+  const copyReceipt = useCallback((isVi) => {
+    const count = spinCountRef.current;
+    const ach = getSpinAchievement(count, isVi);
     const text = isVi
-      ? `Quay logo ${spinCount} vòng (${ach.wh}) trên nnt25.io.vn: [${ach.badge}] ${ach.title}.`
-      : `Spun logo ${spinCount} times (${ach.wh}) on nnt25.io.vn: [${ach.badge}] ${ach.title}.`;
+      ? `Quay logo ${count} vòng (${ach.wh}) trên nnt25.io.vn: [${ach.badge}] ${ach.title}.`
+      : `Spun logo ${count} times (${ach.wh}) on nnt25.io.vn: [${ach.badge}] ${ach.title}.`;
 
     if (!navigator.clipboard?.writeText) return;
     navigator.clipboard
@@ -173,7 +176,7 @@ export function useLogoSpin() {
       .catch((err) => {
         console.warn("Clipboard copy failed for spin receipt:", err);
       });
-  };
+  }, []);
 
   return {
     spinDeg,
