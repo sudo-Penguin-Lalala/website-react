@@ -1,6 +1,5 @@
 import { lazy, Suspense, useEffect } from "preact/compat";
 import ErrorBoundary from "./components/ErrorBoundary";
-import { I18nProvider } from "./i18n/I18nProvider";
 import HomeV2 from "./features/home/HomeV2";
 import { useRouter } from "./hooks/useRouter";
 import "./App.css";
@@ -59,9 +58,7 @@ function App() {
 
   return (
     <ErrorBoundary resetKey={path}>
-      <I18nProvider>
-        <AppContent page={page} slug={slug} navigate={navigate} />
-      </I18nProvider>
+      <AppContent page={page} slug={slug} navigate={navigate} />
     </ErrorBoundary>
   );
 }

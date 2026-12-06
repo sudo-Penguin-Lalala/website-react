@@ -334,34 +334,10 @@
   }
 }
 
-.nc-lang-btn {
-  min-height: 44px;
-  min-width: 44px;
-  padding: 0.5rem 0.75rem;
-  font-size: 0.78rem;
-  font-weight: 600;
-  gap: 0.35rem;
-}
-
-@media (pointer: fine) and (min-width: 641px) {
-  .nc-lang-btn {
-    min-height: 34px;
-    padding: 0.25rem 0.6rem;
-  }
-}
-
 @media (max-width: 640px) {
   .nc-hdr-actions {
     gap: 0.5rem;
     flex-shrink: 0;
-  }
-
-  .nc-lang-btn {
-    min-height: 44px;
-    min-width: 44px;
-    padding: 0.5rem 0.65rem;
-    font-size: 0.78rem;
-    gap: 0.25rem;
   }
 }
 

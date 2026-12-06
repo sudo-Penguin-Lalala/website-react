@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from "preact/hooks";
 import Icon from "../../../components/Icon";
 import { getContactEmail } from "../../../config/links";
 
-const ServicesGrid = ({ isSudo, isVi }) => {
+const ServicesGrid = ({ isSudo }) => {
   const [copiedDiscord, setCopiedDiscord] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const timersRef = useRef({ discord: null, email: null });
@@ -68,11 +68,7 @@ const ServicesGrid = ({ isSudo, isVi }) => {
             rel="noopener noreferrer"
             className="nc-service-cell nc-service-cell-netcheck"
             onMouseMove={handleCellMouseMove}
-            aria-label={
-              isVi
-                ? "NetCheck - Công cụ kiểm tra mạng"
-                : "NetCheck - Network diagnostics tool"
-            }
+            aria-label="NetCheck - Network diagnostics tool"
           >
             <div className="nc-service-top">
               <div className="nc-service-icon">
@@ -84,9 +80,7 @@ const ServicesGrid = ({ isSudo, isVi }) => {
               <span className="nc-arrow" aria-hidden="true">↗</span>
             </h3>
             <div className="nc-service-desc">
-              {isVi
-                ? "Gom hết mấy trò test mạng vào một trang cho đỡ phải mở chục tab terminal mỗi khi Wi-Fi giở chứng."
-                : "Every network test on one page: DNS, ping, traceroute, ports. Handy whenever the Wi-Fi acts weird."}
+              Every network test on one page: DNS, ping, traceroute, ports. Handy whenever the Wi-Fi acts weird.
             </div>
             <div className="nc-service-footer">
               <span>netcheck.nnt25.io.vn</span>
@@ -101,11 +95,7 @@ const ServicesGrid = ({ isSudo, isVi }) => {
             rel="noopener noreferrer"
             className="nc-service-cell nc-service-cell-steam"
             onMouseMove={handleCellMouseMove}
-            aria-label={
-              isVi
-                ? "Steam - Hồ sơ game của NNT"
-                : "Steam - NNT's gaming profile"
-            }
+            aria-label="Steam - NNT's gaming profile"
           >
             <div className="nc-service-top">
               <div className="nc-service-icon">
@@ -117,9 +107,7 @@ const ServicesGrid = ({ isSudo, isVi }) => {
               <span className="nc-arrow" aria-hidden="true">↗</span>
             </h3>
             <div className="nc-service-desc">
-              {isVi
-                ? "Thư viện toàn game mua lúc sale rồi để đó. Rảnh rỗi thì vào làm vài ván."
-                : "A library full of games bought on sale and barely touched. Add me if you want to play."}
+              A library full of games bought on sale and barely touched. Add me if you want to play.
             </div>
             <div className="nc-service-footer">
               <span>steamcommunity.com/id/nnt2589</span>
@@ -134,11 +122,7 @@ const ServicesGrid = ({ isSudo, isVi }) => {
             rel="noopener noreferrer"
             className="nc-service-cell nc-service-cell-metube"
             onMouseMove={handleCellMouseMove}
-            aria-label={
-              isVi
-                ? "MeTube - Tải video YouTube, TikTok, Facebook"
-                : "MeTube - Video downloader"
-            }
+            aria-label="MeTube - Video downloader"
           >
             <div className="nc-service-top">
               <div className="nc-service-icon">
@@ -150,9 +134,7 @@ const ServicesGrid = ({ isSudo, isVi }) => {
               <span className="nc-arrow" aria-hidden="true">↗</span>
             </h3>
             <div className="nc-service-desc">
-              {isVi
-                ? "Cứ dán link YouTube, TikTok hay Facebook vào là kéo video về máy. Không quảng cáo, không chuyển hướng rác."
-                : "Paste any video link from YouTube, TikTok, or Facebook and grab the file cleanly. No junk ads."}
+              Paste any video link from YouTube, TikTok, or Facebook and grab the file cleanly. No junk ads.
             </div>
             <div className="nc-service-footer">
               <span>metube.nnt25.io.vn</span>
@@ -167,11 +149,7 @@ const ServicesGrid = ({ isSudo, isVi }) => {
             rel="noopener noreferrer"
             className="nc-service-cell nc-service-cell-github"
             onMouseMove={handleCellMouseMove}
-            aria-label={
-              isVi
-                ? "GitHub - Kho mã nguồn của NNT"
-                : "GitHub - NNT's code repositories"
-            }
+            aria-label="GitHub - NNT's code repositories"
           >
             <div className="nc-service-top">
               <div className="nc-service-icon">
@@ -183,9 +161,7 @@ const ServicesGrid = ({ isSudo, isVi }) => {
               <span className="nc-arrow" aria-hidden="true">↗</span>
             </h3>
             <div className="nc-service-desc">
-              {isVi
-                ? "Mấy món mã nguồn mở với đống repo nghịch cuối tuần. Có cái xài được, có cái sống sót qua ngày thứ Hai."
-                : "Open-source stuff and weekend code experiments. Some work, some barely made it past Monday."}
+              Open-source stuff and weekend code experiments. Some work, some barely made it past Monday.
             </div>
             <div className="nc-service-footer">
               <span>github.com/sudo-Penguin-Lalala</span>
@@ -209,9 +185,7 @@ const ServicesGrid = ({ isSudo, isVi }) => {
             <div className="nc-service-desc">
               <strong className="nc-svc-highlight">nnt2589</strong>
               <p>
-                {isVi
-                  ? "Chỗ dễ lôi đầu tôi ra nhất. Cứ ping hoặc ném tin nhắn thẳng vào DM."
-                  : "Best place to reach me. Just ping or drop a message in DMs."}
+                Best place to reach me. Just ping or drop a message in DMs.
               </p>
             </div>
             <div className="nc-service-footer nc-service-footer-actions">
@@ -223,8 +197,8 @@ const ServicesGrid = ({ isSudo, isVi }) => {
                 onClick={handleCopyDiscord}
                 aria-label={
                   copiedDiscord
-                    ? (isVi ? "Đã sao chép username Discord" : "Copied Discord username")
-                    : (isVi ? "Sao chép username Discord nnt2589" : "Copy Discord username nnt2589")
+                    ? "Copied Discord username"
+                    : "Copy Discord username nnt2589"
                 }
                 aria-live="polite"
               >
@@ -235,11 +209,7 @@ const ServicesGrid = ({ isSudo, isVi }) => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="nc-btn nc-btn-accent nc-svc-action-btn nc-svc-btn-discord"
-                aria-label={
-                  isVi
-                    ? "Mở tin nhắn trực tiếp Discord với nnt2589"
-                    : "Open direct message with nnt2589 on Discord"
-                }
+                aria-label="Open direct message with nnt2589 on Discord"
               >
                 open dm ↗
               </a>
@@ -262,9 +232,7 @@ const ServicesGrid = ({ isSudo, isVi }) => {
             <div className="nc-service-desc">
               <strong className="nc-svc-highlight">{contactEmail}</strong>
               <p>
-                {isVi
-                  ? "Dành cho chuyện gì đó cần nghiêm túc hơn Discord. Thường check mail mỗi ngày."
-                  : "For anything that actually needs to be an email. I usually check it daily."}
+                For anything that actually needs to be an email. I usually check it daily.
               </p>
             </div>
             <div className="nc-service-footer nc-service-footer-actions">
@@ -276,8 +244,8 @@ const ServicesGrid = ({ isSudo, isVi }) => {
                 onClick={handleCopyEmail}
                 aria-label={
                   copiedEmail
-                    ? (isVi ? "Đã sao chép địa chỉ email" : "Copied email address")
-                    : (isVi ? `Sao chép địa chỉ email ${contactEmail}` : `Copy email address ${contactEmail}`)
+                    ? "Copied email address"
+                    : `Copy email address ${contactEmail}`
                 }
                 aria-live="polite"
               >
@@ -286,11 +254,7 @@ const ServicesGrid = ({ isSudo, isVi }) => {
               <a
                 href={`mailto:${contactEmail}`}
                 className="nc-btn nc-btn-accent nc-svc-action-btn nc-svc-btn-email"
-                aria-label={
-                  isVi
-                    ? `Gửi email tới ${contactEmail}`
-                    : `Send email to ${contactEmail}`
-                }
+                aria-label={`Send email to ${contactEmail}`}
               >
                 send ↵
               </a>

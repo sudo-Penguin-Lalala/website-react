@@ -63,16 +63,14 @@ export function getWhoamiOutput() {
   );
 }
 
-export function getFreeOutput(cleanCmd, isVi) {
+export function getFreeOutput(cleanCmd) {
   return (
     `[root@reactor ~]# ${cleanCmd}\n` +
     `               total        used        free      shared  buff/cache   available\n` +
     `Mem:           128Ti        0.0B       128Ti        0.0B        0.0B       128Ti\n` +
     `Swap:          512Ti        0.0B       512Ti\n\n` +
     `Notice: 128 TiB RAM successfully downloaded from downloadmoreram.com 🚀\n\n` +
-    (isVi
-      ? `Meme đấy, đừng có lên mạng tìm web tải RAM thật nhé. RAM là thanh phần cứng cắm trên bo mạch, không có chuyện bấm download về được đâu.`
-      : `Classic internet meme. RAM is physical hardware, you can't download it through a browser. Don't run executable files from fake RAM sites.`)
+    `Classic internet meme. RAM is physical hardware, you can't download it through a browser. Don't run executable files from fake RAM sites.`
   );
 }
 
@@ -115,27 +113,23 @@ export function getShadowOutput() {
   );
 }
 
-export function getRmRfOutput(cleanCmd, isVi) {
-  return isVi
-    ? `[root@reactor /]# ${cleanCmd}\n` +
-      `rm: cannot remove '/': Bị chặn rồi nhé. Toàn bộ container với dữ liệu vẫn nguyên vẹn, phá sao được.`
-    : `[root@reactor /]# ${cleanCmd}\n` +
-      `rm: cannot remove '/': Permission denied. All containers and configs are fine, nice try though.`;
+export function getRmRfOutput(cleanCmd) {
+  return (
+    `[root@reactor /]# ${cleanCmd}\n` +
+    `rm: cannot remove '/': Permission denied. All containers and configs are fine, nice try though.`
+  );
 }
 
-export function getRebootOutput(cleanCmd, isVi) {
-  return isVi
-    ? `[root@reactor ~]# ${cleanCmd}\n` +
-      `Broadcast message from root@reactor (pts/0):\n` +
-      `The system is going down for reboot NOW!\n` +
-      `… Khởi động lại xong. Uptime: 0 ngày, 0 giờ, 1 giây. Nói đùa thôi chứ server vẫn online.`
-    : `[root@reactor ~]# ${cleanCmd}\n` +
-      `Broadcast message from root@reactor (pts/0):\n` +
-      `The system is going down for reboot NOW!\n` +
-      `… Rebooted cleanly. Uptime: 0 days, 0 hours, 1 second. Just kidding, still online.`;
+export function getRebootOutput(cleanCmd) {
+  return (
+    `[root@reactor ~]# ${cleanCmd}\n` +
+    `Broadcast message from root@reactor (pts/0):\n` +
+    `The system is going down for reboot NOW!\n` +
+    `… Rebooted cleanly. Uptime: 0 days, 0 hours, 1 second. Just kidding, still online.`
+  );
 }
 
-export function getPowerOutput(isVi) {
+export function getPowerOutput() {
   let lifetime = 0;
   let record = 0;
   try {
@@ -146,28 +140,20 @@ export function getPowerOutput(isVi) {
   }
 
   const estWh = Math.round(lifetime * 1.5);
-  const ach = getSpinAchievement(record || lifetime, isVi);
+  const ach = getSpinAchievement(record || lifetime);
 
   return (
     `[root@reactor ~]# power\n` +
-    (isVi
-      ? `spins:   ${lifetime} (kỷ lục: ${record})\n` +
-        `energy:  ~${estWh} Wh\n` +
-        `status:  ${lifetime === 0 ? "chưa quay" : `[${ach.badge}] ${ach.title}`}`
-      : `spins:   ${lifetime} (best: ${record})\n` +
-        `energy:  ~${estWh} Wh\n` +
-        `status:  ${lifetime === 0 ? "idle" : `[${ach.badge}] ${ach.title}`}`)
+    `spins:   ${lifetime} (best: ${record})\n` +
+    `energy:  ~${estWh} Wh\n` +
+    `status:  ${lifetime === 0 ? "idle" : `[${ach.badge}] ${ach.title}`}`
   );
 }
 
-export function getSlOutput(isVi) {
-  const tip = isVi
-    ? "Có phải bạn muốn gõ 'ls'? 🚂 Choo-choo!"
-    : "Did you mean 'ls'? 🚂 Choo-choo!";
-
+export function getSlOutput() {
   return (
     `[root@reactor ~]# sl\n` +
-    `${tip}\n\n` +
+    `Did you mean 'ls'? 🚂 Choo-choo!\n\n` +
     `                 (  ) (@@) ( )  (@)  ()    @@    O  . . .\n` +
     `             ====        ________                ___________\n` +
     `         _D _|  |_______/        \\__I_I_____===__|_________|\n` +
@@ -180,7 +166,7 @@ export function getSlOutput(isVi) {
   );
 }
 
-export async function getBlogOutput(isVi) {
+export async function getBlogOutput() {
   const { getAllPosts, formatPostDate } = await import("../../blog/utils/postLoader");
   const posts = getAllPosts();
   const entries = posts
@@ -197,9 +183,7 @@ export async function getBlogOutput(isVi) {
 
   return (
     `[root@reactor ~]# blog\n` +
-    (isVi
-      ? `NNT's Blog (nơi đăng mấy thứ linh tinh ngớ ngẩn :D):\n\n${entries}\n\nGõ 'blog open' để chuyển hướng sang trang đọc bài.`
-      : `NNT's Blog (where i post all silly stuff :D):\n\n${entries}\n\nRun 'blog open' to jump directly to the reading archive.`)
+    `NNT's Blog (where i post all silly stuff :D):\n\n${entries}\n\nRun 'blog open' to jump directly to the reading archive.`
   );
 }
 

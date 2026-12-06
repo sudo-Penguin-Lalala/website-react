@@ -7,19 +7,16 @@ import avatar448Webp from "../../../assets/avatar-448.webp";
 
 const IdentityCard = ({
   isSudo,
-  isVi,
-  profileName,
   altText = "Thien Nguyen - profile photo",
 }) => {
   const [tagIndex, setTagIndex] = useState(0);
   const [showAlias, setShowAlias] = useState(false);
-  const currentTags = PERSON_TAGS[isVi ? "vi" : "en"] || PERSON_TAGS.en;
   const currentTagText = isSudo
     ? "OPERATOR"
-    : currentTags[tagIndex % currentTags.length];
+    : PERSON_TAGS[tagIndex % PERSON_TAGS.length];
 
   const handleTagClick = () => {
-    setTagIndex((prev) => (prev + 1) % currentTags.length);
+    setTagIndex((prev) => (prev + 1) % PERSON_TAGS.length);
   };
 
   const handleNameClick = () => {
@@ -72,11 +69,11 @@ const IdentityCard = ({
                   type="button"
                   className="nc-profile-name-btn"
                   onClick={handleNameClick}
-                  title={isVi ? "Bấm để đổi bí danh! 🐧" : "Click to toggle handle! 🐧"}
-                  aria-label={isVi ? "Đổi bí danh hiển thị" : "Toggle display handle"}
+                  title="Click to toggle handle! 🐧"
+                  aria-label="Toggle display handle"
                 >
                   <span key={showAlias ? "alias" : "name"} className="nc-swap-text">
-                    {showAlias ? "sudo-Penguin-Lalala" : profileName}
+                    {showAlias ? "sudo-Penguin-Lalala" : "Thien Nguyen"}
                   </span>
                 </button>
               </h3>
@@ -84,8 +81,8 @@ const IdentityCard = ({
                 type="button"
                 className="nc-tag nc-tag-accent nc-tag-interactive"
                 onClick={handleTagClick}
-                title={isVi ? "Bấm để đổi danh hiệu!" : "Click to cycle titles!"}
-                aria-label={isVi ? "Đổi danh hiệu cá nhân" : "Cycle title"}
+                title="Click to cycle titles!"
+                aria-label="Cycle title"
                 aria-live="polite"
               >
                 <span key={tagIndex} className="nc-swap-text">
@@ -94,9 +91,7 @@ const IdentityCard = ({
               </button>
             </div>
             <p className="nc-profile-bio">
-              {isVi
-                ? "Thích tự dựng server rồi tự phá, ít ra sập lúc 2 giờ sáng thì biết chửi ai."
-                : "I like building and breaking my own servers. At least when something goes down at 2 AM, I know whose fault it is."}
+              I like building and breaking my own servers. At least when something goes down at 2 AM, I know whose fault it is.
             </p>
             {isSudo && (
               <div className="nc-tag-list">

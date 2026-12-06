@@ -3,13 +3,13 @@ import { useState, useRef, useEffect, useCallback } from "preact/hooks";
 const LIFETIME_KEY = "nnt:power_lifetime";
 const RECORD_KEY = "nnt:power_record";
 
-export function getSpinAchievement(count, isVi) {
+export function getSpinAchievement(count) {
   if (count >= 1000) {
     return {
       badge: "PERPETUAL",
       icon: "☢️",
       wh: "~1.5 kWh",
-      title: isVi ? "Động cơ vĩnh cửu" : "Perpetual motion",
+      title: "Perpetual motion",
     };
   }
   if (count >= 500) {
@@ -17,7 +17,7 @@ export function getSpinAchievement(count, isVi) {
       badge: "OVERLOAD",
       icon: "🔥",
       wh: "~750 Wh",
-      title: isVi ? "Vòng bi bốc khói" : "Overheated bearings",
+      title: "Overheated bearings",
     };
   }
   if (count >= 300) {
@@ -25,7 +25,7 @@ export function getSpinAchievement(count, isVi) {
       badge: "MAX",
       icon: "🔋",
       wh: "~450 Wh",
-      title: isVi ? "Sạc xe máy điện chạy 500m" : "Enough to charge e-scooter",
+      title: "Enough to charge e-scooter",
     };
   }
   if (count >= 200) {
@@ -33,7 +33,7 @@ export function getSpinAchievement(count, isVi) {
       badge: "Lv.6",
       icon: "🗄️",
       wh: "~300 Wh",
-      title: isVi ? "Tải Mini PC 100% CPU" : "Powering Mini-PC at 100% CPU",
+      title: "Powering Mini-PC at 100% CPU",
     };
   }
   if (count >= 100) {
@@ -41,7 +41,7 @@ export function getSpinAchievement(count, isVi) {
       badge: "Lv.5",
       icon: "📡",
       wh: "~150 Wh",
-      title: isVi ? "Cứu mạng Wi-Fi 15 phút" : "Keeping Wi-Fi alive for 15m",
+      title: "Keeping Wi-Fi alive for 15m",
     };
   }
   if (count >= 50) {
@@ -49,7 +49,7 @@ export function getSpinAchievement(count, isVi) {
       badge: "Lv.4",
       icon: "🖥️",
       wh: "~75 Wh",
-      title: isVi ? "Boot Raspberry Pi 4" : "Booting Raspberry Pi 4",
+      title: "Booting Raspberry Pi 4",
     };
   }
   if (count >= 20) {
@@ -57,7 +57,7 @@ export function getSpinAchievement(count, isVi) {
       badge: "Lv.3",
       icon: "💡",
       wh: "~30 Wh",
-      title: isVi ? "Thắp bóng đèn 5W" : "Lighting 5W bulb",
+      title: "Lighting 5W bulb",
     };
   }
   if (count >= 5) {
@@ -65,14 +65,14 @@ export function getSpinAchievement(count, isVi) {
       badge: "Lv.2",
       icon: "⚡",
       wh: "~7.5 Wh",
-      title: isVi ? "Nuôi pin CMOS" : "Keeping CMOS alive",
+      title: "Keeping CMOS alive",
     };
   }
   return {
     badge: "Lv.1",
     icon: "🌀",
     wh: "~1.5 Wh",
-    title: isVi ? "Nuôi đèn chuột quang" : "Powering mouse LED",
+    title: "Powering mouse LED",
   };
 }
 
@@ -158,12 +158,10 @@ export function useLogoSpin() {
     }, 5000);
   }, []);
 
-  const copyReceipt = useCallback((isVi) => {
+  const copyReceipt = useCallback(() => {
     const count = spinCountRef.current;
-    const ach = getSpinAchievement(count, isVi);
-    const text = isVi
-      ? `Quay logo ${count} vòng (${ach.wh}) trên nnt25.io.vn: [${ach.badge}] ${ach.title}.`
-      : `Spun logo ${count} times (${ach.wh}) on nnt25.io.vn: [${ach.badge}] ${ach.title}.`;
+    const ach = getSpinAchievement(count);
+    const text = `Spun logo ${count} times (${ach.wh}) on nnt25.io.vn: [${ach.badge}] ${ach.title}.`;
 
     if (!navigator.clipboard?.writeText) return;
     navigator.clipboard

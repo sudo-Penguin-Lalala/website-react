@@ -12,7 +12,6 @@ const SudoBanner = ({
   executeCommand,
   rootOutput,
   setRootOutput,
-  isVi,
 }) => {
   const chipsRef = useRef(null);
   const [cmdInput, setCmdInput] = useState("");
@@ -293,7 +292,7 @@ const SudoBanner = ({
           type="button"
           className="nc-btn nc-btn-danger nc-btn-exit"
           onClick={handleExitSudo}
-          aria-label={isVi ? "Thoát chế độ root" : "Exit root mode"}
+          aria-label="Exit root mode"
         >
           exit [✕]
         </button>
@@ -310,11 +309,7 @@ const SudoBanner = ({
             name="cmd"
             value={cmdInput}
             onChange={(e) => setCmdInput(e.target.value)}
-            placeholder={
-              isVi
-                ? "gõ lệnh (thử: help, uname -a, fastfetch, free -h, ls)…"
-                : "type command (try: help, uname -a, fastfetch, free -h, ls)…"
-            }
+            placeholder="type command (try: help, uname -a, fastfetch, free -h, ls)…"
             className="nc-root-cmd-input"
             autoComplete="off"
             autoCapitalize="none"
@@ -322,13 +317,13 @@ const SudoBanner = ({
             enterKeyHint="go"
             spellCheck="false"
             readOnly={isExecuting}
-            aria-label={isVi ? "Nhập lệnh terminal" : "Terminal command input"}
+            aria-label="Terminal command input"
           />
           <button
             type="submit"
             className="nc-btn nc-btn-danger nc-btn-run"
             disabled={isExecuting}
-            aria-label={isVi ? "Thực thi lệnh" : "Execute command"}
+            aria-label="Execute command"
           >
             {isExecuting ? "…" : "run ↵"}
           </button>
@@ -342,7 +337,7 @@ const SudoBanner = ({
               className={`nc-chips-arrow nc-chips-arrow-left ${canScrollLeft ? "is-active" : ""}`}
               onClick={() => handleArrowScroll("left")}
               disabled={!canScrollLeft}
-              aria-label={isVi ? "Cuộn lệnh sang trái" : "Scroll commands left"}
+              aria-label="Scroll commands left"
             >
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <polyline points="15 18 9 12 15 6" />
@@ -361,11 +356,7 @@ const SudoBanner = ({
                   className="nc-cmd-chip"
                   disabled={isExecuting}
                   onClick={() => handleChipClick(item.cmd)}
-                  aria-label={
-                    isVi
-                      ? `Chạy lệnh ${item.cmd}`
-                      : `Run ${item.cmd} command`
-                  }
+                  aria-label={`Run ${item.cmd} command`}
                 >
                   {item.label}
                 </button>
@@ -376,7 +367,7 @@ const SudoBanner = ({
               className={`nc-chips-arrow nc-chips-arrow-right ${canScrollRight ? "is-active" : ""}`}
               onClick={() => handleArrowScroll("right")}
               disabled={!canScrollRight}
-              aria-label={isVi ? "Cuộn lệnh sang phải" : "Scroll commands right"}
+              aria-label="Scroll commands right"
             >
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <polyline points="9 18 15 12 9 6" />
@@ -403,9 +394,7 @@ const SudoBanner = ({
             <circle cx="12" cy="12" r="3" />
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
           </svg>
-          <span>
-            {isVi ? `Đang thực thi: ${executingCmd}…` : `Executing: ${executingCmd}…`}
-          </span>
+          <span>{`Executing: ${executingCmd}…`}</span>
         </div>
       )}
 
@@ -413,7 +402,7 @@ const SudoBanner = ({
         <div
           className="nc-root-output"
           role="region"
-          aria-label={isVi ? "Kết quả terminal" : "Terminal output"}
+          aria-label="Terminal output"
           aria-live="polite"
         >
           <div className="nc-root-output-head">
@@ -424,7 +413,7 @@ const SudoBanner = ({
               type="button"
               className="nc-btn nc-btn-clear"
               onClick={() => setRootOutput("")}
-              aria-label={isVi ? "Xóa kết quả terminal" : "Clear terminal output"}
+              aria-label="Clear terminal output"
             >
               clear ✕
             </button>
