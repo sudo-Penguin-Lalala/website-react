@@ -5,14 +5,14 @@ import {
   ROOT_EXTRA_SPECS,
 } from "../constants/homelabData";
 
-const FastfetchCard = ({ isSudo, isVi }) => {
+const FastfetchCard = ({ isSudo }) => {
   const {
     fishIndex,
     fishWiggling,
     sushiEats,
     fishNotice,
     handleFishClick,
-  } = useSushiFish(isVi);
+  } = useSushiFish();
   return (
     <section className={`nc-card ${isSudo ? "is-root-card" : ""}`}>
       <header className="nc-card-head">
@@ -58,19 +58,13 @@ const FastfetchCard = ({ isSudo, isVi }) => {
                   onClick={handleFishClick}
                   title={
                     fishIndex >= FISH_SPECIES.length - 1
-                      ? (isVi
-                        ? "Cá đã thành sushi! Bấm để mlem :D"
-                        : "Fish turned into sushi! Click to nom nom :D")
-                      : (isVi
-                        ? `Bấm để đổi cá! (${FISH_SPECIES[fishIndex].name})`
-                        : `Click to change fish! (${FISH_SPECIES[fishIndex].name})`)
+                      ? "Fish turned into sushi! Click to nom nom :D"
+                      : `Click to change fish! (${FISH_SPECIES[fishIndex].name})`
                   }
                   aria-label={
                     fishIndex >= FISH_SPECIES.length - 1
-                      ? (isVi ? "Cá sushi, bấm để ăn" : "Sushi fish, click to eat")
-                      : (isVi
-                        ? `Đổi loài cá, hiện tại: ${FISH_SPECIES[fishIndex].name}`
-                        : `Cycle fish, currently: ${FISH_SPECIES[fishIndex].name}`)
+                      ? "Sushi fish, click to eat"
+                      : `Cycle fish, currently: ${FISH_SPECIES[fishIndex].name}`
                   }
                 >
                   <span aria-hidden="true">{FISH_SPECIES[fishIndex].emoji}</span>

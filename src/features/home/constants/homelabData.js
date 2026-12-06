@@ -1,27 +1,14 @@
-export const PERSON_TAGS = {
-  vi: [
-    "người phiền nhất quả đất :D",
-    "lại do DNS chứ gì",
-    "thích chọc prod vào thứ Sáu",
-    "tự host cho vui thôi",
-    "sống sót sau rm -rf /*",
-    "nạn nhân của thụt lề YAML",
-    "docker restart always",
-    "vẫn chưa thoát được vim",
-    "ping 1.1.1.1 thay cơm",
-  ],
-  en: [
-    "the most annoying person :D",
-    "DNS was the problem, again",
-    "breaking prod on Friday :)",
-    "self-hosting everything just because",
-    "rm -rf /* survivor",
-    "yaml indentation sufferer",
-    "docker restart always",
-    "still stuck in vim",
-    "ping -c 4 1.1.1.1 addict",
-  ],
-};
+export const PERSON_TAGS = [
+  "the most annoying person :D",
+  "DNS was the problem, again",
+  "breaking prod on Friday :)",
+  "self-hosting everything just because",
+  "rm -rf /* survivor",
+  "yaml indentation sufferer",
+  "docker restart always",
+  "still stuck in vim",
+  "ping -c 4 1.1.1.1 addict",
+];
 
 export const FISH_SPECIES = [
   { emoji: "🐟", name: "fish" },

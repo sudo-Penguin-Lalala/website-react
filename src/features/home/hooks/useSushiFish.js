@@ -1,19 +1,13 @@
 import { useState, useRef, useEffect, useCallback } from "preact/hooks";
 import { FISH_SPECIES } from "../constants/homelabData";
 
-const MSGS_VI = [
-  "*nhai* 🍣 Cá thành sushi hồi rồi.",
-  "*nhai tiếp* 🍣 Thêm miếng nữa, ăn dính phết.",
-  "*ợ* 🍣 Hết cá rồi, no căng bụng.",
-];
-
-const MSGS_EN = [
+const FISH_MSGS = [
   "*nom nom* 🍣 Fresh salmon nigiri.",
   "*chew chew* 🍣 Another piece, can't stop.",
   "*burp* 🍣 That's all the fish, belly's full.",
 ];
 
-export function useSushiFish(isVi) {
+export function useSushiFish() {
   const [fishIndex, setFishIndex] = useState(0);
   const [fishWiggling, setFishWiggling] = useState(false);
   const [sushiEats, setSushiEats] = useState(0);
@@ -41,8 +35,7 @@ export function useSushiFish(isVi) {
       const nextEats = sushiEatsRef.current + 1;
       sushiEatsRef.current = nextEats;
       setSushiEats(nextEats);
-      const msgList = isVi ? MSGS_VI : MSGS_EN;
-      setFishNotice(msgList[(nextEats - 1) % msgList.length]);
+      setFishNotice(FISH_MSGS[(nextEats - 1) % FISH_MSGS.length]);
 
       if (fishTimerRef.current) {
         clearTimeout(fishTimerRef.current);
@@ -56,7 +49,7 @@ export function useSushiFish(isVi) {
     const nextIndex = Math.min(FISH_SPECIES.length - 1, fishIndexRef.current + 1);
     fishIndexRef.current = nextIndex;
     setFishIndex(nextIndex);
-  }, [isVi]);
+  }, []);
 
   return {
     fishIndex,

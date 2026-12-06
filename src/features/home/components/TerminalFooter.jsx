@@ -1,7 +1,7 @@
 import Icon from "../../../components/Icon";
 import { useLogoSpin } from "../hooks/useLogoSpin";
 
-const TerminalFooter = ({ isVi }) => {
+const TerminalFooter = () => {
   const {
     spinDeg,
     spinCount,
@@ -13,7 +13,7 @@ const TerminalFooter = ({ isVi }) => {
     getSpinAchievement,
   } = useLogoSpin();
 
-  const achievement = getSpinAchievement(spinCount, isVi);
+  const achievement = getSpinAchievement(spinCount);
 
   return (
     <footer className="nc-footer">
@@ -22,12 +22,8 @@ const TerminalFooter = ({ isVi }) => {
           type="button"
           className="nc-footer-logo-btn"
           onClick={handleSpinLogo}
-          title={isVi ? "Bấm để quay logo chơi :D" : "Click to spin logo :D"}
-          aria-label={
-            isVi
-              ? `Logo NNT, đã quay ${spinCount} vòng`
-              : `NNT logo, spun ${spinCount} times`
-          }
+          title="Click to spin logo :D"
+          aria-label={`NNT logo, spun ${spinCount} times`}
         >
           <span
             className="nc-footer-logo-icon"
@@ -41,14 +37,12 @@ const TerminalFooter = ({ isVi }) => {
           <button
             type="button"
             className={`nc-spin-badge ${isSpinBadgeLeaving ? "is-leaving" : ""} ${copied ? "is-copied" : ""}`}
-            onClick={() => copyReceipt(isVi)}
-            title={isVi ? "Chạm để sao chép kết quả" : "Tap to copy"}
+            onClick={() => copyReceipt()}
+            title="Tap to copy"
             aria-label={
               copied
-                ? (isVi ? "Đã chép!" : "Copied!")
-                : (isVi
-                  ? `Đạt ${achievement.badge}: ${achievement.title}. Chạm để sao chép.`
-                  : `Achieved ${achievement.badge}: ${achievement.title}. Tap to copy.`)
+                ? "Copied!"
+                : `Achieved ${achievement.badge}: ${achievement.title}. Tap to copy.`
             }
             aria-live="polite"
           >
@@ -78,11 +72,7 @@ const TerminalFooter = ({ isVi }) => {
             <span style={{ color: "var(--accent)", fontWeight: 700 }}>
               {achievement.badge}
             </span>
-            <span>
-              {copied
-                ? (isVi ? "Đã chép!" : "Copied!")
-                : achievement.title}
-            </span>
+            <span>{copied ? "Copied!" : achievement.title}</span>
           </button>
         )}
       </div>
@@ -92,11 +82,7 @@ const TerminalFooter = ({ isVi }) => {
           target="_blank"
           rel="noopener noreferrer"
           className="nc-footer-repo-link"
-          aria-label={
-            isVi
-              ? "Xem mã nguồn trang web trên GitHub"
-              : "View website source code on GitHub"
-          }
+          aria-label="View website source code on GitHub"
         >
           <Icon name="github" width="16" height="16" />
           <span>[source: website-react ↗]</span>

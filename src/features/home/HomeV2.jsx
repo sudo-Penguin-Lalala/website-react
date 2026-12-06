@@ -1,5 +1,4 @@
 import { useEffect, useRef } from "preact/hooks";
-import { useI18n } from "../../i18n/useI18n";
 import { useTerminalShell } from "./hooks/useTerminalShell";
 
 import BrandHeader from "./components/BrandHeader";
@@ -12,9 +11,6 @@ import TerminalFooter from "./components/TerminalFooter";
 import "./styles/HomeV2.css";
 
 const HomeV2 = ({ navigate, preloadBlog }) => {
-  const { lang, t, toggle } = useI18n();
-  const isVi = lang === "vi";
-
   const {
     isSudo,
     sudoHint,
@@ -25,12 +21,12 @@ const HomeV2 = ({ navigate, preloadBlog }) => {
     isExecuting,
     executingCmd,
     executeCommand,
-  } = useTerminalShell(isVi, navigate);
+  } = useTerminalShell(navigate);
 
   const isSudoRef = useRef(isSudo);
   isSudoRef.current = isSudo;
 
-  // Tactile Keyboard Shortcuts: 'l' for lang, 'Esc' to exit root
+  // Tactile Keyboard Shortcut: 'Esc' to exit root
   useEffect(() => {
     const handleKeyDown = (e) => {
       const activeTag = document.activeElement?.tagName?.toLowerCase();
@@ -49,18 +45,14 @@ const HomeV2 = ({ navigate, preloadBlog }) => {
         return;
       }
 
-      if (e.key === "l" || e.key === "L") {
-        toggle?.();
-      } else if (e.key === "Escape") {
-        if (isSudoRef.current) {
-          handleExitSudo?.();
-        }
+      if (e.key === "Escape" && isSudoRef.current) {
+        handleExitSudo?.();
       }
     };
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [toggle, handleExitSudo]);
+  }, [handleExitSudo]);
 
   return (
     <div className="nc-term" data-theme="nord">
@@ -69,10 +61,6 @@ const HomeV2 = ({ navigate, preloadBlog }) => {
           isSudo={isSudo}
           handleBrandClick={handleBrandClick}
           sudoHint={sudoHint}
-          toggle={toggle}
-          flag={t.flag}
-          isVi={isVi}
-          languageToggleAria={t.languageToggleAria}
           navigate={navigate}
           preloadBlog={preloadBlog}
         />
@@ -85,21 +73,16 @@ const HomeV2 = ({ navigate, preloadBlog }) => {
             executeCommand={executeCommand}
             rootOutput={rootOutput}
             setRootOutput={setRootOutput}
-            isVi={isVi}
           />
         )}
 
-        <IdentityCard
-          isSudo={isSudo}
-          isVi={isVi}
-          profileName={t.profile.name}
-        />
+        <IdentityCard isSudo={isSudo} />
 
-        <FastfetchCard isSudo={isSudo} isVi={isVi} />
+        <FastfetchCard isSudo={isSudo} />
 
-        <ServicesGrid isSudo={isSudo} isVi={isVi} />
+        <ServicesGrid isSudo={isSudo} />
 
-        <TerminalFooter isVi={isVi} />
+        <TerminalFooter />
       </main>
     </div>
   );

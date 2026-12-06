@@ -4,7 +4,7 @@ import { getContactEmail } from "../../../config/links";
 
 let bannerPrinted = false;
 
-export function useTerminalShell(isVi, navigate) {
+export function useTerminalShell(navigate) {
   const brandClicksRef = useRef(0);
   const [isSudo, setIsSudo] = useState(false);
   const [sudoHint, setSudoHint] = useState("");
@@ -61,11 +61,7 @@ Contact: ${getContactEmail()} | Discord: nnt2589
 
   const handleBrandClick = useCallback(() => {
     if (isSudo) {
-      setSudoHint(
-        isVi
-          ? "[Đang là root! Bấm nút 'exit' để thoát]"
-          : "[Root mode active! Use 'exit' button to exit]"
-      );
+      setSudoHint("[Root mode active! Use 'exit' button to exit]");
       registerTimeout(() => setSudoHint(""), 2500);
       return;
     }
@@ -79,12 +75,8 @@ Contact: ${getContactEmail()} | Discord: nnt2589
     }
     brandClicksRef.current = nextClicks;
     const remaining = 5 - nextClicks;
-    setSudoHint(
-      isVi
-        ? `[còn ${remaining} lần click nữa…]`
-        : `[${remaining} more click${remaining > 1 ? "s" : ""}…]`
-    );
-  }, [isSudo, isVi, registerTimeout]);
+    setSudoHint(`[${remaining} more click${remaining > 1 ? "s" : ""}…]`);
+  }, [isSudo, registerTimeout]);
 
   const handleExitSudo = useCallback(() => {
     clearAllTimers();
@@ -132,15 +124,13 @@ Contact: ${getContactEmail()} | Discord: nnt2589
         normalized === "posts" ||
         normalized === "logs"
       ) {
-        output = await cmdUtils.getBlogOutput(isVi);
+        output = await cmdUtils.getBlogOutput();
       } else if (
         normalized === "blog open" ||
         normalized === "posts open" ||
         normalized === "open blog"
       ) {
-        output = isVi
-          ? `[root@reactor ~]# ${cleanCmd}\nĐang chuyển hướng sang /blog…`
-          : `[root@reactor ~]# ${cleanCmd}\nNavigating to /blog…`;
+        output = `[root@reactor ~]# ${cleanCmd}\nNavigating to /blog…`;
         if (navigate) {
           registerTimeout(() => navigate("/blog"), 300);
         }
@@ -150,7 +140,7 @@ Contact: ${getContactEmail()} | Discord: nnt2589
         normalized === "free -m" ||
         normalized === "free -g"
       ) {
-        output = cmdUtils.getFreeOutput(cleanCmd, isVi);
+        output = cmdUtils.getFreeOutput(cleanCmd);
       } else if (
         normalized === "ls" ||
         normalized === "ls -la" ||
@@ -176,21 +166,21 @@ Contact: ${getContactEmail()} | Discord: nnt2589
         normalized === "rm -rf /*" ||
         normalized.includes("rm -rf")
       ) {
-        output = cmdUtils.getRmRfOutput(cleanCmd, isVi);
+        output = cmdUtils.getRmRfOutput(cleanCmd);
       } else if (
         normalized === "systemctl reboot" ||
         normalized === "reboot" ||
         normalized === "init 6"
       ) {
-        output = cmdUtils.getRebootOutput(cleanCmd, isVi);
+        output = cmdUtils.getRebootOutput(cleanCmd);
       } else if (normalized === "power" || normalized === "dynamo") {
-        output = cmdUtils.getPowerOutput(isVi);
+        output = cmdUtils.getPowerOutput();
       } else if (normalized === "fastfetch" || normalized === "neofetch") {
         output = cmdUtils.getFastfetchOutput();
       } else if (normalized === "uptime") {
         output = cmdUtils.getUptimeOutput();
       } else if (normalized === "sl") {
-        output = cmdUtils.getSlOutput(isVi);
+        output = cmdUtils.getSlOutput();
       } else if (
         normalized === "reset" ||
         normalized === "normal" ||
@@ -208,7 +198,7 @@ Contact: ${getContactEmail()} | Discord: nnt2589
       setIsExecuting(false);
       setExecutingCmd("");
     }, 450);
-  }, [isVi, navigate, registerTimeout]);
+  }, [navigate, registerTimeout]);
 
   return {
     isSudo,

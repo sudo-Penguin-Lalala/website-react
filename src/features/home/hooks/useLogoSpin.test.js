@@ -14,40 +14,34 @@ describe("useLogoSpin - Real Hook, Milestones & Storage Fault Tolerance", () => 
 
   describe("getSpinAchievement progression", () => {
     it("calculates correct energy tier for low spin counts", () => {
-      const ach = getSpinAchievement(1, false);
+      const ach = getSpinAchievement(1);
       expect(ach.badge).toBe("Lv.1");
       expect(ach.wh).toBe("~1.5 Wh");
       expect(ach.title).toBe("Powering mouse LED");
     });
 
-    it("awards 'Nuôi pin CMOS' at 5 spins milestone", () => {
-      const achVi = getSpinAchievement(5, true);
-      const achEn = getSpinAchievement(5, false);
+    it("awards 'Keeping CMOS alive' at 5 spins milestone", () => {
+      const ach = getSpinAchievement(5);
 
-      expect(achVi.badge).toBe("Lv.2");
-      expect(achVi.title).toBe("Nuôi pin CMOS");
-      expect(achVi.wh).toBe("~7.5 Wh");
-      expect(achEn.title).toBe("Keeping CMOS alive");
+      expect(ach.badge).toBe("Lv.2");
+      expect(ach.wh).toBe("~7.5 Wh");
+      expect(ach.title).toBe("Keeping CMOS alive");
     });
 
-    it("awards 'Sạc xe máy điện' at 300 spins milestone", () => {
-      const achVi = getSpinAchievement(300, true);
-      const achEn = getSpinAchievement(300, false);
+    it("awards 'Enough to charge e-scooter' at 300 spins milestone", () => {
+      const ach = getSpinAchievement(300);
 
-      expect(achVi.badge).toBe("MAX");
-      expect(achVi.title).toBe("Sạc xe máy điện chạy 500m");
-      expect(achVi.wh).toBe("~450 Wh");
-      expect(achEn.title).toBe("Enough to charge e-scooter");
+      expect(ach.badge).toBe("MAX");
+      expect(ach.wh).toBe("~450 Wh");
+      expect(ach.title).toBe("Enough to charge e-scooter");
     });
 
-    it("awards 'Động cơ vĩnh cửu' at 1000 spins milestone", () => {
-      const achVi = getSpinAchievement(1000, true);
-      const achEn = getSpinAchievement(1000, false);
+    it("awards 'Perpetual motion' at 1000 spins milestone", () => {
+      const ach = getSpinAchievement(1000);
 
-      expect(achVi.badge).toBe("PERPETUAL");
-      expect(achVi.title).toBe("Động cơ vĩnh cửu");
-      expect(achVi.wh).toBe("~1.5 kWh");
-      expect(achEn.title).toBe("Perpetual motion");
+      expect(ach.badge).toBe("PERPETUAL");
+      expect(ach.wh).toBe("~1.5 kWh");
+      expect(ach.title).toBe("Perpetual motion");
     });
   });
 
@@ -88,7 +82,7 @@ describe("useLogoSpin - Real Hook, Milestones & Storage Fault Tolerance", () => 
 
       const { result } = renderHook(() => useLogoSpin());
       await act(async () => {
-        result.current.copyReceipt(false);
+        result.current.copyReceipt();
         await Promise.resolve();
       });
 
