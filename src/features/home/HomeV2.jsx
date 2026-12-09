@@ -10,7 +10,7 @@ import TerminalFooter from "./components/TerminalFooter";
 
 import "./styles/HomeV2.css";
 
-const HomeV2 = ({ navigate, preloadBlog }) => {
+const HomeV2 = () => {
   const {
     isSudo,
     sudoHint,
@@ -21,7 +21,7 @@ const HomeV2 = ({ navigate, preloadBlog }) => {
     isExecuting,
     executingCmd,
     executeCommand,
-  } = useTerminalShell(navigate);
+  } = useTerminalShell();
 
   const isSudoRef = useRef(isSudo);
   isSudoRef.current = isSudo;
@@ -61,8 +61,6 @@ const HomeV2 = ({ navigate, preloadBlog }) => {
           isSudo={isSudo}
           handleBrandClick={handleBrandClick}
           sudoHint={sudoHint}
-          navigate={navigate}
-          preloadBlog={preloadBlog}
         />
 
         {isSudo && (

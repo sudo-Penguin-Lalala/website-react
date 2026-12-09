@@ -11,7 +11,6 @@ export function getHelpOutput() {
     `  • free -h             Check system memory & swap statistics\n` +
     `  • uptime              Show system running duration & load average\n` +
     `  • power               Show logo spins & power stats\n` +
-    `  • blog                Browse engineering logs & technical writeups\n` +
     `  • ls -la              List directory contents and file modes\n` +
     `  • sl                  Steam Locomotive (when you mistype 'ls')\n` +
     `  • cat flag.txt        Read homelab privilege escalation flag\n` +
@@ -163,27 +162,6 @@ export function getSlOutput() {
     `         | ________|___H__/__|_____/[][]~\\_______|         |\n` +
     `         |/ |   |_____I........................|_________|\n` +
     `        (o)  (o)                                (o)  (o)`
-  );
-}
-
-export async function getBlogOutput() {
-  const { getAllPosts, formatPostDate } = await import("../../blog/utils/postLoader");
-  const posts = getAllPosts();
-  const entries = posts
-    .map((post) => {
-      const dateLabel = formatPostDate(post.date) || "undated";
-      const tagsLabel = post.tags.length ? post.tags.join(", ") : "general";
-      return (
-        `  • [${dateLabel}] ${post.title}\n` +
-        `    Tags: ${tagsLabel}\n` +
-        `    Link: /blog/${post.slug}`
-      );
-    })
-    .join("\n\n");
-
-  return (
-    `[root@reactor ~]# blog\n` +
-    `NNT's Blog (where i post all silly stuff :D):\n\n${entries}\n\nRun 'blog open' to jump directly to the reading archive.`
   );
 }
 

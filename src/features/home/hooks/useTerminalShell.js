@@ -4,7 +4,7 @@ import { getContactEmail } from "../../../config/links";
 
 let bannerPrinted = false;
 
-export function useTerminalShell(navigate) {
+export function useTerminalShell() {
   const brandClicksRef = useRef(0);
   const [isSudo, setIsSudo] = useState(false);
   const [sudoHint, setSudoHint] = useState("");
@@ -120,21 +120,6 @@ Contact: ${getContactEmail()} | Discord: nnt2589
       } else if (normalized === "whoami") {
         output = cmdUtils.getWhoamiOutput();
       } else if (
-        normalized === "blog" ||
-        normalized === "posts" ||
-        normalized === "logs"
-      ) {
-        output = await cmdUtils.getBlogOutput();
-      } else if (
-        normalized === "blog open" ||
-        normalized === "posts open" ||
-        normalized === "open blog"
-      ) {
-        output = `[root@reactor ~]# ${cleanCmd}\nNavigating to /blog…`;
-        if (navigate) {
-          registerTimeout(() => navigate("/blog"), 300);
-        }
-      } else if (
         normalized === "free -h" ||
         normalized === "free" ||
         normalized === "free -m" ||
@@ -198,7 +183,7 @@ Contact: ${getContactEmail()} | Discord: nnt2589
       setIsExecuting(false);
       setExecutingCmd("");
     }, 450);
-  }, [navigate, registerTimeout]);
+  }, [registerTimeout]);
 
   return {
     isSudo,

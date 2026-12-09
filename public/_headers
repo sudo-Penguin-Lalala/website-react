@@ -11,4 +11,20 @@
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+  X-Robots-Tag: noindex, noimageindex
+
+/*.png
+  X-Robots-Tag: noindex, noimageindex
+
+/*.jpg
+  X-Robots-Tag: noindex, noimageindex
+
+/*.ico
+  X-Robots-Tag: noindex, noimageindex
+
+/*.svg
+  X-Robots-Tag: noindex, noimageindex
+
+/site.webmanifest
+  X-Robots-Tag: noindex
 

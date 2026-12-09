@@ -38,8 +38,8 @@ html {
 body {
   margin: 0;
   padding: 0;
-  background-color: #0a0e14;
-  color: #d8dee6;
+  background-color: var(--bg, #0e1217);
+  color: var(--text, #eceff4);
   font-family: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
   font-size: 1rem;
   font-weight: 400;
@@ -58,9 +58,9 @@ body {
   left: 1rem;
   z-index: 9999;
   padding: 0.5rem 0.85rem;
-  background: #141922;
-  color: #88c0d0;
-  border: 1px solid #88c0d0;
+  background: var(--bg-elev, #141922);
+  color: var(--accent, #88c0d0);
+  border: 1px solid var(--accent, #88c0d0);
   border-radius: 4px;
   font-family: inherit;
   font-size: 0.875rem;
@@ -71,7 +71,7 @@ body {
 
 .nc-skip-link:focus-visible {
   top: 1rem;
-  outline: 2px solid #88c0d0;
+  outline: 2px solid var(--accent, #88c0d0);
   outline-offset: 2px;
 }
 
@@ -101,22 +101,8 @@ pre, pre code, kbd, samp {
 /* Tabular numbers for comparisons, dates, counters, and statistics */
 .nc-card-status,
 .nc-ff-val,
-.nc-blog-card-meta,
-.nc-blog-stats-bar,
-.nc-chassis-stats,
-.nc-article-meta-row,
 .nc-spin-badge {
   font-variant-numeric: tabular-nums;
-}
-
-.nc-loading-screen {
-  min-height: 60dvh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: inherit;
-  font-size: 0.95rem;
-  color: var(--text-dim, #8891a0);
 }
 
 .sr-only {
