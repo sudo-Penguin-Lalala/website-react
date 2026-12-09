@@ -2,8 +2,6 @@ const BrandHeader = ({
   isSudo,
   handleBrandClick,
   sudoHint,
-  navigate,
-  preloadBlog,
 }) => {
   return (
     <header className="nc-hdr">
@@ -42,26 +40,6 @@ const BrandHeader = ({
             {sudoHint}
           </span>
         )}
-      </div>
-
-      <div className="nc-hdr-actions">
-        <a
-          href="/blog"
-          className="nc-btn nc-blog-nav-btn"
-          onMouseEnter={preloadBlog}
-          onFocus={preloadBlog}
-          onClick={(e) => {
-            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-            if (navigate) {
-              e.preventDefault();
-              navigate("/blog");
-            }
-          }}
-          aria-label="View NNT's blog"
-          title="NNT's blog"
-        >
-          <span>blog</span>
-        </a>
       </div>
     </header>
   );

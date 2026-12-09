@@ -274,10 +274,6 @@
   .nc-brand-root {
     font-size: 1rem;
   }
-
-  .nc-hdr-actions {
-    gap: 0.35rem;
-  }
 }
 
 @keyframes nc-pop {
@@ -297,12 +293,6 @@
 @keyframes nc-blink {
   0%, 100% { opacity: 1; }
   50% { opacity: 0; }
-}
-
-.nc-hdr-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
 }
 
 .nc-btn {
@@ -331,13 +321,6 @@
     min-height: 34px;
     padding: 0.35rem 0.75rem;
     font-size: 0.8rem;
-  }
-}
-
-@media (max-width: 640px) {
-  .nc-hdr-actions {
-    gap: 0.5rem;
-    flex-shrink: 0;
   }
 }
 
@@ -453,30 +436,13 @@
   border-radius: var(--radius-lg);
   margin-bottom: 1.25rem;
   overflow: clip;
-  transition: transform 0.2s var(--ease-out), border-color 0.2s ease, background-color 0.2s ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .nc-card:hover {
-    background: var(--glass-card-hover);
-    border-color: var(--border-strong);
-    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.16), 0 14px 40px rgba(0, 0, 0, 0.35);
-    transform: translateY(-2px);
-  }
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .nc-card.is-root-card {
   background: rgba(28, 12, 16, 0.75);
   border: 1px solid rgba(255, 107, 107, 0.4);
   box-shadow: inset 0 1px 0 0 rgba(255, 107, 107, 0.2), 0 8px 30px rgba(0, 0, 0, 0.35);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .nc-card.is-root-card:hover {
-    border-color: var(--danger);
-    box-shadow: inset 0 1px 0 0 rgba(255, 107, 107, 0.3), 0 14px 40px rgba(0, 0, 0, 0.45);
-    transform: translateY(-2px);
-  }
 }
 
 .nc-card-head {
@@ -533,44 +499,6 @@
 .nc-win-max {
   background: #27c93f;
   border: 1px solid rgba(0, 0, 0, 0.15);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .nc-card:hover .nc-win-dot,
-  .nc-sudo-banner:hover .nc-win-dot,
-  .nc-window-controls:hover .nc-win-dot {
-    opacity: 1;
-  }
-
-  .nc-window-controls:hover .nc-win-close::before {
-    content: "×";
-    font-size: 9px;
-    line-height: 1;
-    color: rgba(60, 0, 0, 0.75);
-    font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-    font-weight: 800;
-    margin-top: -1px;
-  }
-
-  .nc-window-controls:hover .nc-win-min::before {
-    content: "−";
-    font-size: 9px;
-    line-height: 1;
-    color: rgba(60, 40, 0, 0.75);
-    font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-    font-weight: 800;
-    margin-top: -1px;
-  }
-
-  .nc-window-controls:hover .nc-win-max::before {
-    content: "+";
-    font-size: 8px;
-    line-height: 1;
-    color: rgba(0, 40, 0, 0.75);
-    font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-    font-weight: 800;
-    margin-top: -1px;
-  }
 }
 
 @media (max-width: 480px) {
@@ -899,6 +827,17 @@
   display: contents;
 }
 
+.nc-ff-label {
+  color: var(--accent);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.nc-ff-val {
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
 @media (max-width: 520px) {
   .nc-fastfetch-block {
     padding: 0.75rem 0.85rem;
@@ -913,31 +852,6 @@
 
   .nc-ff-item {
     display: flex;
-    flex-direction: column;
-    gap: 0.12rem;
-    padding-bottom: 0.35rem;
-    border-bottom: 1px dashed var(--border);
-  }
-
-  .nc-ff-item:last-child {
-    border-bottom: none;
-    padding-bottom: 0;
-  }
-}
-
-.nc-ff-label {
-  color: var(--accent);
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.nc-ff-val {
-  color: var(--text);
-  overflow-wrap: anywhere;
-}
-
-@media (max-width: 520px) {
-  .nc-ff-item {
     flex-direction: column;
     align-items: flex-start;
     gap: 0.2rem;
@@ -1130,16 +1044,12 @@
     transform: translateY(-2px);
   }
   .nc-service-cell-discord:hover {
-    background: linear-gradient(165deg, rgba(129, 140, 248, 0.18) 0%, rgba(255, 255, 255, 0.05) 100%);
+    background: linear-gradient(165deg, rgba(129, 140, 248, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%);
     border-color: var(--svc-discord);
-    box-shadow: 0 0 0 1px var(--svc-discord), 0 8px 28px var(--svc-discord-soft);
-    transform: translateY(-2px);
   }
   .nc-service-cell-email:hover {
-    background: linear-gradient(165deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 100%);
+    background: linear-gradient(165deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%);
     border-color: var(--svc-email);
-    box-shadow: 0 0 0 1px var(--svc-email), 0 8px 28px var(--svc-email-soft);
-    transform: translateY(-2px);
   }
 }
 
@@ -1588,7 +1498,7 @@
   right: -8px;
   background: var(--danger);
   color: #0a0e14;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   font-weight: 800;
   padding: 0.1rem 0.35rem;
   border-radius: var(--radius);
@@ -1721,9 +1631,9 @@
 }
 
 .nc-service-desc {
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   color: var(--text-muted);
-  line-height: 1.45;
+  line-height: 1.5;
   margin: 0 0 0.85rem 0;
   flex: 1;
   display: -webkit-box;
@@ -1736,7 +1646,7 @@
 
 .nc-service-desc p {
   margin: 0.25rem 0 0;
-  font-size: 0.76rem;
+  font-size: 0.82rem;
   color: var(--text-dim);
   display: -webkit-box;
   -webkit-line-clamp: 3;
@@ -1921,6 +1831,19 @@
   pointer-events: none;
 }
 
+.nc-spin-copy-icon {
+  vertical-align: middle;
+}
+
+.nc-spin-wh {
+  opacity: 0.8;
+}
+
+.nc-spin-tier {
+  color: var(--accent);
+  font-weight: 700;
+}
+
 .nc-footer-repo-link {
   display: inline-flex;
   align-items: center;
@@ -2050,6 +1973,7 @@
   .nc-footer-logo-btn,
   .nc-footer-logo-icon {
     transition: none !important;
+    transform: none !important;
   }
 
   .nc-spinner-glyph {
