@@ -80,7 +80,7 @@ const ServicesGrid = ({ isSudo }) => {
               <span className="nc-arrow" aria-hidden="true">↗</span>
             </h3>
             <div className="nc-service-desc">
-              Every network test on one page: DNS, ping, traceroute, ports. Handy whenever the Wi-Fi acts weird.
+              DNS, ping, traceroute, ports all on one page. Built to prove it really WAS DNS this time.
             </div>
             <div className="nc-service-footer">
               <span>netcheck.nnt25.io.vn</span>
@@ -107,7 +107,7 @@ const ServicesGrid = ({ isSudo }) => {
               <span className="nc-arrow" aria-hidden="true">↗</span>
             </h3>
             <div className="nc-service-desc">
-              A library full of games bought on sale and barely touched. Add me if you want to play.
+              A backlog of games bought on sale and never launched. Add me if you want to play.
             </div>
             <div className="nc-service-footer">
               <span>steamcommunity.com/id/nnt2589</span>
@@ -134,7 +134,7 @@ const ServicesGrid = ({ isSudo }) => {
               <span className="nc-arrow" aria-hidden="true">↗</span>
             </h3>
             <div className="nc-service-desc">
-              Paste any video link from YouTube, TikTok, or Facebook and grab the file cleanly. No junk ads.
+              Paste a YouTube, TikTok, or Facebook link and yoink the video cleanly. Zero shady popup ads.
             </div>
             <div className="nc-service-footer">
               <span>metube.nnt25.io.vn</span>
@@ -185,7 +185,7 @@ const ServicesGrid = ({ isSudo }) => {
             <div className="nc-service-desc">
               <strong className="nc-svc-highlight">nnt2589</strong>
               <p>
-                Best place to reach me. Just ping or drop a message in DMs.
+                Fastest way to find me. Drop a DM, I&apos;m probably online breaking a config anyway.
               </p>
             </div>
             <div className="nc-service-footer nc-service-footer-actions">
@@ -232,7 +232,7 @@ const ServicesGrid = ({ isSudo }) => {
             <div className="nc-service-desc">
               <strong className="nc-svc-highlight">{contactEmail}</strong>
               <p>
-                For anything that actually needs to be an email. I usually check it daily.
+                For serious stuff that actually deserves an email. I check it daily (mostly).
               </p>
             </div>
             <div className="nc-service-footer nc-service-footer-actions">

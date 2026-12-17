@@ -91,7 +91,7 @@ const IdentityCard = ({
               </button>
             </div>
             <p className="nc-profile-bio">
-              I like building and breaking my own servers. At least when something goes down at 2 AM, I know whose fault it is.
+              I self-host everything just so I have someone to blame when it breaks at 2 AM. Spoiler: it&apos;s always me. (and somehow always DNS.)
             </p>
             {isSudo && (
               <div className="nc-tag-list">
