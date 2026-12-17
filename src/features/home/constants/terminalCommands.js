@@ -28,16 +28,14 @@ export function getFastfetchOutput() {
     `[root@reactor ~]# fastfetch\n` +
     `       /\\         nnt@reactor\n` +
     `      /  \\        -----------\n` +
-    `     /\\   \\       OS: GNU/Linux x86_64\n` +
-    `    /      \\      Host: Edge Ingress Node (Homelab)\n` +
-    `   /   ,,   \\     Kernel: 6.12.x-hardened-reactor\n` +
-    `  /   |  |  -\\    Uptime: 42 days, 13 hours, 37 mins\n` +
-    ` /_-''    ''-_\\   Packages: 1337 (dpkg), 42 (flatpak)\n` +
-    `                  Shell: /bin/bash (v2.0-root)\n` +
-    `                  Terminal: NetCheck Reactor Web Terminal\n` +
-    `                  CPU: AMD Ryzen / Homelab Node (16 Cores)\n` +
-    `                  Memory: 16.4 GiB / 64.0 GiB (25%)\n` +
-    `                  Disk (/): 142 GiB / 1.8 TiB (ZFS Pool)`
+    `     /\\   \\       OS: Arch Linux (CachyOS)\n` +
+    `    /      \\      Host: Daily Driver\n` +
+    `   /   ,,   \\     Kernel: linux-cachyos\n` +
+    `  /   |  |  -\\    Packages: pacman\n` +
+    ` /_-''    ''-_\\   Shell: fish\n` +
+    `                  DE / WM: KDE Plasma (Wayland)\n` +
+    `                  Arch: x86_64\n` +
+    `                  Btw: I use Arch`
   );
 }
 
