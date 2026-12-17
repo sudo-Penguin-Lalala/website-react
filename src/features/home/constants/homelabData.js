@@ -36,12 +36,12 @@ export const QUICK_COMMANDS = [
 ];
 
 export const HOMELAB_SPECS = [
-  { label: "Platform:", val: "Custom Edge Node / Linux Server" },
-  { label: "OS / Kernel:", val: "GNU/Linux (Hardened)" },
-  { label: "Ingress:", val: "Encrypted Edge Ingress" },
-  { label: "Networking:", val: "Private Encrypted Mesh" },
-  { label: "Workloads:", val: "Isolated Container Workloads" },
-  { label: "Core Services:", val: "NetCheck, NNT's Storage, MeTube" },
+  { label: "Host:", val: "Self-hosted Linux Server" },
+  { label: "OS:", val: "GNU/Linux" },
+  { label: "Ingress:", val: "Cloudflare Tunnel" },
+  { label: "Network:", val: "WireGuard Mesh" },
+  { label: "Runtime:", val: "Docker Compose" },
+  { label: "Services:", val: "NetCheck, MeTube" },
 ];
 
 export const ROOT_EXTRA_SPECS = [
