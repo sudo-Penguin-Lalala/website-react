@@ -22,14 +22,14 @@ export const FISH_SPECIES = [
 
 export const QUICK_COMMANDS = [
   { cmd: "help", label: "$ help" },
-  { cmd: "fastfetch", label: "$ fastfetch 💻" },
+  { cmd: "fastfetch", label: "$ fastfetch" },
   { cmd: "uname -a", label: "$ uname -a" },
-  { cmd: "free -h", label: "$ free -h 📊" },
-  { cmd: "uptime", label: "$ uptime ⏱" },
-  { cmd: "cat classified.env", label: "$ cat classified.env 🔑" },
+  { cmd: "free -h", label: "$ free -h" },
+  { cmd: "uptime", label: "$ uptime" },
+  { cmd: "cat classified.env", label: "$ cat classified.env" },
   { cmd: "power", label: "$ power" },
   { cmd: "ls -la", label: "$ ls -la" },
-  { cmd: "sl", label: "$ sl 🚂" },
+  { cmd: "sl", label: "$ sl" },
   { cmd: "cat flag.txt", label: "$ cat flag.txt" },
   { cmd: "clear", label: "$ clear" },
   { cmd: "rm -rf /", label: "$ rm -rf /" },
@@ -39,13 +39,12 @@ export const HOMELAB_SPECS = [
   { label: "Host:", val: "Self-hosted Linux Server" },
   { label: "OS:", val: "GNU/Linux" },
   { label: "Ingress:", val: "Cloudflare Tunnel" },
-  { label: "Network:", val: "WireGuard Mesh" },
   { label: "Runtime:", val: "Docker Compose" },
   { label: "Services:", val: "NetCheck, MeTube" },
 ];
 
 export const ROOT_EXTRA_SPECS = [
-  { label: "Privileges:", val: "ALL=(ALL:ALL) NOPASSWD: ALL (NO PASSWORD NEEDED 🔓)" },
-  { label: "Kernel Defense:", val: "SELinux disabled (living on the edge 💀)" },
-  { label: "Reactor Core Temp:", val: "9001 K (💥💥💥💥💥💥💥💥💥)" },
+  { label: "Privileges:", val: "ALL=(ALL:ALL) NOPASSWD: ALL" },
+  { label: "Kernel Defense:", val: "SELinux disabled (living on the edge)" },
+  { label: "Reactor Core Temp:", val: "9001 K" },
 ];

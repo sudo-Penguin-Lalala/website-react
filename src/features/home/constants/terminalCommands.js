@@ -26,16 +26,15 @@ export function getHelpOutput() {
 export function getFastfetchOutput() {
   return (
     `[root@reactor ~]# fastfetch\n` +
-    `       /\\         nnt@reactor\n` +
-    `      /  \\        -----------\n` +
-    `     /\\   \\       OS: Arch Linux (CachyOS)\n` +
-    `    /      \\      Host: Daily Driver\n` +
-    `   /   ,,   \\     Kernel: linux-cachyos\n` +
-    `  /   |  |  -\\    Packages: pacman\n` +
-    ` /_-''    ''-_\\   Shell: fish\n` +
-    `                  DE / WM: KDE Plasma (Wayland)\n` +
-    `                  Arch: x86_64\n` +
-    `                  Btw: I use Arch`
+    `       .--.        root@reactor\n` +
+    `      |o_o |       ------------\n` +
+    `      |:_/ |       Host: Self-hosted Linux Server\n` +
+    `     //   \\ \\      OS: GNU/Linux\n` +
+    `    (|     | )     Kernel: hardened\n` +
+    `   /'\\_   _/\`\\     Runtime: Docker Compose\n` +
+    `   \\___)=(___/     Ingress: Cloudflare Tunnel\n` +
+    `                   Shell: fish\n` +
+    `                   DNS: probably broken`
   );
 }
 
@@ -65,9 +64,7 @@ export function getFreeOutput(cleanCmd) {
     `[root@reactor ~]# ${cleanCmd}\n` +
     `               total        used        free      shared  buff/cache   available\n` +
     `Mem:           128Ti        0.0B       128Ti        0.0B        0.0B       128Ti\n` +
-    `Swap:          512Ti        0.0B       512Ti\n\n` +
-    `Notice: 128 TiB RAM successfully downloaded from downloadmoreram.com 🚀\n\n` +
-    `Classic internet meme. RAM is physical hardware, you can't download it through a browser. Don't run executable files from fake RAM sites.`
+    `Swap:          512Ti        0.0B       512Ti`
   );
 }
 
@@ -85,7 +82,7 @@ export function getLsOutput(cleanCmd) {
 }
 
 export function getFlagOutput() {
-  return `[root@reactor ~]# cat flag.txt\nnnt{r00t_m0d3_3sc4l4t10n_succ3ssful_1001} 🏆`;
+  return `[root@reactor ~]# cat flag.txt\nnnt{r00t_m0d3_3sc4l4t10n_succ3ssful_1001}`;
 }
 
 export function getClassifiedEnvOutput() {
@@ -141,7 +138,7 @@ export function getPowerOutput() {
 
   return (
     `[root@reactor ~]# power\n` +
-    `spins:   ${lifetime} (best: ${record})\n` +
+    `spins:   ${lifetime} (best streak: ${record})\n` +
     `energy:  ~${estWh} Wh\n` +
     `status:  ${lifetime === 0 ? "idle" : `[${ach.badge}] ${ach.title}`}`
   );
@@ -150,7 +147,7 @@ export function getPowerOutput() {
 export function getSlOutput() {
   return (
     `[root@reactor ~]# sl\n` +
-    `Did you mean 'ls'? 🚂 Choo-choo!\n\n` +
+    `Did you mean 'ls'? Choo-choo!\n\n` +
     `                 (  ) (@@) ( )  (@)  ()    @@    O  . . .\n` +
     `             ====        ________                ___________\n` +
     `         _D _|  |_______/        \\__I_I_____===__|_________|\n` +
