@@ -1,4 +1,4 @@
-import { useEffect } from "preact/compat";
+import { useEffect } from "preact/hooks";
 import ErrorBoundary from "./components/ErrorBoundary";
 import HomeV2 from "./features/home/HomeV2";
 import "./App.css";
