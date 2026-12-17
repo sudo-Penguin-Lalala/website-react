@@ -26,7 +26,8 @@ dist-ssr
 *.sln
 *.sw?
 
-# Cloudflare Wrangler
+# Cloudflare
+.cloudflare
 .wrangler
 .dev.vars*
 !.dev.vars.example
