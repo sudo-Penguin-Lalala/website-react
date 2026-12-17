@@ -308,7 +308,7 @@ const SudoBanner = ({
             type="text"
             name="cmd"
             value={cmdInput}
-            onChange={(e) => setCmdInput(e.target.value)}
+            onInput={(e) => setCmdInput(e.currentTarget.value)}
             placeholder="type command (try: help, uname -a, fastfetch, free -h, ls)…"
             className="nc-root-cmd-input"
             autoComplete="off"

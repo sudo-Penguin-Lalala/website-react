@@ -30,27 +30,23 @@
 
 /* 1. Default / Nordic Frost (🏔️) */
 :root,
-[data-theme="nord"],
-.nc-term,
-.nc-term[data-theme="nord"] {
+.nc-term {
   --bg:                 #0e1217;
   --bg-elev:            #141922;
   --bg-input:           #1a212c;
-  --bg-hover:           #232c3a;
   --border:             rgba(255, 255, 255, 0.08);
   --border-strong:      rgba(255, 255, 255, 0.16);
   --text:               #eceff4;
   --text-muted:         #b0b8c6;
-  --text-dim:           #768294;
+  --text-dim:           #8c98aa;
   --accent:             #88c0d0;
   --accent-soft:        rgba(136, 192, 208, 0.12);
   --success:            #a3be8c;
-  --danger:             #bf616a;
+  --danger:             #e07a82;
   --info:               #81a1c1;
 
   /* Glassmorphism System - Smoky Flat Glass inspired by stem-web */
   --glass-card:         rgba(14, 18, 24, 0.72);
-  --glass-card-hover:   rgba(18, 23, 31, 0.82);
   --glass-border:       rgba(255, 255, 255, 0.08);
   --glass-console:      rgba(8, 11, 15, 0.85);
 
@@ -70,7 +66,7 @@
   background-repeat: no-repeat;
   background-size: 100% 100%;
   color: var(--text);
-  font-family: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+  font-family: "JetBrains Mono Variable", "JetBrains Mono", "Fira Code", ui-monospace, monospace;
   font-size: 0.92rem;
   line-height: 1.6;
   padding: 1.25rem 1rem 4rem;
@@ -80,10 +76,6 @@
   padding-left: max(1rem, env(safe-area-inset-left, 0px));
   box-sizing: border-box;
   overflow-x: clip;
-
-  transition:
-    background-color 0.4s ease,
-    color 0.4s ease;
 }
 
 @media (max-width: 640px) {
@@ -94,10 +86,6 @@
     padding-left: max(0.75rem, env(safe-area-inset-left, 0px));
     background-size: 100% auto;
     background-repeat: repeat-y;
-  }
-
-  .nc-term,
-  .nc-term[data-theme="nord"] {
     --bg-mesh:
       radial-gradient(circle 280px at 15% 140px, rgba(136, 192, 208, 0.12) 0%, transparent 70%),
       radial-gradient(circle 260px at 85% 520px, rgba(94, 129, 172, 0.10) 0%, transparent 70%),
@@ -106,23 +94,7 @@
   }
 }
 
-.nc-term *, .nc-term *::before, .nc-term *::after {
-  box-sizing: border-box;
-}
-
-/* Touch Ergonomics & Mobile Tap Polish (Apple HIG / WCAG) */
-.nc-term button,
-.nc-term a,
-.nc-term input,
-.nc-term [role="button"],
-.nc-btn,
-.nc-cmd-chip,
-.nc-fish-btn,
-.nc-footer-logo-btn,
-.nc-brand-btn,
-.nc-tag-interactive,
 .nc-service-cell {
-  -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 }
 
@@ -425,7 +397,6 @@
 .nc-user-root {
   color: var(--danger) !important;
   font-weight: 700;
-  text-shadow: 0 0 6px rgba(255, 107, 107, 0.3);
 }
 
 /* Card System - Smoky Flat Glass inspired by stem-web */
@@ -1175,8 +1146,7 @@
 /* Global focus outline in signature NetCheck yellow */
 .nc-term button:focus-visible,
 .nc-term a:focus-visible,
-.nc-term input:focus-visible,
-.nc-term [tabindex]:focus-visible {
+.nc-term input:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
   box-shadow: 0 0 0 3px var(--accent-soft);

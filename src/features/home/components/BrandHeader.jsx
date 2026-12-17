@@ -9,7 +9,7 @@ const BrandHeader = ({
         <h1 className="nc-brand-title">
           <button
             type="button"
-            className={`nc-brand-btn ${isSudo ? "is-sudo" : ""}`}
+            className="nc-brand-btn"
             onClick={handleBrandClick}
             aria-label={
               isSudo

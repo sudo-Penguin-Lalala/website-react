@@ -106,7 +106,7 @@ Contact: ${getContactEmail()} | Discord: nnt2589
     setIsExecuting(true);
     setExecutingCmd(cleanCmd);
 
-    registerTimeout(async () => {
+    registerTimeout(() => {
       let output;
 
       if (normalized === "help") {
@@ -166,14 +166,6 @@ Contact: ${getContactEmail()} | Discord: nnt2589
         output = cmdUtils.getUptimeOutput();
       } else if (normalized === "sl") {
         output = cmdUtils.getSlOutput();
-      } else if (
-        normalized === "reset" ||
-        normalized === "normal" ||
-        normalized === "restore"
-      ) {
-        output =
-          `[root@reactor ~]# reset\n` +
-          `✓ Terminal display state calibrated. Screen buffer reset.`;
       } else {
         output = `bash: ${cleanCmd}: command not found. Type 'help' to see available commands.`;
       }

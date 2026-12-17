@@ -52,33 +52,35 @@ const HomeV2 = () => {
   }, [isSudo, handleExitSudo]);
 
   return (
-    <div className="nc-term" data-theme="nord">
-      <main id="main-content" className="nc-container">
+    <div className="nc-term">
+      <div className="nc-container">
         <BrandHeader
           isSudo={isSudo}
           handleBrandClick={handleBrandClick}
           sudoHint={sudoHint}
         />
 
-        {isSudo && (
-          <SudoBanner
-            handleExitSudo={handleExitSudo}
-            isExecuting={isExecuting}
-            executingCmd={executingCmd}
-            executeCommand={executeCommand}
-            rootOutput={rootOutput}
-            setRootOutput={setRootOutput}
-          />
-        )}
+        <main id="main-content">
+          {isSudo && (
+            <SudoBanner
+              handleExitSudo={handleExitSudo}
+              isExecuting={isExecuting}
+              executingCmd={executingCmd}
+              executeCommand={executeCommand}
+              rootOutput={rootOutput}
+              setRootOutput={setRootOutput}
+            />
+          )}
 
-        <IdentityCard isSudo={isSudo} />
+          <IdentityCard isSudo={isSudo} />
 
-        <FastfetchCard isSudo={isSudo} />
+          <FastfetchCard isSudo={isSudo} />
 
-        <ServicesGrid isSudo={isSudo} />
+          <ServicesGrid isSudo={isSudo} />
+        </main>
 
         <TerminalFooter />
-      </main>
+      </div>
     </div>
   );
 };

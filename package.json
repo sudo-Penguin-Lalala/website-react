@@ -12,6 +12,7 @@
     "deploy": "cf deploy"
   },
   "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "preact": "^11.3.0"
   },
   "devDependencies": {

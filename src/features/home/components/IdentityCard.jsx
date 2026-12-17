@@ -70,7 +70,7 @@ const IdentityCard = ({
                   className="nc-profile-name-btn"
                   onClick={handleNameClick}
                   title="Click to toggle handle! 🐧"
-                  aria-label="Toggle display handle"
+                  aria-label={`${showAlias ? "sudo-Penguin-Lalala" : "Thien Nguyen"} — toggle handle`}
                 >
                   <span key={showAlias ? "alias" : "name"} className="nc-swap-text">
                     {showAlias ? "sudo-Penguin-Lalala" : "Thien Nguyen"}
@@ -82,7 +82,7 @@ const IdentityCard = ({
                 className="nc-tag nc-tag-accent nc-tag-interactive"
                 onClick={handleTagClick}
                 title="Click to cycle titles!"
-                aria-label="Cycle title"
+                aria-label={`${currentTagText} — cycle title`}
                 aria-live="polite"
               >
                 <span key={tagIndex} className="nc-swap-text">

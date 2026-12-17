@@ -11,30 +11,6 @@ class ErrorBoundary extends Component {
     return { hasError: true, error };
   }
 
-  componentDidMount() {
-    if (typeof window !== "undefined") {
-      window.addEventListener("popstate", this.handlePopState);
-    }
-  }
-
-  componentDidUpdate(prevProps) {
-    if (this.state.hasError && prevProps.resetKey !== this.props.resetKey) {
-      this.setState({ hasError: false, error: null });
-    }
-  }
-
-  componentWillUnmount() {
-    if (typeof window !== "undefined") {
-      window.removeEventListener("popstate", this.handlePopState);
-    }
-  }
-
-  handlePopState = () => {
-    if (this.state.hasError) {
-      this.setState({ hasError: false, error: null });
-    }
-  };
-
   componentDidCatch(error, errorInfo) {
     console.error("Uncaught error caught by ErrorBoundary:", error, errorInfo);
   }

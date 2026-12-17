@@ -1,14 +1,8 @@
+import "@fontsource-variable/jetbrains-mono";
 import { render } from "preact";
 import App from "./App.jsx";
-import { loadAnalytics } from "./lib/analytics";
 
 render(<App />, document.getElementById("root"));
-
-try {
-  loadAnalytics();
-} catch (e) {
-  console.warn("Failed to load analytics:", e);
-}
 
 // Unregister any previously installed service worker and purge its caches.
 // Deferred to idle time so boot rendering is not blocked.
