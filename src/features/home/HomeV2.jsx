@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "preact/hooks";
+import { useEffect } from "preact/hooks";
 import { useTerminalShell } from "./hooks/useTerminalShell";
 
 import BrandHeader from "./components/BrandHeader";
@@ -23,9 +23,6 @@ const HomeV2 = () => {
     executeCommand,
   } = useTerminalShell();
 
-  const isSudoRef = useRef(isSudo);
-  isSudoRef.current = isSudo;
-
   // Tactile Keyboard Shortcut: 'Esc' to exit root
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -45,14 +42,14 @@ const HomeV2 = () => {
         return;
       }
 
-      if (e.key === "Escape" && isSudoRef.current) {
+      if (e.key === "Escape" && isSudo) {
         handleExitSudo?.();
       }
     };
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [handleExitSudo]);
+  }, [isSudo, handleExitSudo]);
 
   return (
     <div className="nc-term" data-theme="nord">

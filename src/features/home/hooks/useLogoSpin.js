@@ -76,25 +76,28 @@ export function getSpinAchievement(count) {
   };
 }
 
+function readStoredInt(key) {
+  try {
+    return parseInt(localStorage.getItem(key) || "0", 10) || 0;
+  } catch (err) {
+    console.warn(`LocalStorage read failed for ${key}:`, err);
+    return 0;
+  }
+}
+
+function writeStoredInt(key, value) {
+  try {
+    localStorage.setItem(key, String(value));
+  } catch (err) {
+    console.warn(`LocalStorage save failed for ${key}:`, err);
+  }
+}
+
 export function useLogoSpin() {
   const [spinDeg, setSpinDeg] = useState(0);
   const [spinCount, setSpinCount] = useState(0);
-  const [lifetimeSpins, setLifetimeSpins] = useState(() => {
-    try {
-      return parseInt(localStorage.getItem(LIFETIME_KEY) || "0", 10) || 0;
-    } catch (err) {
-      console.warn("LocalStorage read failed for lifetime spins:", err);
-      return 0;
-    }
-  });
-  const [bestRecord, setBestRecord] = useState(() => {
-    try {
-      return parseInt(localStorage.getItem(RECORD_KEY) || "0", 10) || 0;
-    } catch (err) {
-      console.warn("LocalStorage read failed for record spins:", err);
-      return 0;
-    }
-  });
+  const [lifetimeSpins, setLifetimeSpins] = useState(() => readStoredInt(LIFETIME_KEY));
+  const [bestRecord, setBestRecord] = useState(() => readStoredInt(RECORD_KEY));
 
   const [isSpinBadgeVisible, setIsSpinBadgeVisible] = useState(false);
   const [isSpinBadgeLeaving, setIsSpinBadgeLeaving] = useState(false);
@@ -124,21 +127,13 @@ export function useLogoSpin() {
     // Save persistent lifetime & record
     setLifetimeSpins((prev) => {
       const nextLife = prev + 1;
-      try {
-        localStorage.setItem(LIFETIME_KEY, String(nextLife));
-      } catch (err) {
-        console.warn("LocalStorage save failed for lifetime spins:", err);
-      }
+      writeStoredInt(LIFETIME_KEY, nextLife);
       return nextLife;
     });
 
     setBestRecord((prev) => {
       if (nextCount > prev) {
-        try {
-          localStorage.setItem(RECORD_KEY, String(nextCount));
-        } catch (err) {
-          console.warn("LocalStorage save failed for record spins:", err);
-        }
+        writeStoredInt(RECORD_KEY, nextCount);
         return nextCount;
       }
       return prev;

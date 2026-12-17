@@ -107,7 +107,7 @@ Contact: ${getContactEmail()} | Discord: nnt2589
     setExecutingCmd(cleanCmd);
 
     registerTimeout(async () => {
-      let output = "";
+      let output;
 
       if (normalized === "help") {
         output = cmdUtils.getHelpOutput();

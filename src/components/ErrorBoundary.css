@@ -7,7 +7,7 @@
   --eb-text: var(--text, #d8dee6);
   --eb-muted: var(--text-muted, #8b949e);
   --eb-accent: var(--accent, #88c0d0);
-  --eb-error: var(--color-error, #ff6b6b);
+  --eb-error: var(--danger, #ff6b6b);
 
   min-height: 100vh;
   min-height: 100dvh;
