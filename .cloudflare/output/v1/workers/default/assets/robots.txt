@@ -1,6 +1,0 @@
-User-agent: *
-Allow: /$
-Allow: /assets/
-Disallow: /
-
-Sitemap: https://nnt25.io.vn/sitemap.xml
