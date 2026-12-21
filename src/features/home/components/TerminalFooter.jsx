@@ -76,7 +76,18 @@ const TerminalFooter = () => {
           </button>
         )}
       </div>
-      <div>
+      <div className="nc-footer-right">
+        <span className="nc-footer-views" aria-label="Profile and site visitor count">
+          <img
+            src="https://views.nnt25.io.vn/"
+            alt="Visitor count"
+            width="880"
+            height="62"
+            loading="lazy"
+            decoding="async"
+            referrerPolicy="no-referrer"
+          />
+        </span>
         <a
           href="https://github.com/sudo-Penguin-Lalala/website-react"
           target="_blank"
