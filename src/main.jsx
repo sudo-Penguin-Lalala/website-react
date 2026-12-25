@@ -9,11 +9,11 @@ render(<App />, document.getElementById("root"));
 const cleanupLegacySwAndCaches = () => {
   if (typeof navigator !== "undefined" && "serviceWorker" in navigator) {
     try {
-      navigator.serviceWorker.getRegistrations().then((regs) => {
-        regs.forEach((reg) => reg.unregister());
-      }).catch((err) => {
-        console.warn("ServiceWorker unregistration failed:", err);
-      });
+      navigator.serviceWorker.getRegistrations()
+        .then((regs) => Promise.all(regs.map((reg) => reg.unregister())))
+        .catch((err) => {
+          console.warn("ServiceWorker unregistration failed:", err);
+        });
     } catch (err) {
       console.warn("ServiceWorker getRegistrations failed:", err);
     }
@@ -21,11 +21,11 @@ const cleanupLegacySwAndCaches = () => {
 
   if (typeof window !== "undefined" && "caches" in window) {
     try {
-      caches.keys().then((keys) => {
-        keys.forEach((key) => caches.delete(key));
-      }).catch((err) => {
-        console.warn("Cache deletion failed:", err);
-      });
+      caches.keys()
+        .then((keys) => Promise.all(keys.map((key) => caches.delete(key))))
+        .catch((err) => {
+          console.warn("Cache deletion failed:", err);
+        });
     } catch (err) {
       console.warn("Cache access failed:", err);
     }

@@ -23,8 +23,10 @@ const HomeV2 = () => {
     executeCommand,
   } = useTerminalShell();
 
-  // Tactile Keyboard Shortcut: 'Esc' to exit root
+  // Esc exits root mode
   useEffect(() => {
+    if (!isSudo) return;
+
     const handleKeyDown = (e) => {
       const activeTag = document.activeElement?.tagName?.toLowerCase();
       if (
@@ -42,7 +44,7 @@ const HomeV2 = () => {
         return;
       }
 
-      if (e.key === "Escape" && isSudo) {
+      if (e.key === "Escape") {
         handleExitSudo?.();
       }
     };

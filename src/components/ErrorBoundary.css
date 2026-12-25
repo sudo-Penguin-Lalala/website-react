@@ -1,5 +1,3 @@
-/* Hallmark · genre: modern-minimal · posture: restrained · hero: error-boundary */
-
 .error-boundary {
   --eb-bg: var(--bg, #0e1217);
   --eb-surface: var(--bg-elev, #141922);
@@ -7,10 +5,10 @@
   --eb-text: var(--text, #d8dee6);
   --eb-muted: var(--text-muted, #8b949e);
   --eb-accent: var(--accent, #88c0d0);
-  --eb-error: var(--danger, #ff6b6b);
+  --eb-error: var(--danger, #e07a82);
 
   min-height: 100vh;
-  min-height: 100dvh;
+  min-height: 100svh;
   display: flex;
   align-items: center;
   justify-content: center;

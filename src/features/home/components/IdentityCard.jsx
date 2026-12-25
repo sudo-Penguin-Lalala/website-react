@@ -5,10 +5,7 @@ import avatar448 from "../../../assets/avatar-448.png";
 import avatar224Webp from "../../../assets/avatar-224.webp";
 import avatar448Webp from "../../../assets/avatar-448.webp";
 
-const IdentityCard = ({
-  isSudo,
-  altText = "Thien Nguyen - profile photo",
-}) => {
+const IdentityCard = ({ isSudo }) => {
   const [tagIndex, setTagIndex] = useState(0);
   const [showAlias, setShowAlias] = useState(false);
   const currentTagText = isSudo
@@ -54,7 +51,7 @@ const IdentityCard = ({
               <img
                 src={avatar224}
                 srcSet={`${avatar448} 2x`}
-                alt={altText}
+                alt="Thien Nguyen - profile photo"
                 width="88"
                 height="88"
                 fetchpriority="high"
@@ -77,18 +74,22 @@ const IdentityCard = ({
                   </span>
                 </button>
               </h3>
-              <button
-                type="button"
-                className="nc-tag nc-tag-accent nc-tag-interactive"
-                onClick={handleTagClick}
-                title="Click to cycle titles!"
-                aria-label={`${currentTagText} — cycle title`}
-                aria-live="polite"
-              >
-                <span key={tagIndex} className="nc-swap-text">
-                  {currentTagText}
-                </span>
-              </button>
+              {isSudo ? (
+                <span className="nc-tag nc-tag-root">OPERATOR</span>
+              ) : (
+                <button
+                  type="button"
+                  className="nc-tag nc-tag-accent nc-tag-interactive"
+                  onClick={handleTagClick}
+                  title="Click to cycle titles!"
+                  aria-label={`${currentTagText} — cycle title`}
+                  aria-live="polite"
+                >
+                  <span key={tagIndex} className="nc-swap-text">
+                    {currentTagText}
+                  </span>
+                </button>
+              )}
             </div>
             <p className="nc-profile-bio">
               I self-host everything just so I have someone to blame when it breaks at 2 AM. Spoiler: it&apos;s always me. (and somehow always DNS.)

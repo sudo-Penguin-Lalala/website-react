@@ -1,16 +1,59 @@
 import { useState, useRef, useEffect } from "preact/hooks";
 import Icon from "../../../components/Icon";
 import { getContactEmail } from "../../../config/links";
+import { copyText } from "../../../utils/clipboard";
+
+const LINK_SERVICES = [
+  {
+    id: "netcheck",
+    name: "NetCheck",
+    href: "https://netcheck.nnt25.io.vn/",
+    ariaLabel: "NetCheck - Network diagnostics tool",
+    desc: "DNS, ping, traceroute, ports all on one page. Built to prove it really WAS DNS this time.",
+    host: "netcheck.nnt25.io.vn",
+    action: "[open ↵]",
+  },
+  {
+    id: "steam",
+    name: "Steam",
+    href: "https://steamcommunity.com/id/nnt2589/",
+    ariaLabel: "Steam - NNT's gaming profile",
+    desc: "A backlog of games bought on sale and never launched. Add me if you want to play.",
+    host: "steamcommunity.com/id/nnt2589",
+    action: "[open ↗]",
+  },
+  {
+    id: "metube",
+    name: "MeTube",
+    href: "https://metube.nnt25.io.vn/",
+    ariaLabel: "MeTube - Video downloader",
+    desc: "Paste a YouTube, TikTok, or Facebook link and yoink the video cleanly. Zero shady popup ads.",
+    host: "metube.nnt25.io.vn",
+    action: "[download ↵]",
+  },
+  {
+    id: "github",
+    name: "GitHub",
+    href: "https://github.com/sudo-Penguin-Lalala",
+    ariaLabel: "GitHub - NNT's code repositories",
+    desc: "Open-source stuff and weekend code experiments. Some work, some barely made it past Monday.",
+    host: "github.com/sudo-Penguin-Lalala",
+    action: "[browse repos ↗]",
+  },
+];
 
 const ServicesGrid = ({ isSudo }) => {
   const [copiedDiscord, setCopiedDiscord] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const isMountedRef = useRef(true);
   const timersRef = useRef({ discord: null, email: null });
   const contactEmail = getContactEmail();
 
   useEffect(() => {
+    isMountedRef.current = true;
     const timers = timersRef.current;
     return () => {
+      isMountedRef.current = false;
       if (timers.discord) clearTimeout(timers.discord);
       if (timers.email) clearTimeout(timers.email);
     };
@@ -18,13 +61,14 @@ const ServicesGrid = ({ isSudo }) => {
 
   const copyWithFeedback = (e, text, setCopied, timerKey, label) => {
     e?.preventDefault();
-    if (!navigator.clipboard?.writeText) return;
-    navigator.clipboard
-      .writeText(text)
+    copyText(text)
       .then(() => {
+        if (!isMountedRef.current) return;
         setCopied(true);
         if (timersRef.current[timerKey]) clearTimeout(timersRef.current[timerKey]);
-        timersRef.current[timerKey] = setTimeout(() => setCopied(false), 2000);
+        timersRef.current[timerKey] = setTimeout(() => {
+          if (isMountedRef.current) setCopied(false);
+        }, 2000);
       })
       .catch((err) => {
         console.warn(`Clipboard write failed for ${label}:`, err);
@@ -37,12 +81,11 @@ const ServicesGrid = ({ isSudo }) => {
   const handleCopyEmail = (e) =>
     copyWithFeedback(e, contactEmail, setCopiedEmail, "email", "Email");
 
-  const handleCellMouseMove = (e) => {
+  const handleCellPointerMove = (e) => {
+    if (e.pointerType !== "mouse") return;
     const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    e.currentTarget.style.setProperty("--mouse-x", `${x}px`);
-    e.currentTarget.style.setProperty("--mouse-y", `${y}px`);
+    e.currentTarget.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
   };
 
   return (
@@ -61,118 +104,37 @@ const ServicesGrid = ({ isSudo }) => {
       </header>
       <div className="nc-card-body">
         <div className="nc-services-grid">
-          {/* 1. NetCheck */}
-          <a
-            href="https://netcheck.nnt25.io.vn/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="nc-service-cell nc-service-cell-netcheck"
-            onMouseMove={handleCellMouseMove}
-            aria-label="NetCheck - Network diagnostics tool"
-          >
-            <div className="nc-service-top">
-              <div className="nc-service-icon">
-                <Icon name="netcheck" width="22" height="22" />
+          {LINK_SERVICES.map((svc) => (
+            <a
+              key={svc.id}
+              href={svc.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`nc-service-cell nc-service-cell-${svc.id}`}
+              onPointerMove={handleCellPointerMove}
+              aria-label={svc.ariaLabel}
+            >
+              <div className="nc-service-top">
+                <div className="nc-service-icon">
+                  <Icon name={svc.id} width="22" height="22" />
+                </div>
               </div>
-            </div>
-            <h3 className="nc-service-name">
-              <span>NetCheck</span>
-              <span className="nc-arrow" aria-hidden="true">↗</span>
-            </h3>
-            <div className="nc-service-desc">
-              DNS, ping, traceroute, ports all on one page. Built to prove it really WAS DNS this time.
-            </div>
-            <div className="nc-service-footer">
-              <span>netcheck.nnt25.io.vn</span>
-              <span className="nc-svc-action-label">[open ↵]</span>
-            </div>
-          </a>
-
-          {/* 2. Steam */}
-          <a
-            href="https://steamcommunity.com/id/nnt2589/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="nc-service-cell nc-service-cell-steam"
-            onMouseMove={handleCellMouseMove}
-            aria-label="Steam - NNT's gaming profile"
-          >
-            <div className="nc-service-top">
-              <div className="nc-service-icon">
-                <Icon name="steam" width="22" height="22" />
+              <h3 className="nc-service-name">
+                <span>{svc.name}</span>
+                <span className="nc-arrow" aria-hidden="true">↗</span>
+              </h3>
+              <div className="nc-service-desc">{svc.desc}</div>
+              <div className="nc-service-footer">
+                <span>{svc.host}</span>
+                <span className="nc-svc-action-label">{svc.action}</span>
               </div>
-            </div>
-            <h3 className="nc-service-name">
-              <span>Steam</span>
-              <span className="nc-arrow" aria-hidden="true">↗</span>
-            </h3>
-            <div className="nc-service-desc">
-              A backlog of games bought on sale and never launched. Add me if you want to play.
-            </div>
-            <div className="nc-service-footer">
-              <span>steamcommunity.com/id/nnt2589</span>
-              <span className="nc-svc-action-label">[open ↗]</span>
-            </div>
-          </a>
+            </a>
+          ))}
 
-          {/* 3. MeTube */}
-          <a
-            href="https://metube.nnt25.io.vn/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="nc-service-cell nc-service-cell-metube"
-            onMouseMove={handleCellMouseMove}
-            aria-label="MeTube - Video downloader"
-          >
-            <div className="nc-service-top">
-              <div className="nc-service-icon">
-                <Icon name="metube" width="22" height="22" />
-              </div>
-            </div>
-            <h3 className="nc-service-name">
-              <span>MeTube</span>
-              <span className="nc-arrow" aria-hidden="true">↗</span>
-            </h3>
-            <div className="nc-service-desc">
-              Paste a YouTube, TikTok, or Facebook link and yoink the video cleanly. Zero shady popup ads.
-            </div>
-            <div className="nc-service-footer">
-              <span>metube.nnt25.io.vn</span>
-              <span className="nc-svc-action-label">[download ↵]</span>
-            </div>
-          </a>
-
-          {/* 4. GitHub */}
-          <a
-            href="https://github.com/sudo-Penguin-Lalala"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="nc-service-cell nc-service-cell-github"
-            onMouseMove={handleCellMouseMove}
-            aria-label="GitHub - NNT's code repositories"
-          >
-            <div className="nc-service-top">
-              <div className="nc-service-icon">
-                <Icon name="github" width="22" height="22" />
-              </div>
-            </div>
-            <h3 className="nc-service-name">
-              <span>GitHub</span>
-              <span className="nc-arrow" aria-hidden="true">↗</span>
-            </h3>
-            <div className="nc-service-desc">
-              Open-source stuff and weekend code experiments. Some work, some barely made it past Monday.
-            </div>
-            <div className="nc-service-footer">
-              <span>github.com/sudo-Penguin-Lalala</span>
-              <span className="nc-svc-action-label">[browse repos ↗]</span>
-            </div>
-          </a>
-
-          {/* 5. Discord */}
+          {/* Discord */}
           <div
             className="nc-service-cell nc-service-cell-discord"
-            onMouseMove={handleCellMouseMove}
+            onPointerMove={handleCellPointerMove}
           >
             <div className="nc-service-top">
               <div className="nc-service-icon">
@@ -208,7 +170,7 @@ const ServicesGrid = ({ isSudo }) => {
                 href="https://discord.com/users/873873496814538803"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="nc-btn nc-btn-accent nc-svc-action-btn nc-svc-btn-discord"
+                className="nc-btn nc-svc-action-btn nc-svc-btn-discord"
                 aria-label="Open direct message with nnt2589 on Discord"
               >
                 open dm ↗
@@ -216,10 +178,10 @@ const ServicesGrid = ({ isSudo }) => {
             </div>
           </div>
 
-          {/* 6. Email */}
+          {/* Email */}
           <div
             className="nc-service-cell nc-service-cell-email"
-            onMouseMove={handleCellMouseMove}
+            onPointerMove={handleCellPointerMove}
           >
             <div className="nc-service-top">
               <div className="nc-service-icon">
@@ -253,7 +215,7 @@ const ServicesGrid = ({ isSudo }) => {
               </button>
               <a
                 href={`mailto:${contactEmail}`}
-                className="nc-btn nc-btn-accent nc-svc-action-btn nc-svc-btn-email"
+                className="nc-btn nc-svc-action-btn nc-svc-btn-email"
                 aria-label={`Send email to ${contactEmail}`}
               >
                 send ↵

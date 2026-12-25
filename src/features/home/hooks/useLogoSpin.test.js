@@ -89,5 +89,61 @@ describe("useLogoSpin - Real Hook, Milestones & Storage Fault Tolerance", () => 
       expect(result.current.copied).toBe(false);
       expect(warnSpy).toHaveBeenCalled();
     });
+
+    it("clamps corrupted negative localStorage values to 0", () => {
+      localStorage.setItem("nnt:power_lifetime", "-42");
+      localStorage.setItem("nnt:power_record", "-7");
+
+      const { result } = renderHook(() => useLogoSpin());
+      expect(result.current.lifetimeSpins).toBe(0);
+      expect(result.current.bestRecord).toBe(0);
+    });
+
+    it("extends badge idle timer when copyReceipt succeeds near fade-out", async () => {
+      vi.useFakeTimers();
+      Object.defineProperty(navigator, "clipboard", {
+        configurable: true,
+        value: { writeText: vi.fn().mockResolvedValue(undefined) },
+      });
+
+      const { result } = renderHook(() => useLogoSpin());
+      act(() => {
+        result.current.handleSpinLogo();
+      });
+      expect(result.current.isSpinBadgeVisible).toBe(true);
+
+      act(() => {
+        vi.advanceTimersByTime(4800);
+      });
+
+      await act(async () => {
+        result.current.copyReceipt();
+        await Promise.resolve();
+      });
+
+      expect(result.current.copied).toBe(true);
+
+      // Past the original 5000ms deadline, badge must still be visible & not leaving
+      act(() => {
+        vi.advanceTimersByTime(500);
+      });
+      expect(result.current.isSpinBadgeVisible).toBe(true);
+      expect(result.current.isSpinBadgeLeaving).toBe(false);
+
+      // After remaining 4500ms (total 5000ms since copy), badge begins leaving
+      act(() => {
+        vi.advanceTimersByTime(4500);
+      });
+      expect(result.current.isSpinBadgeLeaving).toBe(true);
+
+      act(() => {
+        vi.advanceTimersByTime(450);
+      });
+      expect(result.current.isSpinBadgeVisible).toBe(false);
+      expect(result.current.spinCount).toBe(0);
+      expect(result.current.copied).toBe(false);
+
+      vi.useRealTimers();
+    });
   });
 });

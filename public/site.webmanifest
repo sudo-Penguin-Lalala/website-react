@@ -1,7 +1,7 @@
 {
   "name": "NNT - Thien Nguyen",
   "short_name": "NNT",
-  "description": "I like building and breaking my own servers. At least when something goes down at 2 AM, I know whose fault it is.",
+  "description": "I self-host everything just so I have someone to blame when it breaks at 2 AM. Spoiler: it's always me. (and somehow always DNS.)",
   "icons": [
     {
       "src": "/icon-192.png",

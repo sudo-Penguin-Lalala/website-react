@@ -1,6 +1,10 @@
 User-agent: *
 Allow: /$
 Allow: /assets/
+Allow: /og-image.jpg
+Allow: /favicon
+Allow: /apple-touch-icon.png
+Allow: /sitemap.xml
 Disallow: /
 
 Sitemap: https://nnt25.io.vn/sitemap.xml

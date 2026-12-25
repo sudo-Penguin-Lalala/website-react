@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from "preact/hooks";
+import { copyText } from "../../../utils/clipboard";
 
 const LIFETIME_KEY = "nnt:power_lifetime";
 const RECORD_KEY = "nnt:power_record";
@@ -78,7 +79,7 @@ export function getSpinAchievement(count) {
 
 function readStoredInt(key) {
   try {
-    return parseInt(localStorage.getItem(key) || "0", 10) || 0;
+    return Math.max(0, parseInt(localStorage.getItem(key) || "0", 10) || 0);
   } catch (err) {
     console.warn(`LocalStorage read failed for ${key}:`, err);
     return 0;
@@ -93,27 +94,57 @@ function writeStoredInt(key, value) {
   }
 }
 
+export function readPowerStats() {
+  return {
+    lifetime: readStoredInt(LIFETIME_KEY),
+    record: readStoredInt(RECORD_KEY),
+  };
+}
+
 export function useLogoSpin() {
+  const [initialStats] = useState(readPowerStats);
+
   const [spinDeg, setSpinDeg] = useState(0);
   const [spinCount, setSpinCount] = useState(0);
-  const [lifetimeSpins, setLifetimeSpins] = useState(() => readStoredInt(LIFETIME_KEY));
-  const [bestRecord, setBestRecord] = useState(() => readStoredInt(RECORD_KEY));
+  const [lifetimeSpins, setLifetimeSpins] = useState(initialStats.lifetime);
+  const [bestRecord, setBestRecord] = useState(initialStats.record);
 
   const [isSpinBadgeVisible, setIsSpinBadgeVisible] = useState(false);
   const [isSpinBadgeLeaving, setIsSpinBadgeLeaving] = useState(false);
   const [copied, setCopied] = useState(false);
 
+  const isMountedRef = useRef(true);
   const spinCountRef = useRef(0);
+  const lifetimeRef = useRef(initialStats.lifetime);
+  const bestRecordRef = useRef(initialStats.record);
   const spinIdleTimerRef = useRef(null);
   const spinResetTimerRef = useRef(null);
   const copyTimerRef = useRef(null);
 
   useEffect(() => {
+    isMountedRef.current = true;
     return () => {
+      isMountedRef.current = false;
       if (spinIdleTimerRef.current) clearTimeout(spinIdleTimerRef.current);
       if (spinResetTimerRef.current) clearTimeout(spinResetTimerRef.current);
       if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
     };
+  }, []);
+
+  const scheduleBadgeDismiss = useCallback(() => {
+    if (spinIdleTimerRef.current) clearTimeout(spinIdleTimerRef.current);
+    if (spinResetTimerRef.current) clearTimeout(spinResetTimerRef.current);
+
+    spinIdleTimerRef.current = setTimeout(() => {
+      setIsSpinBadgeLeaving(true);
+      spinResetTimerRef.current = setTimeout(() => {
+        setIsSpinBadgeVisible(false);
+        setIsSpinBadgeLeaving(false);
+        setCopied(false);
+        spinCountRef.current = 0;
+        setSpinCount(0);
+      }, 450);
+    }, 5000);
   }, []);
 
   const handleSpinLogo = useCallback(() => {
@@ -124,52 +155,42 @@ export function useLogoSpin() {
     setIsSpinBadgeVisible(true);
     setIsSpinBadgeLeaving(false);
 
-    // Save persistent lifetime & record
-    setLifetimeSpins((prev) => {
-      const nextLife = prev + 1;
-      writeStoredInt(LIFETIME_KEY, nextLife);
-      return nextLife;
-    });
+    const nextLife = lifetimeRef.current + 1;
+    lifetimeRef.current = nextLife;
+    writeStoredInt(LIFETIME_KEY, nextLife);
+    setLifetimeSpins(nextLife);
 
-    setBestRecord((prev) => {
-      if (nextCount > prev) {
-        writeStoredInt(RECORD_KEY, nextCount);
-        return nextCount;
-      }
-      return prev;
-    });
+    if (nextCount > bestRecordRef.current) {
+      bestRecordRef.current = nextCount;
+      writeStoredInt(RECORD_KEY, nextCount);
+      setBestRecord(nextCount);
+    }
 
-    if (spinIdleTimerRef.current) clearTimeout(spinIdleTimerRef.current);
-    if (spinResetTimerRef.current) clearTimeout(spinResetTimerRef.current);
-
-    spinIdleTimerRef.current = setTimeout(() => {
-      setIsSpinBadgeLeaving(true);
-      spinResetTimerRef.current = setTimeout(() => {
-        setIsSpinBadgeVisible(false);
-        setIsSpinBadgeLeaving(false);
-        spinCountRef.current = 0;
-        setSpinCount(0);
-      }, 450);
-    }, 5000);
-  }, []);
+    scheduleBadgeDismiss();
+  }, [scheduleBadgeDismiss]);
 
   const copyReceipt = useCallback(() => {
     const count = spinCountRef.current;
     const ach = getSpinAchievement(count);
     const text = `Spun logo ${count} times (${ach.wh}) on nnt25.io.vn: [${ach.badge}] ${ach.title}.`;
 
-    if (!navigator.clipboard?.writeText) return;
-    navigator.clipboard
-      .writeText(text)
+    copyText(text)
       .then(() => {
+        if (!isMountedRef.current) return;
         setCopied(true);
+        setIsSpinBadgeLeaving(false);
+        if (spinCountRef.current > 0) {
+          scheduleBadgeDismiss();
+        }
         if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
-        copyTimerRef.current = setTimeout(() => setCopied(false), 2000);
+        copyTimerRef.current = setTimeout(() => {
+          if (isMountedRef.current) setCopied(false);
+        }, 2000);
       })
       .catch((err) => {
         console.warn("Clipboard copy failed for spin receipt:", err);
       });
-  }, []);
+  }, [scheduleBadgeDismiss]);
 
   return {
     spinDeg,

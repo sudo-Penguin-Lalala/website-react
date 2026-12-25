@@ -1,7 +1,9 @@
+import { useState } from "preact/hooks";
 import Icon from "../../../components/Icon";
 import { useLogoSpin } from "../hooks/useLogoSpin";
 
 const TerminalFooter = () => {
+  const [viewsFailed, setViewsFailed] = useState(false);
   const {
     spinDeg,
     spinCount,
@@ -54,9 +56,9 @@ const TerminalFooter = () => {
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
                   className="nc-spin-copy-icon"
                 >
                   <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
@@ -77,17 +79,20 @@ const TerminalFooter = () => {
         )}
       </div>
       <div className="nc-footer-right">
-        <span className="nc-footer-views" aria-label="Profile and site visitor count">
-          <img
-            src="https://views.nnt25.io.vn/"
-            alt="Visitor count"
-            width="880"
-            height="62"
-            loading="lazy"
-            decoding="async"
-            referrerPolicy="no-referrer"
-          />
-        </span>
+        {!viewsFailed && (
+          <span className="nc-footer-views">
+            <img
+              src="https://views.nnt25.io.vn/"
+              alt="Visitor count"
+              width="880"
+              height="62"
+              loading="lazy"
+              decoding="async"
+              referrerPolicy="no-referrer"
+              onError={() => setViewsFailed(true)}
+            />
+          </span>
+        )}
         <a
           href="https://github.com/sudo-Penguin-Lalala/website-react"
           target="_blank"

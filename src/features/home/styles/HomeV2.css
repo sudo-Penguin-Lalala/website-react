@@ -1,36 +1,11 @@
-/* ============================================================
- * HomeV2: NetCheck-Flavored Terminal Portfolio
- * Sharp corners, modern minimalist Nord palette,
- * JetBrains Mono monospace throughout, ASCII decoration.
- * ============================================================ */
+/* HomeV2 styles — dark Nord terminal theme */
 
-:root,
-.nc-term {
+:root {
   --radius:             3px;
   --radius-lg:          4px;
   --ease-out:           cubic-bezier(0.23, 1, 0.32, 1);
 
-  /* System Color Tokens */
-  --danger-soft-text:   #ff9999;
-
-  /* Independent Brand Identity Colors for Services (Consistent across all themes) */
-  --svc-netcheck:       #f59e0b;
-  --svc-netcheck-soft:  rgba(245, 158, 11, 0.16);
-  --svc-steam:          #66c0f4;
-  --svc-steam-soft:     rgba(102, 192, 244, 0.18);
-  --svc-metube:         #f43f5e;
-  --svc-metube-soft:    rgba(244, 63, 94, 0.16);
-  --svc-github:         #ffffff;
-  --svc-github-soft:    rgba(255, 255, 255, 0.15);
-  --svc-discord:        #818cf8;
-  --svc-discord-soft:   rgba(129, 140, 248, 0.18);
-  --svc-email:          #ffffff;
-  --svc-email-soft:     rgba(255, 255, 255, 0.15);
-}
-
-/* 1. Default / Nordic Frost (🏔️) */
-:root,
-.nc-term {
+  /* Nordic Frost Palette */
   --bg:                 #0e1217;
   --bg-elev:            #141922;
   --bg-input:           #1a212c;
@@ -43,14 +18,30 @@
   --accent-soft:        rgba(136, 192, 208, 0.12);
   --success:            #a3be8c;
   --danger:             #e07a82;
+  --danger-soft-text:   #f5b5ba;
   --info:               #81a1c1;
 
-  /* Glassmorphism System - Smoky Flat Glass inspired by stem-web */
+  /* Independent Brand Identity Colors for Services */
+  --svc-netcheck:       #f59e0b;
+  --svc-netcheck-soft:  rgba(245, 158, 11, 0.16);
+  --svc-steam:          #66c0f4;
+  --svc-steam-soft:     rgba(102, 192, 244, 0.18);
+  --svc-metube:         #f43f5e;
+  --svc-metube-soft:    rgba(244, 63, 94, 0.16);
+  --svc-github:         #ffffff;
+  --svc-github-soft:    rgba(255, 255, 255, 0.15);
+  --svc-discord:        #818cf8;
+  --svc-discord-text:   #a5b4fc;
+  --svc-discord-soft:   rgba(129, 140, 248, 0.18);
+  --svc-email:          #ffffff;
+  --svc-email-soft:     rgba(255, 255, 255, 0.15);
+
+  /* Glass surfaces */
   --glass-card:         rgba(14, 18, 24, 0.72);
   --glass-border:       rgba(255, 255, 255, 0.08);
   --glass-console:      rgba(8, 11, 15, 0.85);
 
-  /* Ambient radial gradient canvas - static, single-rasterized bit-blit scroll */
+  /* Ambient radial gradient canvas */
   --bg-mesh:
     radial-gradient(ellipse 70% 45% at 15% 15%, rgba(136, 192, 208, 0.08) 0%, transparent 60%),
     radial-gradient(ellipse 65% 55% at 85% 30%, rgba(94, 129, 172, 0.07) 0%, transparent 65%),
@@ -60,7 +51,7 @@
 
 .nc-term {
   min-height: 100vh;
-  min-height: 100dvh;
+  min-height: 100svh;
   background-color: var(--bg);
   background-image: var(--bg-mesh);
   background-repeat: no-repeat;
@@ -74,7 +65,6 @@
   padding-right: max(1rem, env(safe-area-inset-right, 0px));
   padding-bottom: max(4rem, calc(3rem + env(safe-area-inset-bottom, 0px)));
   padding-left: max(1rem, env(safe-area-inset-left, 0px));
-  box-sizing: border-box;
   overflow-x: clip;
 }
 
@@ -84,18 +74,12 @@
     padding-right: max(0.75rem, env(safe-area-inset-right, 0px));
     padding-bottom: max(2rem, calc(1.5rem + env(safe-area-inset-bottom, 0px)));
     padding-left: max(0.75rem, env(safe-area-inset-left, 0px));
-    background-size: 100% auto;
-    background-repeat: repeat-y;
     --bg-mesh:
-      radial-gradient(circle 280px at 15% 140px, rgba(136, 192, 208, 0.12) 0%, transparent 70%),
-      radial-gradient(circle 260px at 85% 520px, rgba(94, 129, 172, 0.10) 0%, transparent 70%),
-      radial-gradient(circle 280px at 15% 1800px, rgba(136, 192, 208, 0.10) 0%, transparent 70%),
-      radial-gradient(circle 260px at 80% 2900px, rgba(94, 129, 172, 0.10) 0%, transparent 70%);
+      radial-gradient(circle 280px at 15% 12%, rgba(136, 192, 208, 0.12) 0%, transparent 70%),
+      radial-gradient(circle 260px at 85% 38%, rgba(94, 129, 172, 0.10) 0%, transparent 70%),
+      radial-gradient(circle 280px at 20% 72%, rgba(136, 192, 208, 0.10) 0%, transparent 70%),
+      radial-gradient(circle 260px at 80% 92%, rgba(94, 129, 172, 0.10) 0%, transparent 70%);
   }
-}
-
-.nc-service-cell {
-  touch-action: manipulation;
 }
 
 .nc-container {
@@ -104,7 +88,7 @@
   margin: 0 auto;
 }
 
-/* Header & Brand - Sticky Frosted Glass (Apple macOS Menu Bar style) */
+/* Header & Brand */
 .nc-hdr {
   position: sticky;
   top: max(0.5rem, env(safe-area-inset-top, 0px));
@@ -178,25 +162,23 @@
   border-radius: var(--radius);
 }
 
-/* Hover: pops up */
 @media (hover: hover) and (pointer: fine) {
   .nc-brand-btn:hover {
     transform: translateY(-2px) scale(1.03);
   }
 }
 
-/* Active / click: pushes back */
 .nc-brand-btn:active {
   transform: translateY(1px) scale(0.97);
 }
 
 .nc-brand-root {
   color: var(--danger);
-  text-shadow: 0 0 10px rgba(255, 107, 107, 0.4);
+  text-shadow: 0 0 10px color-mix(in srgb, var(--danger) 40%, transparent);
 }
 
-.nc-cursor-root {
-  color: var(--danger) !important;
+.nc-cursor.nc-cursor-root {
+  color: var(--danger);
 }
 
 .nc-sudo-hint {
@@ -218,6 +200,9 @@
   .nc-hdr {
     position: relative;
     top: auto;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--bg-elev);
   }
 }
 
@@ -242,6 +227,8 @@
     top: calc(100% + 4px);
     left: 0;
     z-index: 25;
+    white-space: normal;
+    max-width: calc(100vw - 2.5rem);
   }
 }
 
@@ -292,6 +279,9 @@
   text-decoration: none;
   white-space: nowrap;
   flex-shrink: 0;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
   transition: transform 0.15s var(--ease-out), background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
@@ -312,18 +302,11 @@
     transform: translateY(-1px);
   }
 
-  .nc-btn-accent:hover {
-    background: var(--accent-soft);
-    border-color: var(--accent);
-    color: var(--text);
-    box-shadow: 0 0 12px var(--accent-soft);
-  }
-
   .nc-btn-danger:hover {
-    background: rgba(255, 107, 107, 0.26);
+    background: color-mix(in srgb, var(--danger) 26%, transparent);
     border-color: var(--danger);
     color: var(--text);
-    box-shadow: 0 0 12px rgba(255, 107, 107, 0.35);
+    box-shadow: 0 0 12px color-mix(in srgb, var(--danger) 35%, transparent);
   }
 }
 
@@ -331,27 +314,12 @@
   transform: translateY(1px) scale(0.97);
 }
 
-.nc-btn-accent {
-  background: var(--accent-soft);
-  border-color: var(--accent);
-  color: var(--accent);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-}
-
-.nc-btn-accent:active {
-  transform: translateY(1px) scale(0.97);
-}
-
 .nc-btn-danger {
-  background: rgba(255, 107, 107, 0.14);
-  border-color: rgba(255, 107, 107, 0.4);
+  background: color-mix(in srgb, var(--danger) 14%, transparent);
+  border-color: color-mix(in srgb, var(--danger) 40%, transparent);
   color: var(--danger);
   font-weight: 600;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-}
-
-.nc-btn-danger:active {
-  transform: translateY(1px) scale(0.97);
 }
 
 .nc-btn-exit {
@@ -361,16 +329,26 @@
   font-size: 0.82rem;
 }
 
-/* Sudo Escalation Banner - Faux Glass */
+/* Sudo banner */
 .nc-sudo-banner {
-  background: linear-gradient(145deg, rgba(255, 107, 107, 0.12) 0%, rgba(255, 107, 107, 0.04) 100%);
-  border: 1px solid rgba(255, 107, 107, 0.45);
-  box-shadow: 0 8px 24px rgba(255, 107, 107, 0.15);
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--danger) 12%, transparent) 0%,
+    color-mix(in srgb, var(--danger) 4%, transparent) 100%
+  );
+  border: 1px solid color-mix(in srgb, var(--danger) 45%, transparent);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--danger) 15%, transparent);
   border-radius: var(--radius-lg);
   padding: 0.75rem 1rem;
   margin-bottom: 1.25rem;
   transform-origin: top center;
   animation: nc-pop 0.25s var(--ease-out);
+}
+
+@media (max-width: 480px) {
+  .nc-sudo-banner {
+    padding: 0.65rem 0.75rem;
+  }
 }
 
 .nc-sudo-banner-inner {
@@ -392,21 +370,21 @@
   font-size: 0.76rem;
   white-space: nowrap;
   flex-shrink: 0;
-  box-shadow: 0 2px 8px rgba(255, 107, 107, 0.35);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--danger) 35%, transparent);
 }
 
-.nc-status-root {
-  color: var(--danger) !important;
+.nc-card-status.nc-status-root {
+  color: var(--danger);
   font-weight: 700;
-  text-shadow: 0 0 8px rgba(255, 107, 107, 0.35);
+  text-shadow: 0 0 8px color-mix(in srgb, var(--danger) 35%, transparent);
 }
 
 .nc-user-root {
-  color: var(--danger) !important;
+  color: var(--danger);
   font-weight: 700;
 }
 
-/* Card System - Smoky Flat Glass inspired by stem-web */
+/* Card container */
 .nc-card {
   background: var(--glass-card);
   border: 1px solid var(--border);
@@ -419,8 +397,8 @@
 
 .nc-card.is-root-card {
   background: rgba(28, 12, 16, 0.75);
-  border: 1px solid rgba(255, 107, 107, 0.4);
-  box-shadow: inset 0 1px 0 0 rgba(255, 107, 107, 0.2), 0 8px 30px rgba(0, 0, 0, 0.35);
+  border: 1px solid color-mix(in srgb, var(--danger) 40%, transparent);
+  box-shadow: inset 0 1px 0 0 color-mix(in srgb, var(--danger) 20%, transparent), 0 8px 30px rgba(0, 0, 0, 0.35);
 }
 
 .nc-card-head {
@@ -586,8 +564,9 @@
   color: inherit;
   cursor: pointer;
   text-align: left;
+  display: inline-flex;
+  align-items: center;
   transition: color 0.15s ease, transform 0.1s ease;
-  user-select: text;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -623,13 +602,17 @@
   .nc-profile-heading {
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.35rem;
+    gap: 0.5rem;
     min-width: 0;
     margin-bottom: 0;
   }
 
   .nc-profile-name {
     font-size: 1.25rem;
+  }
+
+  .nc-profile-name-btn {
+    min-height: 44px;
   }
 
   .nc-profile-bio {
@@ -643,12 +626,14 @@
 
   .nc-tag-list {
     grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
     width: 100%;
-    justify-content: flex-start;
   }
 }
 
-/* Tags: clean neutral dark outlines by default, theme accent on hover/accent */
+/* Tags */
 .nc-tag {
   font-size: 0.74rem;
   padding: 0.2rem 0.55rem;
@@ -666,15 +651,6 @@
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .nc-tag:hover {
-    background: var(--accent-soft);
-    border-color: var(--accent);
-    color: var(--text);
-    box-shadow: 0 0 8px var(--accent-soft);
-  }
-}
-
 .nc-tag-accent {
   border-color: var(--accent);
   color: var(--accent);
@@ -683,17 +659,14 @@
 }
 
 .nc-tag-root {
-  border-color: rgba(255, 107, 107, 0.45);
+  border-color: color-mix(in srgb, var(--danger) 45%, transparent);
   color: var(--danger);
-  background: rgba(255, 107, 107, 0.14);
+  background: color-mix(in srgb, var(--danger) 14%, transparent);
   font-weight: 700;
 }
 
 .nc-tag-interactive {
   cursor: pointer;
-  -webkit-user-select: none;
-  user-select: none;
-  -webkit-touch-callout: none;
   position: relative;
   transition: transform 0.15s var(--ease-out), background-color 0.15s ease, border-color 0.15s ease;
 }
@@ -702,7 +675,7 @@
   .nc-tag-interactive::before {
     content: "";
     position: absolute;
-    inset: -10px -8px;
+    inset: -6px -8px;
   }
 }
 
@@ -782,7 +755,6 @@
   font-size: 0.82rem;
   line-height: 1.55;
   overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
   scrollbar-color: var(--border-strong) transparent;
 }
@@ -792,7 +764,7 @@
   margin-bottom: 0.75rem;
 }
 
-.nc-term-prompt .nc-path {
+.nc-path {
   color: var(--info);
 }
 
@@ -841,16 +813,11 @@
   }
 
   .nc-ff-grid {
-    display: grid;
     grid-template-columns: max-content minmax(0, 1fr);
     align-items: baseline;
     column-gap: 0.85rem;
     row-gap: 0.45rem;
     font-size: 0.8rem;
-  }
-
-  .nc-ff-item {
-    display: contents;
   }
 
   .nc-ff-label {
@@ -859,9 +826,7 @@
 
   .nc-ff-val {
     min-width: 0;
-    color: var(--text);
     line-height: 1.45;
-    overflow-wrap: anywhere;
   }
 }
 
@@ -873,12 +838,18 @@
 }
 
 .nc-service-cell {
+  --svc-accent: #ffffff;
+  --svc-soft: rgba(255, 255, 255, 0.15);
   position: relative;
   overflow: clip;
   min-width: 0;
   overflow-wrap: anywhere;
-  background: rgba(255, 255, 255, 0.035);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(
+    165deg,
+    color-mix(in srgb, var(--svc-accent) 9%, transparent) 0%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+  border: 1px solid color-mix(in srgb, var(--svc-accent) 35%, transparent);
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08), 0 4px 16px rgba(0, 0, 0, 0.25);
   border-radius: var(--radius);
   padding: 0.95rem;
@@ -889,7 +860,7 @@
   transition: transform 0.2s var(--ease-out), border-color 0.2s ease;
 }
 
-/* Spotlight cursor glow (Emil Kowalski / Linear pattern) */
+/* Spotlight cursor glow */
 .nc-service-cell::before {
   content: "";
   position: absolute;
@@ -910,6 +881,26 @@
   .nc-service-cell:hover::before {
     opacity: 1;
   }
+
+  a.nc-service-cell:hover {
+    background: linear-gradient(
+      165deg,
+      color-mix(in srgb, var(--svc-accent) 16%, transparent) 0%,
+      rgba(255, 255, 255, 0.05) 100%
+    );
+    border-color: var(--svc-accent);
+    box-shadow: 0 0 0 1px var(--svc-accent), 0 8px 28px var(--svc-soft);
+    transform: translateY(-2px);
+  }
+
+  div.nc-service-cell:hover {
+    background: linear-gradient(
+      165deg,
+      color-mix(in srgb, var(--svc-accent) 12%, transparent) 0%,
+      rgba(255, 255, 255, 0.04) 100%
+    );
+    border-color: var(--svc-accent);
+  }
 }
 
 .nc-service-cell > * {
@@ -917,133 +908,68 @@
   z-index: 1;
 }
 
-.nc-service-cell:active {
+a.nc-service-cell:active {
+  background: linear-gradient(
+    165deg,
+    color-mix(in srgb, var(--svc-accent) 17%, transparent) 0%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  border-color: var(--svc-accent);
   transform: translateY(1px) scale(0.99);
 }
 
-/* 1. NetCheck (Signature Amber) */
+.nc-service-cell .nc-svc-action-label {
+  color: var(--svc-accent);
+}
+
 .nc-service-cell-netcheck {
-  --cell-glow: rgba(245, 158, 11, 0.24);
-  border-color: rgba(245, 158, 11, 0.35);
-  background: linear-gradient(165deg, rgba(245, 158, 11, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
-}
-.nc-service-cell-netcheck:active {
-  background: linear-gradient(165deg, rgba(245, 158, 11, 0.16) 0%, rgba(255, 255, 255, 0.05) 100%);
-  border-color: var(--svc-netcheck);
-}
-.nc-service-cell-netcheck .nc-svc-action-label {
-  color: var(--svc-netcheck);
+  --svc-accent: var(--svc-netcheck);
+  --svc-soft: var(--svc-netcheck-soft);
+  --cell-glow: color-mix(in srgb, var(--svc-netcheck) 24%, transparent);
 }
 
-/* 2. Steam (Valve Cyan-Blue) */
 .nc-service-cell-steam {
-  --cell-glow: rgba(102, 192, 244, 0.28);
-  border-color: rgba(102, 192, 244, 0.38);
-  background: linear-gradient(165deg, rgba(102, 192, 244, 0.09) 0%, rgba(255, 255, 255, 0.02) 100%);
-}
-.nc-service-cell-steam:active {
-  background: linear-gradient(165deg, rgba(102, 192, 244, 0.18) 0%, rgba(255, 255, 255, 0.05) 100%);
-  border-color: var(--svc-steam);
-}
-.nc-service-cell-steam .nc-svc-action-label {
-  color: var(--svc-steam);
+  --svc-accent: var(--svc-steam);
+  --svc-soft: var(--svc-steam-soft);
+  --cell-glow: color-mix(in srgb, var(--svc-steam) 28%, transparent);
 }
 
-/* 3. MeTube (Rose Red) */
 .nc-service-cell-metube {
-  --cell-glow: rgba(244, 63, 94, 0.24);
-  border-color: rgba(244, 63, 94, 0.35);
-  background: linear-gradient(165deg, rgba(244, 63, 94, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
-}
-.nc-service-cell-metube:active {
-  background: linear-gradient(165deg, rgba(244, 63, 94, 0.16) 0%, rgba(255, 255, 255, 0.05) 100%);
-  border-color: var(--svc-metube);
-}
-.nc-service-cell-metube .nc-svc-action-label {
-  color: var(--svc-metube);
+  --svc-accent: var(--svc-metube);
+  --svc-soft: var(--svc-metube-soft);
+  --cell-glow: color-mix(in srgb, var(--svc-metube) 24%, transparent);
 }
 
-/* 4. GitHub (Pure Crisp White) */
 .nc-service-cell-github {
-  --cell-glow: rgba(255, 255, 255, 0.18);
+  --svc-accent: var(--svc-github);
+  --svc-soft: var(--svc-github-soft);
+  --cell-glow: color-mix(in srgb, var(--svc-github) 18%, transparent);
   border-color: rgba(255, 255, 255, 0.28);
-  background: linear-gradient(165deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
-}
-.nc-service-cell-github:active {
-  background: linear-gradient(165deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 100%);
-  border-color: var(--svc-github);
-}
-.nc-service-cell-github .nc-svc-action-label {
-  color: var(--svc-github);
 }
 
-/* 5. Discord (Indigo) */
 .nc-service-cell-discord {
-  --cell-glow: rgba(129, 140, 248, 0.28);
-  border-color: rgba(129, 140, 248, 0.38);
-  background: linear-gradient(165deg, rgba(129, 140, 248, 0.09) 0%, rgba(255, 255, 255, 0.02) 100%);
-}
-.nc-service-cell-discord:active {
-  background: linear-gradient(165deg, rgba(129, 140, 248, 0.18) 0%, rgba(255, 255, 255, 0.05) 100%);
-  border-color: var(--svc-discord);
+  --svc-accent: var(--svc-discord);
+  --svc-soft: var(--svc-discord-soft);
+  --cell-glow: color-mix(in srgb, var(--svc-discord) 28%, transparent);
 }
 
-/* 6. Email (Silver White) */
 .nc-service-cell-email {
-  --cell-glow: rgba(255, 255, 255, 0.2);
+  --svc-accent: var(--svc-email);
+  --svc-soft: var(--svc-email-soft);
+  --cell-glow: color-mix(in srgb, var(--svc-email) 20%, transparent);
   border-color: rgba(255, 255, 255, 0.28);
-  background: linear-gradient(165deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
-}
-.nc-service-cell-email:active {
-  background: linear-gradient(165deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 100%);
-  border-color: var(--svc-email);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .nc-service-cell-netcheck:hover {
-    background: linear-gradient(165deg, rgba(245, 158, 11, 0.16) 0%, rgba(255, 255, 255, 0.05) 100%);
-    border-color: var(--svc-netcheck);
-    box-shadow: 0 0 0 1px var(--svc-netcheck), 0 8px 28px var(--svc-netcheck-soft);
-    transform: translateY(-2px);
-  }
-  .nc-service-cell-steam:hover {
-    background: linear-gradient(165deg, rgba(102, 192, 244, 0.18) 0%, rgba(255, 255, 255, 0.05) 100%);
-    border-color: var(--svc-steam);
-    box-shadow: 0 0 0 1px var(--svc-steam), 0 8px 28px var(--svc-steam-soft);
-    transform: translateY(-2px);
-  }
-  .nc-service-cell-metube:hover {
-    background: linear-gradient(165deg, rgba(244, 63, 94, 0.16) 0%, rgba(255, 255, 255, 0.05) 100%);
-    border-color: var(--svc-metube);
-    box-shadow: 0 0 0 1px var(--svc-metube), 0 8px 28px var(--svc-metube-soft);
-    transform: translateY(-2px);
-  }
-  .nc-service-cell-github:hover {
-    background: linear-gradient(165deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 100%);
-    border-color: var(--svc-github);
-    box-shadow: 0 0 0 1px var(--svc-github), 0 8px 28px var(--svc-github-soft);
-    transform: translateY(-2px);
-  }
-  .nc-service-cell-discord:hover {
-    background: linear-gradient(165deg, rgba(129, 140, 248, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%);
-    border-color: var(--svc-discord);
-  }
-  .nc-service-cell-email:hover {
-    background: linear-gradient(165deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%);
-    border-color: var(--svc-email);
-  }
 }
 
 .nc-svc-highlight {
   color: var(--accent);
 }
-.nc-service-cell-discord .nc-svc-highlight { color: var(--svc-discord); }
+.nc-service-cell-discord .nc-svc-highlight { color: var(--svc-discord-text); }
 .nc-service-cell-email .nc-svc-highlight { color: var(--svc-email); }
 
 .nc-svc-btn-discord {
   background: var(--svc-discord-soft);
   border-color: var(--svc-discord);
-  color: var(--svc-discord);
+  color: var(--svc-discord-text);
   font-weight: 600;
 }
 .nc-svc-btn-discord:active {
@@ -1064,7 +990,7 @@
   transform: translateY(1px) scale(0.98);
 }
 
-/* Distinct Glowing Copy Buttons (Discord username & Email) */
+/* Copy buttons (Discord & Email) */
 .nc-svc-copy-btn {
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.16);
@@ -1122,11 +1048,13 @@
   }
 }
 
-.nc-svc-copy-btn.is-copied {
-  background: rgba(163, 190, 140, 0.28) !important;
-  border-color: var(--success) !important;
-  color: var(--success) !important;
-  box-shadow: 0 0 18px rgba(163, 190, 140, 0.55) !important;
+.nc-service-cell .nc-svc-copy-btn.is-copied,
+.nc-service-cell .nc-svc-copy-btn.is-copied:hover,
+.nc-service-cell .nc-svc-copy-btn.is-copied:active {
+  background: rgba(163, 190, 140, 0.28);
+  border-color: var(--success);
+  color: var(--success);
+  box-shadow: 0 0 18px rgba(163, 190, 140, 0.55);
   font-weight: 700;
   animation: nc-copied-pop 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -1153,7 +1081,7 @@
   }
 }
 
-/* Global focus outline in signature NetCheck yellow */
+/* Focus outlines */
 .nc-term button:focus-visible,
 .nc-term a:focus-visible,
 .nc-term input:focus-visible {
@@ -1164,17 +1092,18 @@
 
 .nc-sudo-banner button:focus-visible,
 .nc-root-cli input:focus-visible,
-.nc-root-cli button:focus-visible {
+.nc-root-cli button:focus-visible,
+.nc-root-output:focus-visible {
   outline: 2px solid var(--danger);
   outline-offset: 2px;
-  box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.3);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 30%, transparent);
 }
 
 /* Root Console & Command Line */
 .nc-root-cli {
   margin-top: 0.75rem;
   padding-top: 0.75rem;
-  border-top: 1px dashed rgba(255, 107, 107, 0.35);
+  border-top: 1px dashed color-mix(in srgb, var(--danger) 35%, transparent);
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
@@ -1185,19 +1114,18 @@
   align-items: center;
   gap: 0.5rem;
   background: rgba(8, 5, 8, 0.75);
-  border: 1px solid rgba(255, 107, 107, 0.4);
+  border: 1px solid color-mix(in srgb, var(--danger) 40%, transparent);
   box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.4);
   padding: 0.35rem 0.65rem;
   border-radius: var(--radius);
   font-size: 0.82rem;
   min-height: 44px;
-  box-sizing: border-box;
   width: 100%;
 }
 
 .nc-root-cmd-line:focus-within {
   border-color: var(--danger);
-  box-shadow: 0 0 0 2px rgba(255, 107, 107, 0.35), inset 0 2px 6px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--danger) 35%, transparent), inset 0 2px 6px rgba(0, 0, 0, 0.4);
 }
 
 .nc-root-prompt {
@@ -1208,13 +1136,16 @@
   font-size: 0.82rem;
 }
 
-@media (max-width: 420px) {
+@media (max-width: 480px) {
   .nc-root-cmd-line {
-    padding: 0.3rem 0.45rem;
-    gap: 0.35rem;
+    flex-wrap: wrap;
+    padding: 0.4rem 0.55rem;
+    gap: 0.4rem;
   }
+
   .nc-root-prompt {
-    font-size: 0.74rem;
+    flex-basis: 100%;
+    font-size: 0.76rem;
   }
 }
 
@@ -1231,7 +1162,7 @@
   appearance: none;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 640px), (pointer: coarse) {
   .nc-root-cmd-input {
     font-size: 16px; /* Prevents iOS Safari from auto-zooming on focus */
   }
@@ -1285,8 +1216,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 107, 107, 0.1);
-  border: 1px solid rgba(255, 107, 107, 0.3);
+  background: color-mix(in srgb, var(--danger) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent);
   color: var(--danger-soft-text);
   min-width: 44px;
   min-height: 44px;
@@ -1300,7 +1231,6 @@
   opacity: 0.2;
   pointer-events: none;
   transition: opacity 0.15s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-  user-select: none;
 }
 
 @media (pointer: fine) and (min-width: 641px) {
@@ -1317,7 +1247,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .nc-chips-arrow.is-active:hover {
-    background: rgba(255, 107, 107, 0.25);
+    background: color-mix(in srgb, var(--danger) 25%, transparent);
     border-color: var(--danger);
     color: var(--text);
     transform: scale(1.05);
@@ -1333,22 +1263,12 @@
   align-items: center;
   gap: 0.45rem;
   overflow-x: auto;
-  scroll-behavior: auto !important;
-  overscroll-behavior: contain;
   overscroll-behavior-x: contain;
-  -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 107, 107, 0.25) transparent;
+  scrollbar-color: color-mix(in srgb, var(--danger) 25%, transparent) transparent;
   padding: 0.25rem 0.15rem 0.4rem 0.15rem;
   min-width: 0;
   flex: 1;
-  cursor: grab;
-  user-select: none;
-  will-change: scroll-position;
-}
-
-.nc-root-chips.is-dragging {
-  cursor: grabbing;
 }
 
 .nc-root-chips::-webkit-scrollbar {
@@ -1360,17 +1280,17 @@
 }
 
 .nc-root-chips::-webkit-scrollbar-thumb {
-  background: rgba(255, 107, 107, 0.25);
+  background: color-mix(in srgb, var(--danger) 25%, transparent);
   border-radius: 2px;
 }
 
 .nc-root-chips::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 107, 107, 0.55);
+  background: color-mix(in srgb, var(--danger) 55%, transparent);
 }
 
 .nc-cmd-chip {
-  background: rgba(255, 107, 107, 0.09);
-  border: 1px solid rgba(255, 107, 107, 0.35);
+  background: color-mix(in srgb, var(--danger) 9%, transparent);
+  border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent);
   color: var(--danger-soft-text);
   font-family: inherit;
   font-size: 0.82rem;
@@ -1381,7 +1301,6 @@
   justify-content: center;
   border-radius: var(--radius);
   cursor: pointer;
-  user-select: none;
   white-space: nowrap;
   flex-shrink: 0;
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
@@ -1397,11 +1316,11 @@
 
 @media (hover: hover) and (pointer: fine) {
   .nc-cmd-chip:hover {
-    background: rgba(255, 107, 107, 0.25);
+    background: color-mix(in srgb, var(--danger) 25%, transparent);
     border-color: var(--danger);
     color: var(--text);
     transform: translateY(-1px) scale(1.02);
-    box-shadow: 0 0 12px rgba(255, 107, 107, 0.3);
+    box-shadow: 0 0 12px color-mix(in srgb, var(--danger) 30%, transparent);
   }
 }
 
@@ -1411,7 +1330,7 @@
 
 .nc-root-output {
   background: rgba(8, 5, 8, 0.85);
-  border: 1px solid rgba(255, 107, 107, 0.45);
+  border: 1px solid color-mix(in srgb, var(--danger) 45%, transparent);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
   border-radius: var(--radius);
   padding: 0.65rem 0.85rem;
@@ -1423,9 +1342,8 @@
   max-height: 420px;
   overflow-x: auto;
   overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 107, 107, 0.4) transparent;
+  scrollbar-color: color-mix(in srgb, var(--danger) 40%, transparent) transparent;
   animation: nc-pop 0.2s ease;
   contain: content;
 }
@@ -1438,7 +1356,6 @@
   .nc-root-chips {
     scroll-snap-type: x proximity;
     scrollbar-width: none;
-    -ms-overflow-style: none;
     padding-bottom: 0.25rem;
   }
 
@@ -1447,6 +1364,7 @@
   }
 
   .nc-cmd-chip {
+    scroll-snap-align: start;
     font-size: 0.78rem;
     padding: 0.35rem 0.65rem;
     min-height: 44px;
@@ -1482,7 +1400,7 @@
   font-weight: 800;
   padding: 0.1rem 0.35rem;
   border-radius: var(--radius);
-  box-shadow: 0 0 10px rgba(255, 107, 107, 0.7);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--danger) 70%, transparent);
   letter-spacing: 0.04em;
   white-space: nowrap;
   flex-shrink: 0;
@@ -1491,16 +1409,16 @@
 
 .nc-avatar-frame.is-root img {
   border-color: var(--danger);
-  box-shadow: 0 0 16px rgba(255, 107, 107, 0.5);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--danger) 50%, transparent);
 }
 
-.nc-ff-label-root {
-  color: var(--danger) !important;
+.nc-ff-label.nc-ff-label-root {
+  color: var(--danger);
   font-weight: 700;
 }
 
-.nc-ff-val-root {
-  color: var(--danger-soft-text) !important;
+.nc-ff-val.nc-ff-val-root {
+  color: var(--danger-soft-text);
   font-weight: 600;
 }
 
@@ -1523,7 +1441,6 @@
 
 @media (max-width: 520px) {
   .nc-sushi-notice {
-    display: inline-block;
     margin-top: 0.35rem;
     margin-left: 0;
     white-space: normal;
@@ -1616,11 +1533,6 @@
   line-height: 1.5;
   margin: 0 0 0.85rem 0;
   flex: 1;
-  display: -webkit-box;
-  -webkit-line-clamp: 4;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  text-overflow: ellipsis;
   text-wrap: pretty;
 }
 
@@ -1628,11 +1540,6 @@
   margin: 0.25rem 0 0;
   font-size: 0.82rem;
   color: var(--text-dim);
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  text-overflow: ellipsis;
   text-wrap: pretty;
 }
 
@@ -1687,7 +1594,7 @@
 .nc-footer {
   margin-top: 2.5rem;
   padding-top: 1.25rem;
-  padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+  padding-bottom: 0.5rem;
   border-top: 1px solid var(--glass-border);
   display: flex;
   align-items: center;
@@ -1698,13 +1605,8 @@
   color: var(--text-dim);
 }
 
-.nc-footer a {
-  color: var(--text-muted);
-  text-decoration: none;
-}
-
 @media (hover: hover) and (pointer: fine) {
-  .nc-footer a:hover {
+  .nc-footer-repo-link:hover {
     color: var(--accent);
   }
 }
@@ -1792,8 +1694,6 @@
 
 @media (hover: hover) and (pointer: fine) {
   .nc-spin-badge:hover {
-    background: var(--accent-soft);
-    border-color: var(--accent);
     box-shadow: 0 0 12px var(--accent-soft);
     color: var(--text);
   }
@@ -1908,9 +1808,13 @@
   }
 }
 
-/* ============================================================
- * Home Guardrails: Strictly Preserve Terminal ASCII Grid
- * ============================================================ */
+/* Terminal ASCII grid guardrails */
+.nc-card-status,
+.nc-ff-val,
+.nc-spin-badge {
+  font-variant-numeric: tabular-nums;
+}
+
 .nc-pre-output {
   margin: 0;
   font-family: inherit;
@@ -1923,14 +1827,8 @@
 .nc-root-prompt,
 .nc-root-cmd-input,
 .nc-cmd-chip,
-.nc-ff-grid,
-.nc-ff-item,
 .nc-ff-label {
-  text-wrap: nowrap !important;
-}
-
-.nc-ff-val {
-  text-wrap: wrap !important;
+  text-wrap: nowrap;
 }
 
 .nc-root-executing {
@@ -1956,9 +1854,7 @@
   to { transform: rotate(360deg); }
 }
 
-/* ============================================================
- * Custom Scrollbar Styling (Terminal & Blocks)
- * ============================================================ */
+/* Scrollbars */
 .nc-fastfetch-block::-webkit-scrollbar,
 .nc-root-output::-webkit-scrollbar {
   height: 5px;
@@ -1981,7 +1877,7 @@
 }
 
 .nc-root-output::-webkit-scrollbar-thumb {
-  background: rgba(255, 107, 107, 0.4);
+  background: color-mix(in srgb, var(--danger) 40%, transparent);
   border-radius: var(--radius);
 }
 
@@ -1989,9 +1885,7 @@
   background: var(--danger);
 }
 
-/* ============================================================
- * Accessibility: prefers-reduced-motion
- * ============================================================ */
+/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -2000,7 +1894,8 @@
     scroll-behavior: auto !important;
   }
 
-  .nc-cursor {
+  .nc-cursor,
+  .nc-sushi-notice {
     animation: none !important;
     opacity: 1 !important;
   }

@@ -4,11 +4,11 @@ import "./ErrorBoundary.css";
 class ErrorBoundary extends Component {
   constructor(props) {
     super(props);
-    this.state = { hasError: false, error: null };
+    this.state = { hasError: false };
   }
 
-  static getDerivedStateFromError(error) {
-    return { hasError: true, error };
+  static getDerivedStateFromError() {
+    return { hasError: true };
   }
 
   componentDidCatch(error, errorInfo) {
@@ -22,7 +22,7 @@ class ErrorBoundary extends Component {
       }
     } catch (err) {
       console.warn("Window reload failed, resetting error boundary state:", err);
-      this.setState({ hasError: false, error: null });
+      this.setState({ hasError: false });
     }
   };
 
@@ -33,7 +33,7 @@ class ErrorBoundary extends Component {
       }
     } catch (err) {
       console.warn("Navigate home failed, resetting error boundary state:", err);
-      this.setState({ hasError: false, error: null });
+      this.setState({ hasError: false });
     }
   };
 

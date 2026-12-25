@@ -13,6 +13,7 @@ export function useTerminalShell() {
   const [executingCmd, setExecutingCmd] = useState("");
 
   const timersRef = useRef(new Set());
+  const hintTimerRef = useRef(null);
   const isExecutingRef = useRef(false);
 
   const registerTimeout = useCallback((fn, delay) => {
@@ -27,6 +28,10 @@ export function useTerminalShell() {
   const clearAllTimers = useCallback(() => {
     timersRef.current.forEach((id) => clearTimeout(id));
     timersRef.current.clear();
+    if (hintTimerRef.current) {
+      clearTimeout(hintTimerRef.current);
+      hintTimerRef.current = null;
+    }
   }, []);
 
   // Teardown all pending timers on unmount
@@ -61,8 +66,12 @@ Contact: ${getContactEmail()} | Discord: nnt2589
 
   const handleBrandClick = useCallback(() => {
     if (isSudo) {
-      setSudoHint("[Root mode active! Use 'exit' button to exit]");
-      registerTimeout(() => setSudoHint(""), 2500);
+      setSudoHint("[Root active — use 'exit' to leave]");
+      if (hintTimerRef.current) clearTimeout(hintTimerRef.current);
+      hintTimerRef.current = setTimeout(() => {
+        hintTimerRef.current = null;
+        setSudoHint("");
+      }, 2500);
       return;
     }
 
@@ -76,7 +85,7 @@ Contact: ${getContactEmail()} | Discord: nnt2589
     brandClicksRef.current = nextClicks;
     const remaining = 5 - nextClicks;
     setSudoHint(`[${remaining} more click${remaining > 1 ? "s" : ""}…]`);
-  }, [isSudo, registerTimeout]);
+  }, [isSudo]);
 
   const handleExitSudo = useCallback(() => {
     clearAllTimers();

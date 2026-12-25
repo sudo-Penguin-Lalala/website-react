@@ -21,7 +21,7 @@ const BrandHeader = ({
                 ? "Root mode active! Use 'exit' button to exit"
                 : "Tap 5 times to escalate to root (sudo)"
             }
-            translate="no"
+            translate={false}
           >
             <span className="nc-brand">
               <span className="nc-bracket">[</span>

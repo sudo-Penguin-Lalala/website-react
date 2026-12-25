@@ -49,9 +49,7 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* ============================================================
- * Accessibility: Skip Link & Focus Navigation
- * ============================================================ */
+/* Skip link */
 .nc-skip-link {
   position: absolute;
   top: -999px;
@@ -80,9 +78,7 @@ h1, h2, h3, h4, h5, h6, [id] {
   scroll-margin-top: 4.5rem;
 }
 
-/* ============================================================
- * Typography Engine: Line Wrapping & Monospace Guardrails
- * ============================================================ */
+/* Typography wrapping & monospace guardrails */
 h1, h2, h3, h4, h5, h6 {
   overflow-wrap: break-word;
   min-width: 0;
@@ -96,11 +92,4 @@ p {
 /* Guardrails: Monospace, ASCII, Code & Terminal never re-wrap */
 pre, pre code, kbd, samp {
   text-wrap: nowrap;
-}
-
-/* Tabular numbers for comparisons, dates, counters, and statistics */
-.nc-card-status,
-.nc-ff-val,
-.nc-spin-badge {
-  font-variant-numeric: tabular-nums;
 }

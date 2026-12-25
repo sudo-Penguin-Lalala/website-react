@@ -1,4 +1,4 @@
-import { getSpinAchievement } from "../hooks/useLogoSpin";
+import { getSpinAchievement, readPowerStats } from "../hooks/useLogoSpin";
 
 export function getHelpOutput() {
   return (
@@ -124,15 +124,7 @@ export function getRebootOutput(cleanCmd) {
 }
 
 export function getPowerOutput() {
-  let lifetime = 0;
-  let record = 0;
-  try {
-    lifetime = parseInt(localStorage.getItem("nnt:power_lifetime") || "0", 10) || 0;
-    record = parseInt(localStorage.getItem("nnt:power_record") || "0", 10) || 0;
-  } catch (err) {
-    console.warn("LocalStorage read failed in getPowerOutput:", err);
-  }
-
+  const { lifetime, record } = readPowerStats();
   const estWh = Math.round(lifetime * 1.5);
   const ach = getSpinAchievement(record || lifetime);
 

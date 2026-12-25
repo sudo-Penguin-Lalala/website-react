@@ -15,22 +15,9 @@ const SudoBanner = ({
 }) => {
   const chipsRef = useRef(null);
   const [cmdInput, setCmdInput] = useState("");
-  const [isDragging, setIsDragging] = useState(false);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
 
-  // Physics & Animation refs
-  const targetScrollRef = useRef(0);
-  const rafIdRef = useRef(null);
-  const dragStartXRef = useRef(0);
-  const dragStartScrollRef = useRef(0);
-  const lastXRef = useRef(0);
-  const lastTimeRef = useRef(0);
-  const velocityRef = useRef(0);
-  const hasDraggedRef = useRef(false);
-  const isDraggingRef = useRef(false);
-
-  // Fast indicator update - avoids React re-renders unless boolean state actually toggles
   const updateScrollIndicators = useCallback(() => {
     const el = chipsRef.current;
     if (!el) return;
@@ -41,230 +28,36 @@ const SudoBanner = ({
     setCanScrollRight((prev) => (prev !== hasRight ? hasRight : prev));
   }, []);
 
-  const cancelAnimation = () => {
-    if (rafIdRef.current) {
-      cancelAnimationFrame(rafIdRef.current);
-      rafIdRef.current = null;
-    }
-  };
-
-  // High refresh rate (60fps/120fps) exponential damping smoothing
-  const startSmoothScroll = useCallback(() => {
-    cancelAnimation();
-    const el = chipsRef.current;
-    if (!el) return;
-
-    if (prefersReducedMotion()) {
-      el.scrollLeft = targetScrollRef.current;
-      updateScrollIndicators();
-      return;
-    }
-
-    const tick = () => {
-      const node = chipsRef.current;
-      if (!node) return;
-      const current = node.scrollLeft;
-      const target = targetScrollRef.current;
-      const diff = target - current;
-
-      if (Math.abs(diff) > 0.5) {
-        node.scrollLeft = current + diff * 0.22;
-        updateScrollIndicators();
-        rafIdRef.current = requestAnimationFrame(tick);
-      } else {
-        node.scrollLeft = target;
-        updateScrollIndicators();
-        rafIdRef.current = null;
-      }
-    };
-    rafIdRef.current = requestAnimationFrame(tick);
-  }, [updateScrollIndicators]);
-
-  const mouseListenersRef = useRef(null);
-  const dragResetTimerRef = useRef(null);
-
-  // Initialize scroll indicators and respond to resize (Native browser scrolling, zero wheel hijacking)
   useEffect(() => {
     updateScrollIndicators();
+    const el = chipsRef.current;
+    let observer = null;
 
-    const timer = setTimeout(updateScrollIndicators, 120);
+    if (el && typeof ResizeObserver !== "undefined") {
+      observer = new ResizeObserver(updateScrollIndicators);
+      observer.observe(el);
+    }
+
     window.addEventListener("resize", updateScrollIndicators);
-
     return () => {
-      if (rafIdRef.current) {
-        cancelAnimationFrame(rafIdRef.current);
-        rafIdRef.current = null;
-      }
-      clearTimeout(timer);
-      if (dragResetTimerRef.current) {
-        clearTimeout(dragResetTimerRef.current);
-        dragResetTimerRef.current = null;
-      }
+      observer?.disconnect();
       window.removeEventListener("resize", updateScrollIndicators);
-      if (mouseListenersRef.current) {
-        mouseListenersRef.current();
-        mouseListenersRef.current = null;
-      }
     };
   }, [updateScrollIndicators]);
-
-  // Mouse drag-to-scroll with kinetic momentum throw
-  const handleMouseDown = (e) => {
-    if (e.button !== 0) return;
-    const el = chipsRef.current;
-    if (!el) return;
-
-    cancelAnimation();
-    if (dragResetTimerRef.current) {
-      clearTimeout(dragResetTimerRef.current);
-      dragResetTimerRef.current = null;
-    }
-    isDraggingRef.current = true;
-    hasDraggedRef.current = false;
-    dragStartXRef.current = e.pageX;
-    dragStartScrollRef.current = el.scrollLeft;
-    targetScrollRef.current = el.scrollLeft;
-    lastXRef.current = e.pageX;
-    lastTimeRef.current = performance.now();
-    velocityRef.current = 0;
-
-    const handleMouseMove = (moveEvent) => {
-      if (!isDraggingRef.current) return;
-      const el = chipsRef.current;
-      if (!el) return;
-
-      const totalDx = moveEvent.pageX - dragStartXRef.current;
-
-      // Only enter drag mode if moved more than 8 pixels (prevents clicks from becoming drags)
-      if (!hasDraggedRef.current && Math.abs(totalDx) > 8) {
-        hasDraggedRef.current = true;
-        setIsDragging(true);
-      }
-
-      if (hasDraggedRef.current) {
-        const now = performance.now();
-        const dt = now - lastTimeRef.current;
-        const dx = moveEvent.pageX - lastXRef.current;
-
-        if (dt > 0) {
-          const instantVel = (dx / dt) * 16.67;
-          velocityRef.current = 0.65 * instantVel + 0.35 * velocityRef.current;
-        }
-        lastXRef.current = moveEvent.pageX;
-        lastTimeRef.current = now;
-
-        const maxScroll = el.scrollWidth - el.clientWidth;
-        const nextScroll = Math.max(0, Math.min(maxScroll, dragStartScrollRef.current - totalDx));
-        el.scrollLeft = nextScroll;
-        targetScrollRef.current = nextScroll;
-        updateScrollIndicators();
-      }
-    };
-
-    const cleanupDragListeners = () => {
-      window.removeEventListener("mousemove", handleMouseMove);
-      window.removeEventListener("mouseup", handleMouseUp);
-      window.removeEventListener("blur", handleMouseUp);
-      window.removeEventListener("pointercancel", handleMouseUp);
-      mouseListenersRef.current = null;
-    };
-
-    const handleMouseUp = () => {
-      cleanupDragListeners();
-
-      if (!isDraggingRef.current) return;
-      isDraggingRef.current = false;
-      setIsDragging(false);
-
-      if (hasDraggedRef.current) {
-        // Kinetic momentum glide if user flicked during drag
-        const el = chipsRef.current;
-        if (el && !prefersReducedMotion() && Math.abs(velocityRef.current) > 1.2) {
-          let currentVel = -velocityRef.current;
-          const friction = 0.93;
-
-          const momentumTick = () => {
-            if (isDraggingRef.current || prefersReducedMotion()) {
-              rafIdRef.current = null;
-              return;
-            }
-            currentVel *= friction;
-
-            if (Math.abs(currentVel) > 0.35) {
-              const maxScroll = el.scrollWidth - el.clientWidth;
-              const next = el.scrollLeft + currentVel;
-
-              if (next <= 0) {
-                el.scrollLeft = 0;
-                targetScrollRef.current = 0;
-                updateScrollIndicators();
-                rafIdRef.current = null;
-                return;
-              }
-              if (next >= maxScroll) {
-                el.scrollLeft = maxScroll;
-                targetScrollRef.current = maxScroll;
-                updateScrollIndicators();
-                rafIdRef.current = null;
-                return;
-              }
-
-              el.scrollLeft = next;
-              targetScrollRef.current = next;
-              updateScrollIndicators();
-              rafIdRef.current = requestAnimationFrame(momentumTick);
-            } else {
-              rafIdRef.current = null;
-            }
-          };
-
-          rafIdRef.current = requestAnimationFrame(momentumTick);
-        }
-
-        // Keep hasDraggedRef true briefly to swallow the synthetic click from the drag
-        if (dragResetTimerRef.current) clearTimeout(dragResetTimerRef.current);
-        dragResetTimerRef.current = setTimeout(() => {
-          dragResetTimerRef.current = null;
-          hasDraggedRef.current = false;
-        }, 80);
-      }
-    };
-
-    window.addEventListener("mousemove", handleMouseMove);
-    window.addEventListener("mouseup", handleMouseUp);
-    window.addEventListener("blur", handleMouseUp);
-    window.addEventListener("pointercancel", handleMouseUp);
-    mouseListenersRef.current = cleanupDragListeners;
-  };
-
-  const handleChipClick = (cmd) => {
-    if (hasDraggedRef.current) return;
-    executeCommand(cmd);
-  };
 
   const handleArrowScroll = (direction) => {
     const el = chipsRef.current;
     if (!el) return;
     const distance = el.clientWidth * 0.7;
-    const maxScroll = el.scrollWidth - el.clientWidth;
-
-    if (!rafIdRef.current) {
-      targetScrollRef.current = el.scrollLeft;
+    const delta = direction === "left" ? -distance : distance;
+    if (typeof el.scrollBy === "function") {
+      el.scrollBy({
+        left: delta,
+        behavior: prefersReducedMotion() ? "auto" : "smooth",
+      });
+    } else {
+      el.scrollLeft += delta;
     }
-
-    targetScrollRef.current =
-      direction === "left"
-        ? Math.max(0, targetScrollRef.current - distance)
-        : Math.min(maxScroll, targetScrollRef.current + distance);
-
-    if (prefersReducedMotion()) {
-      cancelAnimation();
-      el.scrollLeft = targetScrollRef.current;
-      updateScrollIndicators();
-      return;
-    }
-
-    startSmoothScroll();
   };
 
   const onFormSubmit = (e) => {
@@ -339,14 +132,13 @@ const SudoBanner = ({
               disabled={!canScrollLeft}
               aria-label="Scroll commands left"
             >
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="15 18 9 12 15 6" />
               </svg>
             </button>
             <div
-              className={`nc-root-chips ${isDragging ? "is-dragging" : ""}`}
+              className="nc-root-chips"
               ref={chipsRef}
-              onMouseDown={handleMouseDown}
               onScroll={updateScrollIndicators}
             >
               {QUICK_COMMANDS.map((item) => (
@@ -355,7 +147,7 @@ const SudoBanner = ({
                   type="button"
                   className="nc-cmd-chip"
                   disabled={isExecuting}
-                  onClick={() => handleChipClick(item.cmd)}
+                  onClick={() => executeCommand(item.cmd)}
                   aria-label={`Run ${item.cmd} command`}
                 >
                   {item.label}
@@ -369,7 +161,7 @@ const SudoBanner = ({
               disabled={!canScrollRight}
               aria-label="Scroll commands right"
             >
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="9 18 15 12 9 6" />
               </svg>
             </button>
@@ -386,9 +178,9 @@ const SudoBanner = ({
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
             aria-hidden="true"
           >
             <circle cx="12" cy="12" r="3" />
@@ -404,6 +196,7 @@ const SudoBanner = ({
           role="region"
           aria-label="Terminal output"
           aria-live="polite"
+          tabIndex={0}
         >
           <div className="nc-root-output-head">
             <span className="nc-root-output-title">
